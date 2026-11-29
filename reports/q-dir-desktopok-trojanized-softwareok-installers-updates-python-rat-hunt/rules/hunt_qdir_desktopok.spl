@@ -1,0 +1,10 @@
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" (EventCode=1 OR EventCode=3 OR EventCode=11 OR EventCode=22) earliest=-30d
+| eval signal=case(
+    EventCode=22 AND match(QueryName,"c1a2[.]top$"), "DNS query to Q-Dir/DesktopOK payload domain",
+    EventCode=3 AND DestinationIp="8.210.69.51", "Connection to Q-Dir/DesktopOK RAT command server",
+    EventCode=1 AND (like(CommandLine,"%py_client_dsv2%") OR like(CommandLine,"%MicrosoftEdge_dcntel%")), "RAT script or scheduled task created",
+    EventCode=1 AND like(Image,"%pythonw.exe") AND like(Image,"%DeviceSync%"), "pythonw.exe running from the DeviceSync folder",
+    EventCode=11 AND (like(TargetFilename,"%DeviceSync%b2%") OR like(TargetFilename,"%dsv2_py39_agent.7z")), "RAT files written to disk",
+    true(), null())
+| where isnotnull(signal)
+| table _time host Image CommandLine QueryName DestinationIp TargetFilename signal

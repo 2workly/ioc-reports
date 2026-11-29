@@ -1,0 +1,33 @@
+title: Q-Dir and DesktopOK Trojanized Installer RAT Persistence and Execution
+id: f7057506-ac0a-4aee-bef1-614a35ed271d
+status: experimental
+description: |
+  Detects the RAT traces ASEC documented for the trojanized Q-Dir and DesktopOK installers:
+  pythonw.exe or a scheduled task using the DeviceSync b2 folder, the py_client_dsv2.py script,
+  and the MicrosoftEdge_dcntel task name.
+references:
+  - https://2workly.com/iocs/q-dir-desktopok-trojanized-softwareok-installers-updates-python-rat-hunt
+  - https://asec.ahnlab.com/en/96827/
+author: 2Workly CTI
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1053.005
+  - attack.execution
+  - attack.t1059.006
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_script:
+    CommandLine|contains: 'py_client_dsv2'
+  selection_folder:
+    Image|endswith: '\pythonw.exe'
+    Image|contains: '\DeviceSync\b2\'
+  selection_task:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: 'MicrosoftEdge_dcntel'
+  condition: 1 of selection_*
+falsepositives:
+  - None expected, the script name, folder and task name are specific to this campaign
+level: high

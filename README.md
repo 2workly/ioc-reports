@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 | [Q-Dir and DesktopOK trojanized: official downloads plant a Python RAT](reports/q-dir-desktopok-trojanized-softwareok-installers-updates-python-rat-hunt/) | [AhnLab ASEC](https://asec.ahnlab.com/en/96827/) | 26 | 5 |
 | 2026-11-28 | [BabidiGhost hands 1,093 Metabase servers to a jailbroken AI agent](reports/babidighost-second-server-ai-agent-1093-metabase-takeovers-hunt/) | [SOCRadar](https://socradar.io/blog/babidighost-metabase-takeovers/) | 66 | 5 |
 | 2026-11-27 | [RedOps: WeaveLotus breaches Thai and Philippine government networks](reports/weavelotus-redops-southeast-asian-government-espionage-hunt/) | [SOCRadar](https://socradar.io/blog/redops-weavelotus-southeast-asian-governments/) | 21 | 5 |
 | 2026-11-26 | [Eclipse and LostTrust share one build server: a ransomware crew tests implants against Defender and drives its C2 with an AI agent](reports/losttrust-eclipse-ransomware-defender-tested-implants-ai-driven-c2-hunt/) | [SOCRadar](https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/) | 36 | 5 |

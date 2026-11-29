@@ -1,0 +1,27 @@
+title: Connection to Q-Dir and DesktopOK Trojan Infrastructure
+id: a09b44e2-6835-433e-acc1-25192688decc
+status: experimental
+description: |
+  Detects the RAT command server 8.210.69.51 on port 9876 that ASEC published for the
+  trojanized Q-Dir and DesktopOK installers.
+references:
+  - https://2workly.com/iocs/q-dir-desktopok-trojanized-softwareok-installers-updates-python-rat-hunt
+  - https://asec.ahnlab.com/en/96827/
+author: 2Workly CTI
+date: 2026-11-29
+tags:
+  - attack.command-and-control
+  - attack.t1571
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_c2:
+    DestinationIp: '8.210.69.51'
+  selection_port:
+    DestinationIp: '8.210.69.51'
+    DestinationPort: 9876
+  condition: 1 of selection_*
+falsepositives:
+  - Security research or threat-intel lookups of the listed address
+level: high

@@ -1,0 +1,27 @@
+type,value,description,tlp,source_url
+ip,8.210.69.51,"RAT command server, TCP port 9876",CLEAR,https://asec.ahnlab.com/en/96827/
+domain,mail.c1a2.top,"Hosts 7zr.exe and dsv2_py39_agent.7z, fetched by the tampered installers",CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8,Malicious Q-Dir 12.85.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48,Malicious Q-Dir 12.85.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a,Malicious Q-Dir 12.84.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,d1a2cf8882c254156848f4a12b6c6837a3cf0e460f876c6f8b00d32a1560640a,Malicious Q-Dir 12.84.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d,Malicious Q-Dir 12.84.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0,Malicious Q-Dir 12.84.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422,Malicious Q-Dir 12.83.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d,Malicious Q-Dir 12.83.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48,Malicious Q-Dir 12.83.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84,Malicious Q-Dir 12.83.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,c12651f2988bb5e05afd1f4b1e6bce618111a4703f1aadc006bfacc6ac7e1d90,Malicious DesktopOK 12.85.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,f96cab94d9f0e0000dfef8b9fce16bcefd23679443cc8ba8f7811a55ea5799ec,Malicious DesktopOK 12.85.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,8c172c421129bda890b504e89d1bb72af477be9896b22a576920c050442b4a04,Malicious DesktopOK 12.82.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a,Malicious DesktopOK 12.82.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99,Malicious DesktopOK 12.82.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83,Malicious DesktopOK 12.82.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+sha256,ff4ec1cca4746e33d1205ed434e1e2ac9cee71fec477b032f56d3bde577626d2,Malicious DesktopOK 12.82.0.0 installer (SHA-256),CLEAR,https://asec.ahnlab.com/en/96827/
+md5,ae44745919f4ef516581ebfaa97a0b4a,"MD5 listed in ASEC's IOC section next to the five malicious hashes, the report does not name the file",CLEAR,https://asec.ahnlab.com/en/96827/
+filename,dsv2_py39_agent.7z,Archive with the Python 3.9 runtime and the RAT,CLEAR,https://asec.ahnlab.com/en/96827/
+filename,py_client_dsv2.py,RAT main script,CLEAR,https://asec.ahnlab.com/en/96827/
+filename,7zr.exe,"Legitimate 7-Zip extractor downloaded by the installer, suspicious when it appears right after a Q-Dir or DesktopOK install or update",CLEAR,https://asec.ahnlab.com/en/96827/
+argument,C:\ProgramData\Microsoft\DeviceSync\b2,RAT install folder,CLEAR,https://asec.ahnlab.com/en/96827/
+argument,C:\ProgramData\DeviceSync\b2,Fallback RAT install folder,CLEAR,https://asec.ahnlab.com/en/96827/
+argument,\UPnp\MicrosoftEdge_dcntel,Scheduled task that runs pythonw.exe against the RAT script,CLEAR,https://asec.ahnlab.com/en/96827/
