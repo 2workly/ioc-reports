@@ -1,0 +1,128 @@
+[
+  {
+    "type": "hash",
+    "value": "b7dfd524b305f476eebf5fc05c4689ed105df44e66353b0d21212a2192c9c26c",
+    "description": "Overlord RAT (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "16622bb8df60403217ccf8e326e2e9e718e01c85d7b52fe5c5e1cf44d62d25c8",
+    "description": "Good Game stealer (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "b0b636f5c7e40af94aacf9ebd9a696dac57debcd628127414248908562380d33",
+    "description": "Good Game stealer Python script (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "5a52d6773840fd5ab45d781d572d9fbd6a8dacb08dcda65036ce8b28548a5224",
+    "description": "Good Game stealer (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "f1e5174084bfded283b9dcf081615478e6941d12b652793197556beb72cc7588",
+    "description": "Clipboard hijacker (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "f7951b11be06d59a3e8fdd9bde4f19869978de8385c9107129c635b2cdba5082",
+    "description": "LNK generator script (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "19ca4e0e8e7dd62d130afbfed49646f1566dce2633cf937b848d990da3e3e9a2",
+    "description": "dl.xml MSBuild downloader (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "1b268a08e83839f6e89acf0987657776398de2ba5a323b04b1dd3925ce3a5b45",
+    "description": "document.lnk lure (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "c8f9ce4b58acec3ce5640041cbc6d4802e30b2dded4a88766ee2de2cefde45f7",
+    "description": "payload.hta dropper (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "eb5730784e7d63e1fe38a0bc28be8f2210666662e9a660efcc3282f0489ef870",
+    "description": "payment-invoice.pdf.lnk lure (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "hash",
+    "value": "68786345f67152eb0d52bb198b5904924cfbdbf50c078432e5329e5d02fc6659",
+    "description": "Viber.lnk trojanized installer lure (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "ip",
+    "value": "41.216.188.11",
+    "description": "Staging and C2 server: Flask file drop on 8000, Overlord WebSocket C2 on 5173, stealer TCP C2 on 5656 and 5959",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "url",
+    "value": "https://upload.gofile.io/uploadFile",
+    "description": "Legitimate file-sharing upload endpoint abused by Good Game for exfiltration (alert, do not treat every hit as malicious)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "filepath",
+    "value": "%APPDATA%\\MsgEdgeUpdate.exe",
+    "description": "Clipboard hijacker persistence copy (hidden, system attributes)",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "filepath",
+    "value": "%TEMP%\\s.exe",
+    "description": "Payload written and run by the HTA dropper",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "filepath",
+    "value": "%TARGETOSDRIVE%\\Recovery\\OEM\\ResetConfig.xml",
+    "description": "WinRE reset configuration modified by Overlord to run its OEM .bat on Reset this PC",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "argument",
+    "value": "UuuRjinBZPBMIjnc",
+    "description": "Global mutex created by the clipboard hijacker",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  },
+  {
+    "type": "argument",
+    "value": "Zoipers",
+    "description": "HKCU Run value name used by Good Game for persistence",
+    "tlp": "CLEAR",
+    "source_url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+  }
+]

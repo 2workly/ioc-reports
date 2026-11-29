@@ -1,0 +1,54 @@
+title: KUKURAT Watchdog Named Pipe (TGR-STA-0049)
+id: 015f6fe1-dfab-4e45-9513-18fd2b8fe065
+status: experimental
+description: |
+ Detects the WINDOW_SEC_WATCHDOG named pipe used by the KUKURAT companion
+ watchdog, which relaunches KUKURAT when heartbeats over the pipe stop for
+ 15 seconds (Unit 42).
+references:
+ - https://2workly.com/iocs/tgr-sta-0049-perfectpioneer-kukurat
+ - https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments/
+author: 2Workly CTI
+date: 2026-11-18
+tags:
+ - attack.persistence
+ - attack.t1547
+ - attack.defense-evasion
+ - attack.t1036
+logsource:
+ category: pipe_created
+ product: windows
+detection:
+ selection_pipe:
+ PipeName|contains: 'WINDOW_SEC_WATCHDOG'
+ condition: selection_pipe
+falsepositives:
+ - None expected
+level: critical
+---
+title: Executable Dropped Under Fake Cyvera Ransomware Path (KUKURAT Watchdog)
+id: bea9e5d0-34dd-4679-afb0-90670f4870f8
+status: experimental
+description: Detects executables written under C:\ProgramData\Cyvera\Ransomware\, where TGR-STA-0049 hid the KUKURAT watchdog. Exclude hosts that genuinely run Cortex XDR after validating the signer.
+references:
+ - https://2workly.com/iocs/tgr-sta-0049-perfectpioneer-kukurat
+author: 2Workly CTI
+date: 2026-11-18
+tags:
+ - attack.defense-evasion
+ - attack.t1036.005
+logsource:
+ category: file_event
+ product: windows
+detection:
+ selection:
+ TargetFilename|contains: '\ProgramData\Cyvera\Ransomware\'
+ TargetFilename|endswith:
+ - '.exe'
+ - '.dll'
+ filter_main_cortex:
+ Image|contains: '\Palo Alto Networks\Traps\'
+ condition: selection and not filter_main_cortex
+falsepositives:
+ - Legitimate Cortex XDR components (verify publisher signature)
+level: high

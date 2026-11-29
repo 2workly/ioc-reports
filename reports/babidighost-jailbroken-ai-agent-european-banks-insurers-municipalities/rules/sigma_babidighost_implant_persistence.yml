@@ -1,0 +1,40 @@
+title: BabidiGhost PowerShell Beacon and WinUpdSvc2 Implant Persistence (BabidiGhost)
+id: f0e9243f-bfc2-499b-ae81-a315bbbc239f
+status: experimental
+description: |
+ Detects execution of the BabidiGhost PowerShell beacon C:\Windows\Temp\b.ps1, the C#
+ implant WinUpdSvc2.exe posing as a Windows Update service, and schtasks or reg commands
+ that register WinUpdSvc2 persistence, as reported by SOCRadar Research.
+references:
+ - https://2workly.com/iocs/babidighost-jailbroken-ai-agent-european-banks-insurers-municipalities
+ - https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+author: 2Workly CTI
+date: 2026-11-20
+tags:
+ - attack.execution
+ - attack.t1059.001
+ - attack.persistence
+ - attack.t1053.005
+ - attack.t1547.001
+ - attack.stealth
+ - attack.t1036.005
+logsource:
+ category: process_creation
+ product: windows
+detection:
+ selection_beacon:
+ Image|endswith:
+ - '\powershell.exe'
+ - '\pwsh.exe'
+ CommandLine|contains: '\Windows\Temp\b.ps1'
+ selection_implant:
+ Image|endswith: '\WinUpdSvc2.exe'
+ selection_persist:
+ Image|endswith:
+ - '\schtasks.exe'
+ - '\reg.exe'
+ CommandLine|contains: 'WinUpdSvc2'
+ condition: 1 of selection_*
+falsepositives:
+ - Unlikely; an internal script that happens to be named b.ps1 in C:\Windows\Temp
+level: high

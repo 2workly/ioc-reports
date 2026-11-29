@@ -1,0 +1,48 @@
+// 2Workly CTI | AuditTeam OpsAgent / kvcore.sys AV-EDR killer / cryptor | Microsoft Defender XDR / Sentinel (Advanced Hunting)
+// Report: https://2workly.com/iocs/auditteam-opsagent-ransomware-disguised-as-security-audit
+let lookback = 30d;
+let C2Domains = dynamic(["d19v1tntmz2i98.cloudfront.net", "d35htktbyt7nxc.cloudfront.net"]);
+let C2IPs = dynamic(["157.20.104.111"]);
+let BadMd5 = dynamic([
+ "d3e49dceb89a25f5da4ff0c42e996857", "bd4c327ad208cb722ad25e43ea3f35fc",
+ "5d1425ab3dad1d2de053f69529d227e1", "f0d5752054f6b7af1325ea340c4326d0",
+ "83768e994c6bb72d0b430b98a71ec8d6", "109cdc24ccd4872a3e4bf6f2d4f3c3d4"
+]);
+// 1) Known stagers and the abused KV driver
+let Hashes = union DeviceFileEvents, DeviceProcessEvents, DeviceImageLoadEvents
+| where Timestamp > ago(lookback)
+| where MD5 in (BadMd5)
+| extend Signal = "Known AuditTeam file (MD5)";
+// 2) kvcore.sys driver load
+let Driver = DeviceEvents
+| where Timestamp > ago(lookback) and ActionType == "DriverLoad"
+| where FileName =~ "kvcore.sys" or MD5 in (BadMd5)
+| extend Signal = "kvcore.sys driver loaded";
+// 3) OpsAgent / killer file artifacts
+let Files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where (FileName =~ "syscache.dat" and (FolderPath contains @"\Microsoft\Windows\Caches" or FolderPath contains @"\Microsoft\CLR_v4.0"))
+ or (FileName =~ "kv_dbg.log" and FolderPath contains @"\Users\Public")
+ or (FileName =~ "kvcore.sys" and FolderPath contains @"\drivers")
+| extend Signal = "OpsAgent / AV-EDR killer artifact";
+// 4) C2: CloudFront subdomains, IP, GitHub dead drop
+let Net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP in (C2IPs) or RemoteUrl has_any (C2Domains) or RemoteUrl contains "RonaldCMalcolm1983/staticPage"
+| extend Signal = "AuditTeam C2 / dead-drop contact";
+// 5) msiexec.exe / notepad.exe used as shellcode hosts (remote thread / APC injection)
+let Inject = DeviceEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("CreateRemoteThreadApiCall", "QueueUserApcRemoteApiCall")
+| where FileName in~ ("msiexec.exe", "notepad.exe")
+| where InitiatingProcessFileName !in~ ("msiexec.exe", "services.exe")
+| extend Signal = "Injection into msiexec/notepad";
+// 6) Pre-encryption impact: shadow-copy deletion
+let Impact = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where (FileName =~ "vssadmin.exe" and ProcessCommandLine has "delete" and ProcessCommandLine has "shadows")
+ or (FileName =~ "wmic.exe" and ProcessCommandLine has "shadowcopy" and ProcessCommandLine has "delete")
+| extend Signal = "Shadow copy deletion";
+union Hashes, Driver, Files, Net, Inject, Impact
+| project Timestamp, DeviceName, Signal, ActionType, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, RemoteIP, RemoteUrl, MD5
+| order by Timestamp desc

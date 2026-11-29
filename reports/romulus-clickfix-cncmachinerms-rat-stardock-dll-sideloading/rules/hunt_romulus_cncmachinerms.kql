@@ -1,0 +1,47 @@
+// 2Workly CTI | ROMULUS ClickFix chain delivering CNCMachineRMS via Stardock DLL sideloading | Microsoft Defender XDR / Sentinel (Advanced Hunting)
+// Report: https://2workly.com/iocs/romulus-clickfix-cncmachinerms-rat-stardock-dll-sideloading
+let lookback = 60d;
+let C2IPs = dynamic(["167.76.44.160", "167.148.201.224", "93.152.213.151", "96.62.224.81", "151.240.151.223", "86.107.124.7", "86.109.75.7", "23.94.252.153", "2.27.248.127"]);
+let Hashes = dynamic(["6761aad48a3f987238994d92bca97e4b8550e0150607bd67b47b1b6366a371fc", "91a22cf3154944897cbcaffc7d20d4596e972d280ee134197d41d8d8eefb0fe2", "9ac13a8ef7bab76c4d074385fd783e8c9542a8db7a166c3d3921a48add092455", "917f2bc33faba15236be1bf6c5a121dbca3fdf38b56c03ad08e6c46b464509fe", "f4d7c5321bb0d1bda439304a753bcf9b467b98ca53c7e9493b9c2c3451092e4a", "0457414c4504b70115798eee9c8384a8bf9e793461ffb2e0661a6dcc6ed4809f", "3cd1484cc5bf10e22d79784beba58a75d7b126c46efb5e1a85d6aab884447621", "b59a21a8d4c0c11a9ecbbdbe2a2938499c99c5ebb210c9c6db9683c7ad19f4c4", "a27cafb84876a3374ef4aba1062345def6cd0b029eaf8e0dc44fa24fc943f3c6", "d3fda1e6cf886fd530bf62e2d16c39ad23ed12a2c933fc211f1f4876ceaa033e"]);
+let MsiNames = dynamic(["IconEdit2Turb.msi", "ISOSimple.msi", "FilesInspectorX.msi", "ClipboardFusion.msi", "AllMyBasic.msi"]);
+let InstallDir = @"\AppData\Local\Programs\Stardock Smart DeElevation Tool\";
+let PersistName = "Stardock DeElevation Tool";
+// 1) C2 and delivery infrastructure, plus network activity from the sideloaded Stardock host
+let Net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP in (C2IPs) or RemoteUrl matches regex @"(?i)cloubflare\.(top|net)" or RemoteUrl contains "/app/5dbd80d34839/"
+ or (InitiatingProcessFileName =~ "DeElevate64.exe" and InitiatingProcessFolderPath contains InstallDir)
+| extend Signal = iff(RemoteIP in (C2IPs) or RemoteUrl matches regex @"(?i)cloubflare\.(top|net)", "ROMULUS C2 / delivery contact", "Network from user-profile DeElevate64.exe");
+// 2) PowerShell launching msiexec for the reported installers, Stardock host start, persistence commands
+let Proc = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where (InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe") and FileName =~ "msiexec.exe" and ProcessCommandLine matches regex @"(?i)(IconEdit2Turb|ISOSimple|FilesInspectorX|ClipboardFusion|AllMyBasic)\.msi")
+ or (FileName =~ "DeElevate64.exe" and FolderPath contains InstallDir)
+ or (FileName in~ ("schtasks.exe", "reg.exe") and ProcessCommandLine contains PersistName)
+ or SHA256 in (Hashes)
+| extend Signal = case(FileName =~ "msiexec.exe", "PowerShell to msiexec ROMULUS installer",
+ FileName =~ "DeElevate64.exe", "Stardock host running from user profile",
+ SHA256 in (Hashes), "Known ROMULUS / CNCMachineRMS hash",
+ "Stardock DeElevation Tool persistence command");
+// 3) Files and loaded modules: hashes, I++u.dll, Build.dat in the install folder
+let Files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where SHA256 in (Hashes) or FileName =~ "I++u.dll" or (FolderPath contains InstallDir and FileName in~ ("Build.dat", "DeElevator64.dll", "senddmp.resources.dll", "res.dll"))
+ or FileName in~ (MsiNames)
+| extend Signal = "ROMULUS installer or loader file";
+let Images = DeviceImageLoadEvents
+| where Timestamp > ago(lookback)
+| where SHA256 in (Hashes) or FileName =~ "I++u.dll" or (FolderPath contains InstallDir and InitiatingProcessFileName =~ "DeElevate64.exe")
+| extend Signal = "Stardock DLL sideload (I++u.dll chain)";
+// 4) Run value and scheduled task named Stardock DeElevation Tool
+let Registry = DeviceRegistryEvents
+| where Timestamp > ago(lookback)
+| where RegistryKey contains @"\CurrentVersion\Run" and RegistryValueName contains PersistName
+| extend Signal = "Run value Stardock DeElevation Tool";
+let Tasks = DeviceEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("ScheduledTaskCreated", "ScheduledTaskUpdated") and AdditionalFields contains PersistName
+| extend Signal = "Scheduled task Stardock DeElevation Tool";
+union Net, Proc, Files, Images, Registry, Tasks
+| project Timestamp, DeviceName, Signal, ActionType, FileName, FolderPath, SHA256, ProcessCommandLine, InitiatingProcessFileName, RegistryKey, RegistryValueName, RegistryValueData, RemoteIP, RemoteUrl
+| order by Timestamp desc

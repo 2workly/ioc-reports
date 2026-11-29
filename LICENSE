@@ -1,0 +1,6 @@
+This repository is dual-licensed:
+
+- IOC data files (iocs.csv, iocs.json) are dedicated to the public domain under CC0 1.0
+  Universal; see LICENSE-CC0-1.0.txt.
+- Detection rules (rules/ directories) are licensed under the MIT License;
+  see LICENSE-MIT.txt.

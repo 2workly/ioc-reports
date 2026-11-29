@@ -1,0 +1,6 @@
+index=sysmon EventCode=7 (Image="*EdgeTransport.exe" OR Image="*WmiPrvSE.exe")
+| regex ImageLoaded="(?i)(version|wtsapi32|sensapi|dbghelp|ncobjapi|wbemcomn|microsoft[.]ceres|microsoft[.]search[.]platform)[.]dll$"
+| where Signed!="true"
+| eval signal="Unsigned borrowed-name DLL loaded by Exchange transport or WMI host (Turla Cereal)"
+| stats count by Computer, Image, ImageLoaded, Hashes, signal
+| sort -count

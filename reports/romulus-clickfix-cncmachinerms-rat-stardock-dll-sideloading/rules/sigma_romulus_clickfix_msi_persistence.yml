@@ -1,0 +1,50 @@
+title: ROMULUS ClickFix MSI Install, Stardock Host Launch and Persistence (CNCMachineRMS)
+id: 7bd8ebf8-0f4e-4b20-ad2f-fefa4a160ed0
+status: experimental
+description: |
+ Detects the ROMULUS ClickFix chain reported by Blackpoint Cyber: PowerShell launching msiexec for the
+ reported installer names, the signed Stardock DeElevate64.exe running from the user-profile install folder,
+ and schtasks or reg commands that register the "Stardock DeElevation Tool" persistence used by CNCMachineRMS.
+references:
+ - https://2workly.com/iocs/romulus-clickfix-cncmachinerms-rat-stardock-dll-sideloading
+ - https://blackpointcyber.com/blog/romulus-cncmachinerms/
+author: 2Workly CTI
+date: 2026-11-21
+tags:
+ - attack.execution
+ - attack.t1059.001
+ - attack.t1204.004
+ - attack.stealth
+ - attack.t1218.007
+ - attack.t1036.005
+ - attack.persistence
+ - attack.t1547.001
+ - attack.t1053.005
+logsource:
+ category: process_creation
+ product: windows
+detection:
+ selection_msi_parent:
+ ParentImage|endswith:
+ - '\powershell.exe'
+ - '\pwsh.exe'
+ Image|endswith: '\msiexec.exe'
+ selection_msi_names:
+ CommandLine|contains:
+ - 'IconEdit2Turb.msi'
+ - 'ISOSimple.msi'
+ - 'FilesInspectorX.msi'
+ - 'ClipboardFusion.msi'
+ - 'AllMyBasic.msi'
+ selection_host:
+ Image|endswith: '\DeElevate64.exe'
+ Image|contains: '\AppData\Local\Programs\Stardock Smart DeElevation Tool\'
+ selection_persist:
+ Image|endswith:
+ - '\schtasks.exe'
+ - '\reg.exe'
+ CommandLine|contains: 'Stardock DeElevation Tool'
+ condition: (selection_msi_parent and selection_msi_names) or selection_host or selection_persist
+falsepositives:
+ - A genuine Stardock product installed per-user under AppData\Local\Programs (verify publisher, install source and the DLLs it loads)
+level: high

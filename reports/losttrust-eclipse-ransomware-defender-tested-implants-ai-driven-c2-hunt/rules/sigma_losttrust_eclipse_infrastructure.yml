@@ -1,0 +1,33 @@
+title: Connection to LostTrust and Eclipse Campaign Infrastructure
+id: 1465b67a-6a03-46f9-800b-c9626822bfc7
+status: experimental
+description: |
+ Detects outbound connections to the C2, operations, staging and callback addresses that
+ SOCRadar published for the LostTrust and Eclipse build-server investigation.
+references:
+ - https://2workly.com/iocs/losttrust-eclipse-ransomware-defender-tested-implants-ai-driven-c2-hunt
+ - https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+author: 2Workly CTI
+date: 2026-11-26
+tags:
+ - attack.command-and-control
+ - attack.t1572
+ - attack.t1105
+logsource:
+ category: network_connection
+ product: windows
+detection:
+ selection:
+ DestinationIp:
+ - '146.70.101.162'
+ - '151.236.22.111'
+ - '104.238.140.55'
+ - '149.28.253.84'
+ - '151.236.19.63'
+ - '95.179.140.183'
+ - '23.106.39.48'
+ - '185.42.61.67'
+ condition: selection
+falsepositives:
+ - Security research or threat-intel lookups of the listed addresses
+level: high

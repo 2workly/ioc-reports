@@ -1,0 +1,19 @@
+type,value,description,tlp,source_url
+hash,d3e49dceb89a25f5da4ff0c42e996857,OpsAgent stager (MD5),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+hash,bd4c327ad208cb722ad25e43ea3f35fc,OpsAgent stager (MD5),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+hash,5d1425ab3dad1d2de053f69529d227e1,OpsAgent stager (MD5),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+hash,f0d5752054f6b7af1325ea340c4326d0,OpsAgent stager (MD5),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+hash,83768e994c6bb72d0b430b98a71ec8d6,OpsAgent stager (MD5),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+hash,109cdc24ccd4872a3e4bf6f2d4f3c3d4,Driver of a legitimate antivirus product abused by the AV/EDR killer module (MD5),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+filepath,C:\ProgramData\Microsoft\Windows\Caches\syscache.dat,OpsAgent-related file path,CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+filepath,C:\Users\{username}\AppData\Local\Microsoft\Windows\Caches\syscache.dat,OpsAgent-related file path,CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+filepath,C:\Users\{username}\AppData\Local\Microsoft\CLR_v4.0\syscache.dat,OpsAgent-related file path,CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+filepath,{modulepath}\syscache.dat,OpsAgent-related file path (next to the module),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+filepath,{TempPath}\syscache.dat,OpsAgent-related file path (temp folder),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+filepath,C:\Users\Public\kv_dbg.log,File path listed in the source IOCs (kv_ naming matches the KV driver),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+filepath,C:\Windows\Sysnative\drivers\kvcore.sys,AV/EDR killer driver path,CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+filepath,C:\Windows\System32\drivers\kvcore.sys,AV/EDR killer driver path,CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+domain,d19v1tntmz2i98.cloudfront.net,"OpsAgent C2 (CloudFront subdomain); added to GitHub Jan 29, 2026, first seen Feb 21, 2026",CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+domain,d35htktbyt7nxc.cloudfront.net,"OpsAgent C2 (CloudFront subdomain); added to GitHub Aug 20, 2026, first seen Sep 6, 2026",CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+ip,157.20.104.111,"OpsAgent C2 (AS 136557); added to GitHub Aug 19, 2026, first seen Aug 24, 2026",CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/
+url,https://github.com/RonaldCMalcolm1983/staticPage,Public GitHub repository used as a dead drop for encrypted C2 addresses (removed November 2026),CLEAR,https://securelist.com/auditteam-opsagent-forced-audit/122031/

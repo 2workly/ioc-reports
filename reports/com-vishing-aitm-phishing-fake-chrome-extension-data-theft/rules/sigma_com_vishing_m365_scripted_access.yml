@@ -1,0 +1,36 @@
+title: Com-Affiliated Scripted Microsoft 365 Data Theft User Agents
+id: a5a29dca-03f5-41d5-9c1d-4260621c6358
+status: experimental
+description: |
+ Detects scripted Microsoft 365 and Graph API access using the exact user-agent strings
+ Unit 42 observed Com-affiliated actors using to automate mailbox, OneDrive and
+ SharePoint collection and exfiltration after vishing-driven account takeover.
+references:
+ - https://2workly.com/iocs/com-vishing-aitm-phishing-fake-chrome-extension-data-theft
+ - https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+author: 2Workly CTI
+date: 2026-11-22
+tags:
+ - attack.collection
+ - attack.t1213
+ - attack.exfiltration
+ - attack.t1567.002
+logsource:
+ category: proxy
+detection:
+ selection_ua:
+ c-user-agent|contains:
+ - 'python-requests/2.34.2'
+ - 'kiota-dotnet/1.17.1'
+ - 'Microsoft.Graph.Client/6.2.0'
+ - 'python-httpx'
+ selection_dst:
+ r-dns|contains:
+ - 'login.microsoftonline.com'
+ - 'graph.microsoft.com'
+ - 'sharepoint.com'
+ - 'outlook.office365.com'
+ condition: selection_ua and selection_dst
+falsepositives:
+ - Legitimate admin or backup scripts using the same SDK user agents (verify source host and account)
+level: medium

@@ -1,0 +1,198 @@
+[
+  {
+    "type": "hash",
+    "value": "6761aad48a3f987238994d92bca97e4b8550e0150607bd67b47b1b6366a371fc",
+    "description": "SHA-256 of ISOSimple.msi, malicious installer",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "91a22cf3154944897cbcaffc7d20d4596e972d280ee134197d41d8d8eefb0fe2",
+    "description": "SHA-256 of IconEdit2Turb.msi, malicious installer posing as Stardock Smart DeElevation Tool",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "9ac13a8ef7bab76c4d074385fd783e8c9542a8db7a166c3d3921a48add092455",
+    "description": "SHA-256 of FilesInspectorX.msi, malicious installer",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "917f2bc33faba15236be1bf6c5a121dbca3fdf38b56c03ad08e6c46b464509fe",
+    "description": "SHA-256 of ClipboardFusion.msi, malicious installer",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "f4d7c5321bb0d1bda439304a753bcf9b467b98ca53c7e9493b9c2c3451092e4a",
+    "description": "SHA-256 of AllMyBasic.msi, malicious installer",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "0457414c4504b70115798eee9c8384a8bf9e793461ffb2e0661a6dcc6ed4809f",
+    "description": "SHA-256 of DeElevator64.dll, modified sideloaded DLL",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "3cd1484cc5bf10e22d79784beba58a75d7b126c46efb5e1a85d6aab884447621",
+    "description": "SHA-256 of I++u.dll, malicious loader dependency",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "b59a21a8d4c0c11a9ecbbdbe2a2938499c99c5ebb210c9c6db9683c7ad19f4c4",
+    "description": "SHA-256 of senddmp.resources.dll, executable-memory helper",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "a27cafb84876a3374ef4aba1062345def6cd0b029eaf8e0dc44fa24fc943f3c6",
+    "description": "SHA-256 of res.dll, additional loader component",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "hash",
+    "value": "d3fda1e6cf886fd530bf62e2d16c39ad23ed12a2c933fc211f1f4876ceaa033e",
+    "description": "SHA-256 of Build.dat, concealed shellcode carrier",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "filepath",
+    "value": "%LOCALAPPDATA%\\Programs\\Stardock Smart DeElevation Tool\\",
+    "description": "Malicious installation directory",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "argument",
+    "value": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run : Stardock DeElevation Tool",
+    "description": "Registry Run persistence value",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "argument",
+    "value": "Stardock DeElevation Tool",
+    "description": "Scheduled task used for persistence",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "filepath",
+    "value": "CNCMachineRMS\\tasks",
+    "description": "Family-specific task directory built by the RAT",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "filename",
+    "value": "task_payload.bin",
+    "description": "Task payload filename used by the RAT",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "167.76.44.160",
+    "description": "ROMULUS C2 server; also served ClipboardFusion.msi",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "167.148.201.224",
+    "description": "ROMULUS C2 server; also served ClipboardFusion.msi",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "93.152.213.151",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "96.62.224.81",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "151.240.151.223",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "86.107.124.7",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "86.109.75.7",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "23.94.252.153",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "ip",
+    "value": "2.27.248.127",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "domain",
+    "value": "cloubflare.top",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "domain",
+    "value": "cloubflare.net",
+    "description": "ROMULUS C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "url",
+    "value": "http://167.76.44.160/app/5dbd80d34839/ClipboardFusion.msi",
+    "description": "ClipboardFusion.msi delivery URL",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  },
+  {
+    "type": "url",
+    "value": "http://167.148.201.224/app/5dbd80d34839/ClipboardFusion.msi",
+    "description": "ClipboardFusion.msi delivery URL",
+    "tlp": "CLEAR",
+    "source_url": "https://blackpointcyber.com/blog/romulus-cncmachinerms/"
+  }
+]

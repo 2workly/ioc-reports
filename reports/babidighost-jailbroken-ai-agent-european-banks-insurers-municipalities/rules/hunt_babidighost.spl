@@ -1,0 +1,15 @@
+``` 2Workly CTI | BabidiGhost AI-agent operation: PowerShell beacon, WinUpdSvc2 implant, staging/C2 | Sysmon (Splunk Add-on for Sysmon). Adjust index/sourcetype to your environment. ```
+``` Report: https://2workly.com/iocs/babidighost-jailbroken-ai-agent-european-banks-insurers-municipalities ```
+index=* (sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" OR source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational") EventCode IN (1, 3, 11, 13, 22)
+| eval signal=case(
+ EventCode=3 AND in(DestinationIp, "45.92.111.116", "45.92.110.53"), "BabidiGhost infrastructure contact",
+ EventCode=22 AND match(QueryName, "(?i)cloud-z80lft07[.]hosteur[.]net"), "BabidiGhost staging hostname lookup",
+ EventCode=1 AND match(Image, "(?i)(powershell|pwsh)[.]exe$") AND match(CommandLine, "(?i)windows.temp.b[.]ps1"), "BabidiGhost PowerShell beacon",
+ EventCode=1 AND match(Image, "(?i)winupdsvc2[.]exe$"), "WinUpdSvc2 implant execution",
+ EventCode=1 AND match(Image, "(?i)(schtasks|reg)[.]exe$") AND match(CommandLine, "(?i)winupdsvc2"), "WinUpdSvc2 persistence command",
+ EventCode=11 AND match(TargetFilename, "(?i)(windows.temp.b[.]ps1|winupdsvc2[.]exe)$"), "BabidiGhost implant file",
+ EventCode=13 AND match(TargetObject, "(?i)currentversion.run.") AND match(Details, "(?i)winupdsvc2"), "WinUpdSvc2 Run key",
+ EventCode=13 AND match(TargetObject, "(?i)windows defender.exclusions"), "Defender exclusion added (review)")
+| where isnotnull(signal)
+| table _time host signal Image CommandLine TargetFilename TargetObject Details QueryName DestinationIp DestinationPort
+| sort - _time

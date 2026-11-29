@@ -1,0 +1,38 @@
+title: ROMULUS Stardock DLL Sideloading of I++u.dll (CNCMachineRMS)
+id: e3ea8b9e-114c-479a-a55c-b1b31961c960
+status: experimental
+description: |
+ Detects the DLL sideloading stage reported by Blackpoint Cyber, where the signed Stardock DeElevate64.exe
+ loads a modified DeElevator64.dll that imports I++u.dll from the user-profile install folder, or any
+ module matching the SHA-256 hashes published for the ROMULUS CNCMachineRMS loader chain.
+references:
+ - https://2workly.com/iocs/romulus-clickfix-cncmachinerms-rat-stardock-dll-sideloading
+ - https://blackpointcyber.com/blog/romulus-cncmachinerms/
+author: 2Workly CTI
+date: 2026-11-21
+tags:
+ - attack.stealth
+ - attack.t1574.001
+ - attack.t1027.009
+logsource:
+ category: image_load
+ product: windows
+detection:
+ selection_loader_name:
+ ImageLoaded|endswith: '\I++u.dll'
+ selection_folder:
+ ImageLoaded|contains: '\AppData\Local\Programs\Stardock Smart DeElevation Tool\'
+ ImageLoaded|endswith:
+ - '\DeElevator64.dll'
+ - '\senddmp.resources.dll'
+ - '\res.dll'
+ selection_hashes:
+ Hashes|contains:
+ - '0457414c4504b70115798eee9c8384a8bf9e793461ffb2e0661a6dcc6ed4809f'
+ - '3cd1484cc5bf10e22d79784beba58a75d7b126c46efb5e1a85d6aab884447621'
+ - 'b59a21a8d4c0c11a9ecbbdbe2a2938499c99c5ebb210c9c6db9683c7ad19f4c4'
+ - 'a27cafb84876a3374ef4aba1062345def6cd0b029eaf8e0dc44fa24fc943f3c6'
+ condition: 1 of selection_*
+falsepositives:
+ - A genuine per-user Stardock install loading its own DeElevator64.dll (compare against the published hashes)
+level: high

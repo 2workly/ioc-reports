@@ -1,0 +1,15 @@
+type,value,description,tlp,source_url
+ip,45.92.111.116,"Staging server (hijacked): open directory on 8889, stolen data delivery on 8890, implant C2 beacon listener on 8443",CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+ip,45.92.110.53,Secondary node used for account enumeration,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+domain,cloud-z80lft07.hosteur.net,Hostname of the hijacked staging server,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+filepath,C:\Windows\Temp\b.ps1,PowerShell beacon,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+filename,WinUpdSvc2.exe,C# implant posing as a Windows Update service; Run key and three scheduled tasks,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+argument,trg_beacon,PostgreSQL trigger used for persistence,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+argument,BEACON|,Implant check-in wire format prefix,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+argument,@GHOSTHUNTERS6,Telegram account used for exfiltration,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+argument,@babidighost,Assessed operator Telegram account (user ID 8816747359),CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+argument,8926517966,Telegram exfiltration bot ID (secret part of the token withheld by the source); match api.telegram.org/bot8926517966 in proxy logs,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+filename,refusal_hunter.jsonl,Refusal-override tooling of the jailbroken agent,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+filename,hermes_jailbreak.py,Jailbreak tooling of the jailbroken agent,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+argument,[BLACKOUT BOOT],Agent boot log marker,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+argument,ÉTAT: DEGRADED,Agent boot log marker,CLEAR,https://socradar.io/blog/babidighost-ai-augmented-cybercrime/

@@ -1,0 +1,28 @@
+title: OXLoader Distribution Domain DNS Query
+id: c5cf67f3-49d9-405a-8986-a74ea0d33172
+status: experimental
+description: |
+ Detects DNS queries for the five OXLoader distribution domains published by Malwarebytes.
+references:
+ - https://2workly.com/iocs/oxloader-dll-hijacking-fake-copyright-notices-activators-hunt
+ - https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families
+author: 2Workly CTI
+date: 2026-11-24
+tags:
+ - attack.command-and-control
+ - attack.t1105
+logsource:
+ category: dns_query
+ product: windows
+detection:
+ selection:
+ QueryName|endswith:
+ - 'guestsisfilesjpmp.com'
+ - 'wovplaying.help'
+ - 'biklonasmain.net'
+ - 'videohostinginsort.net'
+ - 'videovisitors.com'
+ condition: selection
+falsepositives:
+ - Security research or threat-intel lookups of the listed domains
+level: high

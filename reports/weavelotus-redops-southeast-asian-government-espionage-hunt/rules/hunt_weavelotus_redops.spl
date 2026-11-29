@@ -1,0 +1,8 @@
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" (EventCode=1 OR EventCode=3) earliest=-30d
+| eval signal=case(
+ EventCode=3 AND match(DestinationIp,"^(172[.]235[.]255[.]195|172[.]235[.]245[.]49|45[.]61[.]144[.]206)$"), "Connection to RedOps infrastructure",
+ EventCode=1 AND like(ParentImage,"%sqlservr.exe") AND (like(Image,"%powershell.exe") OR like(Image,"%pwsh.exe")), "SQL Server spawned PowerShell",
+ EventCode=1 AND like(Image,"%dbsvc.bin"), "GodPotato binary name dbsvc.bin",
+ true(), null())
+| where isnotnull(signal)
+| table _time host ParentImage Image CommandLine DestinationIp signal

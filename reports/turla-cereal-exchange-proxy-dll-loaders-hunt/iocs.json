@@ -1,0 +1,233 @@
+[
+  {
+    "type": "hash",
+    "value": "13fe1eb9b182b076a815f84d34b66365809d0cff32df6f5b85aa7ef4deee98e0",
+    "description": "Microsoft.Exchange.Data.Transport.ni.dll, ESET-listed CerealLoader (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "12e2060236a9b2a2933dfdb92b571949f7595fbe884642de83fea2817f17b94f",
+    "description": "Microsoft.Exchange.EdgeSyncSvc.ni.exe, ESET-listed CerealLoader (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "41164eb06adc72b187edaf90d73ca73be729d4ebfdecf57d7398561136941651",
+    "description": "Microsoft.Ceres.dll, ESET-listed CerealLoader (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "6119d25ae51d04264384f5d738c104e42596b0774609666b357a43608a48404c",
+    "description": "Microsoft.Search.Platform.dll, ESET-listed CerealLoader (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "d3b6065eb001d169421fcd146f64b087055dadebd973d8d69ae2bf97fbf288e2",
+    "description": "version.dll, ESET-listed CerealLoader (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "241aac14756a0f29edd084b858623db259d59c77ea44889de93431c42ff10036",
+    "description": "version.dll, ESET-listed CerealLoader (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "35e4a9ecc12d8c4276dbdfd8e476acbe118bd5915c19fbde0345d2ac75e5cf1b",
+    "description": "WTSAPI32.dll, additional candidate, high confidence (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "2751ae95b46986c6b954768480cf599a53bb7697e2e9172407031e156d50e338",
+    "description": "WTSAPI32.dll, additional candidate, moderate confidence (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "2b9ce8e85327a1507806ce597c0d81ebb7c579af58b0dac9021de3deeb2f93c1",
+    "description": "Microsoft.Ceres.dll build, byte-different copy (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "5f80fbc869b9c7ce1d17682f70224db74476aebcd194a1450e2dfef36dd0ff93",
+    "description": "Microsoft.Search.Platform.dll build, byte-different copy (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "fa21558cff3738784fab53f55e28964c4a53c4cf733b0283213a58057b5e9334",
+    "description": "Microsoft.Exchange.Data.Transport.ni.dll build, byte-different copy (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "38f28aa6381d972e2e82faabf90c05d0434468ed7bd6a252775377e528edbdca",
+    "description": "version.dll build, byte-different copy (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "b6158a9b3ad825684072093d53a8b3982e3ef5390c097aae47e2a4157c88bba2",
+    "description": "NetInjector.dll, related older Turla injector (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "cfbe108f2ca32a8badaae8c863996f89f6588d837d87f78925ddbf986f298239",
+    "description": "NetInjector_v1.0.0.0.dll, related older Turla injector (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "hash",
+    "value": "6585e33ab016ca2c68ba7eec691fbeb5",
+    "description": "Shared import hash of the version.dll loader cluster (MD5). Hunting lead only, also matches goodware-classified files",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "url",
+    "value": "/owa/sdds/",
+    "description": "CerealNeuron listener path (HTTPS 443, normalize case in logs)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "url",
+    "value": "/AUTODISCOVER/PROXYSERVICE/",
+    "description": "CerealNeuron listener path",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "url",
+    "value": "/AUTODISCOVER/MICROSOFT.EXCHANGE.PROXYSERVICE/",
+    "description": "CerealNeuron listener path",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "url",
+    "value": "/AUTODISCOVER/INTEGRATED/API/",
+    "description": "CerealNeuron listener path",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "url",
+    "value": "/MICROSOFT-SERVER-ACTIVESYNC/INTEGRATED/API/",
+    "description": "CerealNeuron listener path",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "Microsoft.Ceres.dll",
+    "description": "CerealLoader .NET module name, proxy for SensApi.dll",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "Microsoft.Search.Platform.dll",
+    "description": "CerealLoader .NET module name, proxy for dbghelp.dll",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "Microsoft.Exchange.Data.Transport.ni.dll",
+    "description": "CerealLoader module name",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "Microsoft.Exchange.EdgeSyncSvc.ni.exe",
+    "description": "CerealLoader module name (PE header marks it a DLL)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "Microsoft.Exchange.Search.Mdb.ni.dll",
+    "description": "Native image cache name on ESET list, validate against known-good host",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "EdgeTransport.ni.exe",
+    "description": "Native image cache name on ESET list, validate against known-good host",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "version.dll",
+    "description": "Borrowed Windows name used by loaders, judge by path and signature",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "WTSAPI32.dll",
+    "description": "Borrowed Windows name used by loaders, judge by path and signature",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "SensApi.dll",
+    "description": "Borrowed Windows name, export directory of the Microsoft.Ceres.dll build",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "dbghelp.dll",
+    "description": "Borrowed Windows name, export directory of the Microsoft.Search.Platform.dll build",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "ncobjapi.dll",
+    "description": "Hijack name documented by ESET in C:\\Windows\\System32\\wbem",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "wbemcomn.dll",
+    "description": "Hijack name documented by ESET in C:\\Windows\\System32\\wbem",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "NetBootstrapper_x64.dll",
+    "description": "Bootstrapper extracted from NetInjector containers, 0 of 36 scanner detections standalone",
+    "tlp": "CLEAR",
+    "source_url": "https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt"
+  }
+]

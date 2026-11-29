@@ -1,0 +1,47 @@
+type,value,description,tlp,source_url
+domain,masterdarky.com,Attacker ScreenConnect relay (port 8041) and payload host,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+url,https://masterdarky.com/WindowsUpdate.msi,Stage-2 MSI containing the rebranded ScreenConnect client,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+sha256,f8871b1561d5c77c297378a7f49c84de52a01ff297395544f0e95d13ef972841,"WindowsUpdate.WindowsClient.exe, rogue ScreenConnect client (relay masterdarky.com, port 8041)",CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filepath,%LOCALAPPDATA%\wclient_<8hex>\Windows Update Agent\WindowsUpdate.WindowsClient.exe,Rogue client install path,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filepath,%TEMP%\wupdate_<8hex>.msi,Downloaded stage-2 MSI,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filename,update_224ac089.bat,Guest-pushed first stage behind the November 12 compromise,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+argument,xhsdf_wrwerhjf_shhdga,Argument passed to the first-stage batch file,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filename,update.bat,File name sprayed by attacker guests,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filename,update_<8hex>.bat,File name pattern sprayed by attacker guests,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filename,marker.txt,Canary file pushed to test exploitation,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filepath,../../../AppData/Roaming/Microsoft/Windows/STARTM~1/Programs/Startup/Sync.bat,Path-traversal file name pushed by attacker guests,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filename,Run-Lateral.bat,Other guest-pushed file name,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+filename,svc_payload.cmd,Other guest-pushed file name,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,194.15.36.33,IP that masterdarky.com resolves to,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,162.35.40.249,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,64.20.44.120,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,103.195.102.66,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,103.195.102.76,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,199.127.60.150,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,199.127.62.58,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,181.215.242.106,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,162.35.167.105,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,23.92.65.131,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,23.94.77.110,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,198.23.165.181,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,107.173.186.58,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,50.114.203.14,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,38.18.228.165,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,66.118.239.23,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,74.235.98.176,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,172.81.61.149,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,178.173.246.85,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,154.30.4.248,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,107.148.223.103,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,103.195.100.70,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,103.195.100.69,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,38.18.229.249,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,98.142.247.243,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,45.13.233.32,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,38.18.228.173,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,199.127.60.149,Sprayer IP,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,91.224.92.167,Pushed marker.txt canary (hand-operated guest),CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,91.224.92.83,Pushed Run-Lateral.bat,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,193.26.115.63,Pushed Startup Sync.bat traversal,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,57.128.131.66,Pushed Startup Sync.bat traversal,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+ip,107.148.223.37,Pushed svc_payload.cmd,CLEAR,https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation

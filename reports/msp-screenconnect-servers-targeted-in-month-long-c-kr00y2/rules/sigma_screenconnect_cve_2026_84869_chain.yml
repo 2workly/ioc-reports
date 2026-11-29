@@ -1,0 +1,57 @@
+title: ScreenConnect CVE-2026-84869 Rogue Client Chain on Technician Host
+id: e1e18e88-312d-42e9-8d73-10d13d99d933
+status: experimental
+description: |
+ Detects the CVE-2026-84869 exploitation chain reported by Huntress against MSP
+ technician workstations: the ScreenConnect host client launching a guest-pushed
+ update_<8hex>.bat / marker.txt / Run-Lateral.bat / svc_payload.cmd from its Temp
+ folder, the first-stage argument, the WindowsUpdate.msi download from
+ masterdarky.com, the msiexec admin-image unpack of wupdate_<8hex>.msi, and the
+ rogue WindowsUpdate.WindowsClient.exe launched from a wclient_ folder.
+references:
+ - https://2workly.com/iocs/msp-screenconnect-servers-targeted-in-month-long-c-kr00y2
+ - https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+author: 2Workly CTI
+date: 2026-11-18
+tags:
+ - attack.initial-access
+ - attack.t1199
+ - attack.execution
+ - attack.t1203
+ - attack.t1059.003
+ - attack.defense-evasion
+ - attack.t1218.007
+ - attack.command-and-control
+ - attack.t1219.002
+ - cve.2026-84869
+logsource:
+ category: process_creation
+ product: windows
+detection:
+ selection_sc_child:
+ ParentImage|endswith: '\ScreenConnect.WindowsClient.exe'
+ CommandLine|contains:
+ - '\update_'
+ - '\update.bat'
+ - 'marker.txt'
+ - 'Run-Lateral.bat'
+ - 'svc_payload.cmd'
+ - 'Sync.bat'
+ selection_stage1_arg:
+ CommandLine|contains: 'xhsdf_wrwerhjf_shhdga'
+ selection_payload_host:
+ CommandLine|contains: 'masterdarky.com'
+ selection_msi_admin_image:
+ Image|endswith: '\msiexec.exe'
+ CommandLine|contains|all:
+ - '/a'
+ - 'wupdate_'
+ selection_rogue_client:
+ Image|contains: '\AppData\Local\wclient_'
+ Image|endswith: '\Windows Update Agent\WindowsUpdate.WindowsClient.exe'
+ selection_hash:
+ Hashes|contains: 'SHA256=F8871B1561D5C77C297378A7F49C84DE52A01FF297395544F0E95D13EF972841'
+ condition: 1 of selection_*
+falsepositives:
+ - Technicians legitimately running their own update.bat scripts through ScreenConnect file transfer (validate against the session owner)
+level: high

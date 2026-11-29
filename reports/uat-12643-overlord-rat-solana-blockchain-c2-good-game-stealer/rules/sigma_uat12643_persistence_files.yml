@@ -1,0 +1,35 @@
+title: UAT-12643 Persistence and Dropper File Artifacts (Overlord RAT / Clipboard Hijacker)
+id: 0f9ae34e-12eb-49d4-a509-40a8d9788602
+status: experimental
+description: |
+ Detects files Cisco Talos reports for UAT-12643: the clipboard hijacker copy at
+ %APPDATA%\MsgEdgeUpdate.exe, the HTA dropper payload %TEMP%\s.exe, and Overlord RAT
+ writing .bat scripts or ResetConfig.xml under Recovery\OEM to survive "Reset this PC".
+references:
+ - https://2workly.com/iocs/uat-12643-overlord-rat-solana-blockchain-c2-good-game-stealer
+ - https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/
+author: 2Workly CTI
+date: 2026-11-19
+tags:
+ - attack.persistence
+ - attack.t1547.001
+ - attack.defense-evasion
+ - attack.t1036.005
+ - attack.t1218.005
+logsource:
+ category: file_event
+ product: windows
+detection:
+ selection_hijacker:
+ TargetFilename|endswith: '\AppData\Roaming\MsgEdgeUpdate.exe'
+ selection_hta_payload:
+ TargetFilename|endswith: '\Temp\s.exe'
+ selection_winre_oem:
+ TargetFilename|contains: '\Recovery\OEM\'
+ TargetFilename|endswith:
+ - '.bat'
+ - '\ResetConfig.xml'
+ condition: 1 of selection_*
+falsepositives:
+ - OEM or imaging tools that legitimately write Recovery\OEM scripts during deployment
+level: high

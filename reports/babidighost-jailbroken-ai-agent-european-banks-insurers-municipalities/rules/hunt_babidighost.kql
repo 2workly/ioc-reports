@@ -1,0 +1,39 @@
+// 2Workly CTI | BabidiGhost AI-agent operation: PowerShell beacon, WinUpdSvc2 implant, staging/C2 | Microsoft Defender XDR / Sentinel (Advanced Hunting)
+// Report: https://2workly.com/iocs/babidighost-jailbroken-ai-agent-european-banks-insurers-municipalities
+let lookback = 30d;
+let BadIPs = dynamic(["45.92.111.116", "45.92.110.53"]);
+let BadHost = "cloud-z80lft07.hosteur.net";
+let TgBot = "api.telegram.org/bot8926517966";
+// 1) Staging, data delivery and C2 beacon listener
+let Net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP in (BadIPs) or RemoteUrl contains BadHost or RemoteUrl contains TgBot
+| extend Signal = strcat("BabidiGhost infrastructure contact port ", tostring(RemotePort));
+// 2) Beacon and implant execution, WinUpdSvc2 persistence commands
+let Proc = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where (FileName in~ ("powershell.exe", "pwsh.exe") and ProcessCommandLine contains @"\Windows\Temp\b.ps1")
+ or FileName =~ "WinUpdSvc2.exe"
+ or (FileName in~ ("schtasks.exe", "reg.exe") and ProcessCommandLine contains "WinUpdSvc2")
+ or ProcessCommandLine contains "45.92.111.116"
+| extend Signal = "BabidiGhost beacon / implant execution";
+// 3) Implant files on disk
+let Files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where (FileName =~ "b.ps1" and FolderPath contains @"\Windows\Temp")
+ or FileName =~ "WinUpdSvc2.exe"
+| extend Signal = "BabidiGhost implant file";
+// 4) Run key and Defender exclusions
+let Registry = DeviceRegistryEvents
+| where Timestamp > ago(lookback)
+| where (RegistryKey contains @"\CurrentVersion\Run" and (RegistryValueName contains "WinUpdSvc2" or RegistryValueData contains "WinUpdSvc2"))
+ or (RegistryKey contains @"\Windows Defender\Exclusions" and ActionType == "RegistryValueSet")
+| extend Signal = iff(RegistryKey contains "Exclusions", "Defender exclusion added (review)", "WinUpdSvc2 Run key");
+// 5) Scheduled tasks for WinUpdSvc2
+let Tasks = DeviceEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("ScheduledTaskCreated", "ScheduledTaskUpdated") and AdditionalFields contains "WinUpdSvc2"
+| extend Signal = "WinUpdSvc2 scheduled task";
+union Net, Proc, Files, Registry, Tasks
+| project Timestamp, DeviceName, Signal, ActionType, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, RegistryKey, RegistryValueName, RegistryValueData, RemoteIP, RemotePort, RemoteUrl
+| order by Timestamp desc

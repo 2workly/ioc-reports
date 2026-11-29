@@ -1,0 +1,324 @@
+[
+  {
+    "type": "domain",
+    "value": "masterdarky.com",
+    "description": "Attacker ScreenConnect relay (port 8041) and payload host",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "url",
+    "value": "https://masterdarky.com/WindowsUpdate.msi",
+    "description": "Stage-2 MSI containing the rebranded ScreenConnect client",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "sha256",
+    "value": "f8871b1561d5c77c297378a7f49c84de52a01ff297395544f0e95d13ef972841",
+    "description": "WindowsUpdate.WindowsClient.exe, rogue ScreenConnect client (relay masterdarky.com, port 8041)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filepath",
+    "value": "%LOCALAPPDATA%\\wclient_<8hex>\\Windows Update Agent\\WindowsUpdate.WindowsClient.exe",
+    "description": "Rogue client install path",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filepath",
+    "value": "%TEMP%\\wupdate_<8hex>.msi",
+    "description": "Downloaded stage-2 MSI",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filename",
+    "value": "update_224ac089.bat",
+    "description": "Guest-pushed first stage behind the November 12 compromise",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "argument",
+    "value": "xhsdf_wrwerhjf_shhdga",
+    "description": "Argument passed to the first-stage batch file",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filename",
+    "value": "update.bat",
+    "description": "File name sprayed by attacker guests",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filename",
+    "value": "update_<8hex>.bat",
+    "description": "File name pattern sprayed by attacker guests",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filename",
+    "value": "marker.txt",
+    "description": "Canary file pushed to test exploitation",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filepath",
+    "value": "../../../AppData/Roaming/Microsoft/Windows/STARTM~1/Programs/Startup/Sync.bat",
+    "description": "Path-traversal file name pushed by attacker guests",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filename",
+    "value": "Run-Lateral.bat",
+    "description": "Other guest-pushed file name",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "filename",
+    "value": "svc_payload.cmd",
+    "description": "Other guest-pushed file name",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "194.15.36.33",
+    "description": "IP that masterdarky.com resolves to",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "162.35.40.249",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "64.20.44.120",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "103.195.102.66",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "103.195.102.76",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "199.127.60.150",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "199.127.62.58",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "181.215.242.106",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "162.35.167.105",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "23.92.65.131",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "23.94.77.110",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "198.23.165.181",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "107.173.186.58",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "50.114.203.14",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "38.18.228.165",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "66.118.239.23",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "74.235.98.176",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "172.81.61.149",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "178.173.246.85",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "154.30.4.248",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "107.148.223.103",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "103.195.100.70",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "103.195.100.69",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "38.18.229.249",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "98.142.247.243",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "45.13.233.32",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "38.18.228.173",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "199.127.60.149",
+    "description": "Sprayer IP",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "91.224.92.167",
+    "description": "Pushed marker.txt canary (hand-operated guest)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "91.224.92.83",
+    "description": "Pushed Run-Lateral.bat",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "193.26.115.63",
+    "description": "Pushed Startup Sync.bat traversal",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "57.128.131.66",
+    "description": "Pushed Startup Sync.bat traversal",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  },
+  {
+    "type": "ip",
+    "value": "107.148.223.37",
+    "description": "Pushed svc_payload.cmd",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+  }
+]

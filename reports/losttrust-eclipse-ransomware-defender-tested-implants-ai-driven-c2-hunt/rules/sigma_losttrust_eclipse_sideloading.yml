@@ -1,0 +1,32 @@
+title: Security-Branded Executable Side-Loading a Same-Named DLL Outside Its Install Path
+id: edd30c8a-d3aa-49f6-94a3-cd6b0375e811
+status: experimental
+description: |
+ Detects the side-loading patterns SOCRadar documented for the LostTrust and Eclipse crew:
+ MpCmdRun.exe loading MpClient.dll from outside the Defender folders, and the TmAsEngine.exe
+ build name running from a user profile path.
+references:
+ - https://2workly.com/iocs/losttrust-eclipse-ransomware-defender-tested-implants-ai-driven-c2-hunt
+ - https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+author: 2Workly CTI
+date: 2026-11-26
+tags:
+ - attack.defense-evasion
+ - attack.t1574.001
+ - attack.t1036.005
+logsource:
+ category: image_load
+ product: windows
+detection:
+ selection_sideload:
+ Image|endswith: '\MpCmdRun.exe'
+ ImageLoaded|endswith: '\MpClient.dll'
+ filter_legit:
+ ImageLoaded|contains: 'Windows Defender'
+ selection_name:
+ Image|endswith: '\TmAsEngine.exe'
+ Image|contains: '\Users\'
+ condition: (selection_sideload and not filter_legit) or selection_name
+falsepositives:
+ - Portable or lab copies of Defender tools run from a custom folder
+level: high

@@ -1,0 +1,16 @@
+``` 2Workly CTI | ROMULUS ClickFix chain delivering CNCMachineRMS via Stardock DLL sideloading | Sysmon (Splunk Add-on for Sysmon). Adjust index/sourcetype to your environment. ```
+``` Report: https://2workly.com/iocs/romulus-clickfix-cncmachinerms-rat-stardock-dll-sideloading ```
+index=* (sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" OR source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational") EventCode IN (1, 3, 7, 11, 13, 22)
+| eval signal=case(
+ EventCode=3 AND in(DestinationIp, "167.76.44.160", "167.148.201.224", "93.152.213.151", "96.62.224.81", "151.240.151.223", "86.107.124.7", "86.109.75.7", "23.94.252.153", "2.27.248.127"), "ROMULUS C2 / delivery contact",
+ EventCode=22 AND match(QueryName, "(?i)(^|[.])cloubflare.$"), "ROMULUS C2 domain lookup",
+ EventCode=3 AND match(Image, "(?i)appdata.local.programs.stardock smart deelevation tool.deelevate64[.]exe$"), "Network from user-profile DeElevate64.exe",
+ EventCode=1 AND match(ParentImage, "(?i)(powershell|pwsh)[.]exe$") AND match(Image, "(?i)msiexec[.]exe$") AND match(CommandLine, "(?i)(iconedit2turb|isosimple|filesinspectorx|clipboardfusion|allmybasic)[.]msi"), "PowerShell to msiexec ROMULUS installer",
+ EventCode=1 AND match(Image, "(?i)appdata.local.programs.stardock smart deelevation tool.deelevate64[.]exe$"), "Stardock host running from user profile",
+ EventCode=1 AND match(Image, "(?i)(schtasks|reg)[.]exe$") AND match(CommandLine, "(?i)stardock deelevation tool"), "Stardock DeElevation Tool persistence command",
+ EventCode=7 AND (match(ImageLoaded, "(?i)i[+][+]u[.]dll$") OR match(Hashes, "(?i)(0457414c4504b70115798eee9c8384a8bf9e793461ffb2e0661a6dcc6ed4809f|3cd1484cc5bf10e22d79784beba58a75d7b126c46efb5e1a85d6aab884447621|b59a21a8d4c0c11a9ecbbdbe2a2938499c99c5ebb210c9c6db9683c7ad19f4c4|a27cafb84876a3374ef4aba1062345def6cd0b029eaf8e0dc44fa24fc943f3c6)")), "Stardock DLL sideload (I++u.dll chain)",
+ EventCode=11 AND match(TargetFilename, "(?i)(i[+][+]u[.]dll|stardock smart deelevation tool.build[.]dat|(iconedit2turb|isosimple|filesinspectorx|clipboardfusion|allmybasic)[.]msi)$"), "ROMULUS installer or loader file",
+ EventCode=13 AND match(TargetObject, "(?i)currentversion.run.stardock deelevation tool$"), "Run value Stardock DeElevation Tool")
+| where isnotnull(signal)
+| table _time host signal Image ParentImage CommandLine ImageLoaded Hashes TargetFilename TargetObject QueryName DestinationIp
+| sort - _time

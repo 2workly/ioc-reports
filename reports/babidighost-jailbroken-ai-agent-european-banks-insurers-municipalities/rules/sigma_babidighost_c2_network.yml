@@ -1,0 +1,29 @@
+title: Network Connection to BabidiGhost Staging and C2 Infrastructure (BabidiGhost)
+id: 915e3dd4-0d8e-4e5e-8d63-1bef7085ebbb
+status: experimental
+description: |
+ Detects connections to the BabidiGhost staging server 45.92.111.116 (open directory 8889,
+ data delivery 8890, beacon listener 8443), its hostname cloud-z80lft07.hosteur.net and the
+ secondary enumeration node 45.92.110.53, as reported by SOCRadar Research.
+references:
+ - https://2workly.com/iocs/babidighost-jailbroken-ai-agent-european-banks-insurers-municipalities
+ - https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
+author: 2Workly CTI
+date: 2026-11-20
+tags:
+ - attack.resource-development
+ - attack.t1584.004
+logsource:
+ category: network_connection
+ product: windows
+detection:
+ selection_ip:
+ DestinationIp:
+ - '45.92.111.116'
+ - '45.92.110.53'
+ selection_host:
+ DestinationHostname|contains: 'cloud-z80lft07.hosteur.net'
+ condition: 1 of selection_*
+falsepositives:
+ - Legitimate traffic to the hijacked small-business server's original services; review the process and port
+level: high

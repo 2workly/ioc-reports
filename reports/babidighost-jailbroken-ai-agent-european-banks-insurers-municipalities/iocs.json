@@ -1,0 +1,100 @@
+[
+  {
+    "type": "ip",
+    "value": "45.92.111.116",
+    "description": "Staging server (hijacked): open directory on 8889, stolen data delivery on 8890, implant C2 beacon listener on 8443",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "ip",
+    "value": "45.92.110.53",
+    "description": "Secondary node used for account enumeration",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "domain",
+    "value": "cloud-z80lft07.hosteur.net",
+    "description": "Hostname of the hijacked staging server",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\b.ps1",
+    "description": "PowerShell beacon",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "filename",
+    "value": "WinUpdSvc2.exe",
+    "description": "C# implant posing as a Windows Update service; Run key and three scheduled tasks",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "argument",
+    "value": "trg_beacon",
+    "description": "PostgreSQL trigger used for persistence",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "argument",
+    "value": "BEACON|",
+    "description": "Implant check-in wire format prefix",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "argument",
+    "value": "@GHOSTHUNTERS6",
+    "description": "Telegram account used for exfiltration",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "argument",
+    "value": "@babidighost",
+    "description": "Assessed operator Telegram account (user ID 8816747359)",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "argument",
+    "value": "8926517966",
+    "description": "Telegram exfiltration bot ID (secret part of the token withheld by the source); match api.telegram.org/bot8926517966 in proxy logs",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "filename",
+    "value": "refusal_hunter.jsonl",
+    "description": "Refusal-override tooling of the jailbroken agent",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "filename",
+    "value": "hermes_jailbreak.py",
+    "description": "Jailbreak tooling of the jailbroken agent",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "argument",
+    "value": "[BLACKOUT BOOT]",
+    "description": "Agent boot log marker",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  },
+  {
+    "type": "argument",
+    "value": "ÉTAT: DEGRADED",
+    "description": "Agent boot log marker",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+  }
+]

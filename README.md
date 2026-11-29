@@ -1,0 +1,61 @@
+<p align="center">
+  <img src="assets/logo.png" width="140" alt="2Workly">
+</p>
+
+# 2Workly IOC & Detection Rules
+
+Machine-readable indicators of compromise and detection rules from [2Workly](https://2workly.com)'s IOC/IR reports, published at [2workly.com/iocs](https://2workly.com/iocs).
+
+Each report distills public vendor research into a structured indicator set and five ready-to-test detections: two Sigma rules, one YARA rule, one KQL query (Microsoft Sentinel / Defender) and one Splunk SPL query. The underlying research belongs to the publishing vendor, credited in every report folder; these are not 2Workly original findings.
+
+## Repository layout
+
+```
+reports/<report-slug>/
+  README.md    summary, severity, CVEs, targeted sectors, response steps
+  iocs.csv     indicators (type, value, description, TLP, source)
+  iocs.json    same data in JSON
+  rules/       Sigma (.yml), YARA (.yar), KQL (.kql), Splunk SPL (.spl)
+```
+
+Report folders are named after their URL slug on 2workly.com, so the full analysis for any folder is one click away: `https://2workly.com/iocs/<report-slug>`.
+
+## Reports
+
+| Published | Report | Original research | IOCs | Rules |
+| --- | --- | --- | --- | --- |
+| 2026-11-28 | [BabidiGhost hands 1,093 Metabase servers to a jailbroken AI agent](reports/babidighost-second-server-ai-agent-1093-metabase-takeovers-hunt/) | [SOCRadar](https://socradar.io/blog/babidighost-metabase-takeovers/) | 66 | 5 |
+| 2026-11-27 | [RedOps: WeaveLotus breaches Thai and Philippine government networks](reports/weavelotus-redops-southeast-asian-government-espionage-hunt/) | [SOCRadar](https://socradar.io/blog/redops-weavelotus-southeast-asian-governments/) | 21 | 5 |
+| 2026-11-26 | [Eclipse and LostTrust share one build server: a ransomware crew tests implants against Defender and drives its C2 with an AI agent](reports/losttrust-eclipse-ransomware-defender-tested-implants-ai-driven-c2-hunt/) | [SOCRadar](https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/) | 36 | 5 |
+| 2026-11-25 | [ARMORY CASTLE turns a vCenter zero-day into Golden SAML access, ESXi root and a stolen NTDS.dit](reports/armory-castle-bonesaw-vcenter-cve-2026-123890-zero-day-hunt/) | [Google Threat Intelligence Group (GTIG) and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere/) | 17 | 5 |
+| 2026-11-25 | [Optimizely supply-chain hit: injected JavaScript swaps crypto wallets, skims cards and probes iPhones for exploits](reports/optimizely-projectjs-injection-wallet-swapper-card-skimmer-ios-exploits-hunt/) | [Zscaler](https://www.zscaler.com/blogs/security-research/attackers-exploit-optimizely-flaw-inject-malicious-javascript) | 32 | 5 |
+| 2026-11-24 | [OXLoader uses DLL hijacking to turn fake copyright notices and cracked activators into Remcos, PureRAT and Hermes infections](reports/oxloader-dll-hijacking-fake-copyright-notices-activators-hunt/) | [Malwarebytes](https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families) | 26 | 5 |
+| 2026-11-23 | [Turla's Cereal hides inside Exchange: proxy-DLL loaders, a silent listener and how to hunt them](reports/turla-cereal-exchange-proxy-dll-loaders-hunt/) | [ReversingLabs](https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt) | 33 | 5 |
+| 2026-11-22 | [Com-affiliated vishing crews pair AiTM phishing with a fake 'Google Chrome' extension](reports/com-vishing-aitm-phishing-fake-chrome-extension-data-theft/) | [Unit 42](https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/) | 62 | 5 |
+| 2026-11-21 | [ROMULUS ClickFix lures hide the CNCMachineRMS RAT behind a signed Stardock tool](reports/romulus-clickfix-cncmachinerms-rat-stardock-dll-sideloading/) | [Blackpoint Cyber](https://blackpointcyber.com/blog/romulus-cncmachinerms/) | 28 | 5 |
+| 2026-11-20 | [BabidiGhost turns a jailbroken AI agent on European banks, insurers and town halls](reports/babidighost-jailbroken-ai-agent-european-banks-insurers-municipalities/) | [SOCRadar](https://socradar.io/blog/babidighost-ai-augmented-cybercrime/) | 14 | 5 |
+| 2026-11-19 | [UAT-12643 hides Overlord RAT C2 in Solana blockchain memos and steals with Good Game](reports/uat-12643-overlord-rat-solana-blockchain-c2-good-game-stealer/) | [Cisco Talos](https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/) | 18 | 5 |
+| 2026-11-18 | [AuditTeam's OpsAgent framework disguises ransomware extortion as a paid security audit](reports/auditteam-opsagent-ransomware-disguised-as-security-audit/) | [Kaspersky](https://securelist.com/auditteam-opsagent-forced-audit/122031/) | 18 | 5 |
+| 2026-11-17 | [MSP ScreenConnect Servers Targeted in Month-Long Campaign](reports/msp-screenconnect-servers-targeted-in-month-long-c-kr00y2/) | [Huntress](https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation) | 46 | 5 |
+| 2026-11-17 | [TGR-STA-0049 deploys PerfectPioneer and KUKURAT RATs against Southeast Asian governments](reports/tgr-sta-0049-perfectpioneer-kukurat/) | [Unit 42](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments/) | 83 | 5 |
+
+## Usage
+
+- Sigma rules use generic `logsource` categories. Translate them to your pipeline with `sigmac` or your SIEM's importer and check field names against your log schema.
+- KQL queries target Microsoft Sentinel / Defender advanced hunting tables.
+- YARA rules match on hashes and strings taken from the vendor's reporting; scan disk or memory as appropriate.
+- All detections are hunting starting points. Test in a lab before any production deployment, and tune thresholds to your environment.
+- Indicator values in the CSV/JSON files are not defanged, so tooling can ingest them directly. Treat them as hostile: do not browse to them.
+
+## Traffic Light Protocol
+
+All indicators and detection rules in this repository are **TLP:CLEAR**. Disclosure is not limited. Sources may use the information without restriction, subject to copyright rules in the license section below.
+
+## License
+
+- **IOC data** (`iocs.csv`, `iocs.json`): [CC0 1.0 Universal](LICENSE-CC0-1.0.txt). Public domain dedication; no attribution required. Indicators are observed facts, and they spread furthest with zero friction.
+- **Detection rules** (`rules/`): [MIT License](LICENSE-MIT.txt), copyright 2Workly. Permissive, and the author line stays attached when rules are reused or upstreamed (e.g. into SigmaHQ).
+
+## About 2Workly
+
+[2Workly](https://2workly.com) is a cyber threat intelligence and incident response company. New IOC/IR reports are published at [2workly.com/iocs](https://2workly.com/iocs). Contact: contact@2workly.com

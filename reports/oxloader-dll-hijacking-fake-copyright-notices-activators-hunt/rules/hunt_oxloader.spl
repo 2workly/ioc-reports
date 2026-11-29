@@ -1,0 +1,9 @@
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" earliest=-30d
+(EventCode=22 OR EventCode=11 OR EventCode=1)
+| eval signal=case(
+ EventCode=22 AND (like(QueryName,"%guestsisfilesjpmp.com") OR like(QueryName,"%wovplaying.help") OR like(QueryName,"%biklonasmain.net") OR like(QueryName,"%videohostinginsort.net") OR like(QueryName,"%videovisitors.com")), "DNS query to OXLoader distribution domain",
+ EventCode=11 AND (like(lower(TargetFilename),"%.docx.exe") OR like(lower(TargetFilename),"%.pdf.exe") OR like(lower(TargetFilename),"%evidence_of_violation.zip")), "Copyright-lure file name",
+ EventCode=1 AND like(Image,"%cmd.exe") AND like(CommandLine,"%call set%") AND like(CommandLine,"%RunOnce%") AND like(CommandLine,"%ProgramData%"), "RunOnce persistence via split cmd variables",
+ true(), null())
+| where isnotnull(signal)
+| table _time host Image CommandLine QueryName TargetFilename signal

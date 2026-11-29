@@ -1,0 +1,436 @@
+[
+  {
+    "type": "hash",
+    "value": "930898e8b65e9cf4e2595ac4092042a707cca8922751e723ad8b86260655154a",
+    "description": "folderextension.crx - fake 'Google Chrome' extension, manifest v1.6.111 (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "hash",
+    "value": "ea8d30c42e758559e78bd1fe97f8849011beb7f24c7f092a066a5a62fa7fbe6f",
+    "description": "folderextension.zip - fake 'Google Chrome' extension package (SHA-256)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "url",
+    "value": "https://oskeysetup.com/files/folderextension.crx",
+    "description": "Download URL hosting the fake 'Google Chrome' extension (folderextension.crx)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "url",
+    "value": "https://oskeysetup.com/files/folderextension.zip",
+    "description": "Download URL hosting the fake 'Google Chrome' extension package (folderextension.zip)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "ip",
+    "value": "31.42.184.213",
+    "description": "Hosted oskeysetup.com, the extension distribution server",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "ip",
+    "value": "193.149.176.62",
+    "description": "Used to access compromised accounts",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "add-mfa.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "login-options.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "apply-passkey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "auth-sso.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "authenroll.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "configkeys.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "configurekey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "editmysso.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "enableoskey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "enrollmfa.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "enrollmfamethods.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "enrollssopasskey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "fastpasskeys.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "hostsso.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "installpasskey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "installsso.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "itkeyenroll.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "itkeyportal.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "itkeyupdate.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "keyconfiguration.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "keyenrollos.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "keyosregister.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "mfa-options.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "mfa-passkey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "mfa-registry.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "mfaoptions.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "mfapasskeysetup.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "mfaregister.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "mfasettings.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "my-passkey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "my-passkeys.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "myaccountapps.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "myaccountoptions.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "myapps2fa.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "mypasskeyapp.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "myssoapps.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "myssoauth.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "myssosettings.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "new-passkey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "nowsso.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "onboardpasskey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "oskeysetup.com",
+    "description": "Distribution server for the fake 'Google Chrome' extension; also an apex lure domain",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "oursso.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "passkey-mfa.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "passkeyconnect.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "register-mfa.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "register-passkeys.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "registermymfa.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "registersso.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "settingsportal.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "signinoptions.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "ssokeyportal.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "ssosettings.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "startmypasskey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "configuresso.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  },
+  {
+    "type": "domain",
+    "value": "makepasskey.com",
+    "description": "Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/"
+  }
+]

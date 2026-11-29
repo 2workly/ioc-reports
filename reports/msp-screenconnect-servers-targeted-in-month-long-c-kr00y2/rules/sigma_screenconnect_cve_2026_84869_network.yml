@@ -1,0 +1,32 @@
+title: Network Contact With CVE-2026-84869 Campaign Infrastructure
+id: 962be207-694d-4153-8c59-18a2764e4ac9
+status: experimental
+description: |
+ Detects DNS lookups or connections to masterdarky.com / 194.15.36.33, the
+ payload host and rogue ScreenConnect relay (port 8041) used in the Huntress-reported
+ CVE-2026-84869 campaign against MSP technician workstations.
+references:
+ - https://2workly.com/iocs/msp-screenconnect-servers-targeted-in-month-long-c-kr00y2
+ - https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation
+author: 2Workly CTI
+date: 2026-11-18
+tags:
+ - attack.command-and-control
+ - attack.t1219.002
+ - attack.resource-development
+ - attack.t1583.001
+logsource:
+ category: network_connection
+ product: windows
+detection:
+ selection_ip:
+ DestinationIp: '194.15.36.33'
+ selection_host:
+ DestinationHostname|endswith: 'masterdarky.com'
+ selection_rogue_relay:
+ DestinationPort: 8041
+ Image|endswith: '\WindowsUpdate.WindowsClient.exe'
+ condition: 1 of selection_*
+falsepositives:
+ - None expected; the domain and IP are attacker-operated per Huntress
+level: critical

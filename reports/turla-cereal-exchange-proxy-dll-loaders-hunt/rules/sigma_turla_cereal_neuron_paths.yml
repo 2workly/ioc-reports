@@ -1,0 +1,30 @@
+title: Turla Cereal CerealNeuron Listener Paths Requested on Exchange Front End
+id: b7f07309-811e-4da8-9e37-475886e1e7fd
+status: experimental
+description: |
+ Detects web requests to the five URL paths ReversingLabs lists for the CerealNeuron passive
+ listener of the Turla Cereal toolset, which imitate Outlook Web Access, Autodiscover and
+ ActiveSync endpoints on a compromised Exchange server.
+references:
+ - https://2workly.com/iocs/turla-cereal-exchange-proxy-dll-loaders-hunt
+ - https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt
+author: 2Workly CTI
+date: 2026-11-23
+tags:
+ - attack.command-and-control
+ - attack.t1071.001
+logsource:
+ category: webserver
+detection:
+ selection:
+ cs-uri-stem|contains:
+ - '/owa/sdds/'
+ - '/autodiscover/proxyservice/'
+ - '/autodiscover/microsoft.exchange.proxyservice/'
+ - '/autodiscover/integrated/api/'
+ - '/microsoft-server-activesync/integrated/api/'
+ condition: selection
+falsepositives:
+ - Legitimate Exchange or Autodiscover proxy traffic on similar paths; confirm the path against the five reported ones and the client source
+ - HTTP.sys listeners may not appear in IIS logs, so also check reverse-proxy and WAF logs
+level: medium

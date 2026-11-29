@@ -1,0 +1,27 @@
+// 2Workly CTI | OXLoader DLL hijacking, RunOnce persistence and distribution infrastructure | Microsoft Defender XDR / Sentinel (Advanced Hunting)
+// Report: https://2workly.com/iocs/oxloader-dll-hijacking-fake-copyright-notices-activators-hunt
+let lookback = 30d;
+let BadDomains = dynamic(["guestsisfilesjpmp.com", "wovplaying.help", "biklonasmain.net", "videohostinginsort.net", "videovisitors.com", "oz-cloud.com", "smartkitcheneg.com"]);
+let BadIPs = dynamic(["217.60.102.123", "91.92.243.204"]);
+let BadMd5 = dynamic(["ac8547f5af42dc6932367ebcb162fb0e", "a9d620b690f84d552986a4872d57849e", "b97730ba59b158f400e67050406cb3ea", "27b3fd4a4ac2c2f62f7b175ca904c8f7", "5a0b0bae87a464228398696517fcf6f5"]);
+// 1) Network to listed infrastructure
+let Net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP in (BadIPs) or RemoteUrl has_any (BadDomains)
+| project Timestamp, DeviceName, Signal = "Connection to OXLoader infrastructure", Detail = strcat(RemoteUrl, " ", RemoteIP), Proc = InitiatingProcessFileName;
+// 2) Known file hashes
+let Hashes = DeviceFileEvents
+| where Timestamp > ago(lookback) and MD5 in (BadMd5)
+| project Timestamp, DeviceName, Signal = "Known OXLoader file (MD5)", Detail = FolderPath, Proc = InitiatingProcessFileName;
+// 3) Double-extension executables and the evidence archive
+let Lures = DeviceFileEvents
+| where Timestamp > ago(lookback) and ActionType == "FileCreated"
+| where FileName contains ".docx.exe" or FileName contains ".pdf.exe" or FileName =~ "Evidence_of_Violation.zip"
+| project Timestamp, DeviceName, Signal = "Copyright-lure file name", Detail = FolderPath, Proc = InitiatingProcessFileName;
+// 4) RunOnce built through split cmd variables
+let Persist = DeviceProcessEvents
+| where Timestamp > ago(lookback) and FileName =~ "cmd.exe"
+| where ProcessCommandLine contains "call set" and ProcessCommandLine contains "RunOnce" and ProcessCommandLine contains "ProgramData"
+| project Timestamp, DeviceName, Signal = "RunOnce persistence via split cmd variables", Detail = ProcessCommandLine, Proc = FileName;
+union Net, Hashes, Lures, Persist
+| order by Timestamp desc

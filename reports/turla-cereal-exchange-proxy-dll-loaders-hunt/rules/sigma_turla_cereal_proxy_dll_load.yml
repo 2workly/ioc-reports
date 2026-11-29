@@ -1,0 +1,41 @@
+title: Turla Cereal Unsigned Proxy DLL Loaded by Exchange Transport or WMI Host
+id: 1d33026e-f2bb-4196-96b0-d40fa4013a0d
+status: experimental
+description: |
+ Detects an unsigned DLL with a borrowed Windows or Exchange component name loaded by
+ EdgeTransport.exe or WmiPrvSE.exe, the host processes ReversingLabs advises reviewing for
+ the Turla Cereal proxy-DLL loaders (CerealLoader, also tracked as BlankPage and CerealMood).
+references:
+ - https://2workly.com/iocs/turla-cereal-exchange-proxy-dll-loaders-hunt
+ - https://www.reversinglabs.com/blog/inside-turlas-cereal-12-exchange-loaders-older-traces-and-new-ways-to-hunt
+author: 2Workly CTI
+date: 2026-11-23
+tags:
+ - attack.defense-evasion
+ - attack.persistence
+ - attack.t1574.001
+ - attack.t1036.005
+logsource:
+ category: image_load
+ product: windows
+detection:
+ selection_process:
+ Image|endswith:
+ - '\EdgeTransport.exe'
+ - '\WmiPrvSE.exe'
+ selection_dll:
+ ImageLoaded|endswith:
+ - '\version.dll'
+ - '\WTSAPI32.dll'
+ - '\SensApi.dll'
+ - '\dbghelp.dll'
+ - '\ncobjapi.dll'
+ - '\wbemcomn.dll'
+ - '\Microsoft.Ceres.dll'
+ - '\Microsoft.Search.Platform.dll'
+ filter_signed:
+ Signed: 'true'
+ condition: selection_process and selection_dll and not filter_signed
+falsepositives:
+ - Unsigned native image cache or mixed-mode Exchange assemblies; baseline against a known-good host of the same Exchange build
+level: high

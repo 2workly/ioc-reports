@@ -1,0 +1,184 @@
+[
+  {
+    "type": "ip",
+    "value": "217.60.102.123",
+    "description": "LOLD C2",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "ip",
+    "value": "91.92.243.204",
+    "description": "LOLD C2",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "domain",
+    "value": "guestsisfilesjpmp.com",
+    "description": "OXLoader distribution domain",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "domain",
+    "value": "wovplaying.help",
+    "description": "OXLoader distribution domain",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "domain",
+    "value": "biklonasmain.net",
+    "description": "OXLoader distribution domain",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "domain",
+    "value": "videohostinginsort.net",
+    "description": "OXLoader distribution domain",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "domain",
+    "value": "videovisitors.com",
+    "description": "OXLoader distribution domain",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "url",
+    "value": "oz-cloud.com/oz-cloud.zip",
+    "description": "OXLoader distribution URL (defanged in source)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "url",
+    "value": "smartkitcheneg.com/lskg9021oasIgfwqow2.zip",
+    "description": "OXLoader distribution URL (defanged in source)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "hash",
+    "value": "ac8547f5af42dc6932367ebcb162fb0e",
+    "description": "UnityPlayer.dll, trojanized DLL (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "hash",
+    "value": "a9d620b690f84d552986a4872d57849e",
+    "description": "Encrypted shellcode, manifest.json (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "hash",
+    "value": "b97730ba59b158f400e67050406cb3ea",
+    "description": "Decrypted shellcode (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "hash",
+    "value": "27b3fd4a4ac2c2f62f7b175ca904c8f7",
+    "description": "Donut module, PE loader (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "hash",
+    "value": "5a0b0bae87a464228398696517fcf6f5",
+    "description": "LOLD payload (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "filename",
+    "value": "Evidence_of_Violation.zip",
+    "description": "Malicious archive downloaded from Google Sites",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "filename",
+    "value": "evidence_of_violation.docx.exe",
+    "description": "Renamed WinWord.exe with double extension",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "filename",
+    "value": "Travel_Point_Conditions.docx.exe",
+    "description": "Renamed WinWord.exe with double extension",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "filename",
+    "value": "WindowsCodecs.dll",
+    "description": "Trojanized DLL that decrypts OXLoader in the fake PDF lure",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "filename",
+    "value": "msvcr100.dll",
+    "description": "Trojanized DLL used to start OXLoader",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "filename",
+    "value": "awindows.storage.dll",
+    "description": "Signed DLL whose extra .text section receives the decrypted shellcode",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "filename",
+    "value": "manifest.json",
+    "description": "Holds encrypted shellcode (also seen as Dependencies.manifest or titles.png)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\ProgramData\\{random 7 characters}\\fl studio pro.exe",
+    "description": "Copied executable launched by the RunOnce value",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "argument",
+    "value": "LOLD_",
+    "description": "Mutex name tied to the LOLD downloader",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "url",
+    "value": "/ws/publisher?deviceId=",
+    "description": "HTTP path attributed to the Hermes family (ports 8093, 8080, 8700)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "url",
+    "value": "/api/client/report",
+    "description": "HTTP path attributed to the Hermes family (ports 8093, 8080, 8700)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  },
+  {
+    "type": "url",
+    "value": "/api/modules/client-recovery/1.1.8",
+    "description": "HTTP path attributed to the Hermes family (ports 8093, 8080, 8700)",
+    "tlp": "CLEAR",
+    "source_url": "https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families"
+  }
+]

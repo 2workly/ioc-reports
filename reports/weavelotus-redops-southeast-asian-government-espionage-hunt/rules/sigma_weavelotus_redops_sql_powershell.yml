@@ -1,0 +1,31 @@
+title: SQL Server Spawning PowerShell or GodPotato Binary
+id: d07e8653-3b7a-49ff-8db0-70e27ef9249e
+status: experimental
+description: |
+ Detects the SQL Server to PowerShell chain and the GodPotato binary name that SOCRadar
+ documented in the WeaveLotus RedOps intrusion at a legislative organization.
+references:
+ - https://2workly.com/iocs/weavelotus-redops-southeast-asian-government-espionage-hunt
+ - https://socradar.io/blog/redops-weavelotus-southeast-asian-governments/
+author: 2Workly CTI
+date: 2026-11-27
+tags:
+ - attack.execution
+ - attack.t1059.001
+ - attack.privilege-escalation
+ - attack.t1068
+logsource:
+ category: process_creation
+ product: windows
+detection:
+ selection_sql:
+ ParentImage|endswith: '\sqlservr.exe'
+ Image|endswith:
+ - '\powershell.exe'
+ - '\pwsh.exe'
+ selection_potato:
+ Image|endswith: '\dbsvc.bin'
+ condition: selection_sql or selection_potato
+falsepositives:
+ - Database maintenance jobs that call PowerShell through xp_cmdshell
+level: high

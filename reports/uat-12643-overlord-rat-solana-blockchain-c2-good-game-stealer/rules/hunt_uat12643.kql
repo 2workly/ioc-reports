@@ -1,0 +1,47 @@
+// 2Workly CTI | UAT-12643 Overlord RAT / Good Game stealer / clipboard hijacker | Microsoft Defender XDR / Sentinel (Advanced Hunting)
+// Report: https://2workly.com/iocs/uat-12643-overlord-rat-solana-blockchain-c2-good-game-stealer
+let lookback = 30d;
+let StagingIP = dynamic(["41.216.188.11"]);
+let BadSha256 = dynamic([
+ "b7dfd524b305f476eebf5fc05c4689ed105df44e66353b0d21212a2192c9c26c", "16622bb8df60403217ccf8e326e2e9e718e01c85d7b52fe5c5e1cf44d62d25c8",
+ "b0b636f5c7e40af94aacf9ebd9a696dac57debcd628127414248908562380d33", "5a52d6773840fd5ab45d781d572d9fbd6a8dacb08dcda65036ce8b28548a5224",
+ "f1e5174084bfded283b9dcf081615478e6941d12b652793197556beb72cc7588", "f7951b11be06d59a3e8fdd9bde4f19869978de8385c9107129c635b2cdba5082",
+ "19ca4e0e8e7dd62d130afbfed49646f1566dce2633cf937b848d990da3e3e9a2", "1b268a08e83839f6e89acf0987657776398de2ba5a323b04b1dd3925ce3a5b45",
+ "c8f9ce4b58acec3ce5640041cbc6d4802e30b2dded4a88766ee2de2cefde45f7", "eb5730784e7d63e1fe38a0bc28be8f2210666662e9a660efcc3282f0489ef870",
+ "68786345f67152eb0d52bb198b5904924cfbdbf50c078432e5329e5d02fc6659"
+]);
+// 1) Known UAT-12643 files
+let Hashes = union DeviceFileEvents, DeviceProcessEvents, DeviceImageLoadEvents
+| where Timestamp > ago(lookback)
+| where SHA256 in (BadSha256)
+| extend Signal = "Known UAT-12643 file (SHA-256)";
+// 2) LOLBin downloaders used by the lures
+let Downloaders = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where (FileName =~ "MpCmdRun.exe" and ProcessCommandLine contains "-DownloadFile")
+ or (FileName =~ "certutil.exe" and ProcessCommandLine contains "urlcache" and ProcessCommandLine contains "http")
+ or (FileName =~ "MSBuild.exe" and ProcessCommandLine contains "dl.xml")
+ or (FileName =~ "mshta.exe" and ProcessCommandLine contains ".hta")
+ or ProcessCommandLine contains "41.216.188.11"
+| extend Signal = "LOLBin payload download";
+// 3) Dropper, hijacker and WinRE OEM persistence files
+let Files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where (FileName =~ "MsgEdgeUpdate.exe" and FolderPath contains @"\AppData\Roaming")
+ or (FileName =~ "s.exe" and FolderPath contains @"\Temp")
+ or (FolderPath contains @"\Recovery\OEM" and (FileName endswith ".bat" or FileName =~ "ResetConfig.xml"))
+| extend Signal = "UAT-12643 file artifact";
+// 4) Run-key persistence and Task Manager lockout
+let Registry = DeviceRegistryEvents
+| where Timestamp > ago(lookback)
+| where (RegistryKey contains @"\CurrentVersion\Run" and RegistryValueName in~ ("Zoipers", "MsgEdgeUpdate"))
+ or (RegistryValueName =~ "DisableTaskMgr" and RegistryValueData == "1")
+| extend Signal = "Run key / DisableTaskMgr";
+// 5) Staging and C2 server
+let Net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP in (StagingIP)
+| extend Signal = strcat("UAT-12643 staging/C2 contact port ", tostring(RemotePort));
+union Hashes, Downloaders, Files, Registry, Net
+| project Timestamp, DeviceName, Signal, ActionType, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, RegistryKey, RegistryValueName, RemoteIP, RemotePort, SHA256
+| order by Timestamp desc

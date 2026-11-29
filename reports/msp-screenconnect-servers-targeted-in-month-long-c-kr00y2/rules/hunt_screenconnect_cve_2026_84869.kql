@@ -1,0 +1,50 @@
+// 2Workly CTI | CVE-2026-84869 ScreenConnect MSP campaign | Microsoft Defender XDR / Sentinel (Advanced Hunting)
+// Report: https://2workly.com/iocs/msp-screenconnect-servers-targeted-in-month-long-c-kr00y2
+let lookback = 30d;
+let C2Domain = "masterdarky.com";
+let C2IP = "194.15.36.33";
+let RogueClientSha256 = "f8871b1561d5c77c297378a7f49c84de52a01ff297395544f0e95d13ef972841";
+let SprayerIPs = dynamic([
+ "162.35.40.249", "64.20.44.120", "103.195.102.66", "103.195.102.76",
+ "199.127.60.150", "199.127.62.58", "181.215.242.106", "162.35.167.105",
+ "23.92.65.131", "23.94.77.110", "198.23.165.181", "107.173.186.58",
+ "50.114.203.14", "38.18.228.165", "66.118.239.23", "74.235.98.176",
+ "172.81.61.149", "178.173.246.85", "154.30.4.248", "107.148.223.103",
+ "103.195.100.70", "103.195.100.69", "38.18.229.249", "98.142.247.243",
+ "45.13.233.32", "38.18.228.173", "199.127.60.149", "91.224.92.167",
+ "91.224.92.83", "193.26.115.63", "57.128.131.66", "107.148.223.37"
+]);
+// 1) Technician host client running guest-pushed files from its Temp folder
+let ScChild = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where InitiatingProcessFileName =~ "ScreenConnect.WindowsClient.exe"
+| where ProcessCommandLine matches regex @"(?i)(update_[0-9a-f]{8}\.bat|update\.bat|marker\.txt|Run-Lateral\.bat|svc_payload\.cmd|Sync\.bat|xhsdf_wrwerhjf_shhdga)"
+ or (FileName in~ ("cmd.exe", "powershell.exe", "wscript.exe", "notepad.exe", "notepad++.exe") and ProcessCommandLine contains @"\Temp")
+| extend Signal = "ScreenConnect client ran guest-pushed file";
+// 2) Payload download, MSI admin-image unpack, rogue client
+let Chain = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where ProcessCommandLine contains C2Domain
+ or ProcessCommandLine contains "xhsdf_wrwerhjf_shhdga"
+ or (FileName =~ "msiexec.exe" and ProcessCommandLine matches regex @"(?i)\s/a\s.*wupdate_[0-9a-f]{8}\.msi")
+ or (FolderPath contains @"\AppData\Local\wclient_" and FileName =~ "WindowsUpdate.WindowsClient.exe")
+ or SHA256 == RogueClientSha256
+| extend Signal = "Rogue ScreenConnect install chain";
+// 3) Network contact with payload host / relay (port 8041) or reported sprayer IPs
+let Net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP == C2IP or RemoteUrl contains C2Domain
+ or (RemotePort == 8041 and InitiatingProcessFileName =~ "WindowsUpdate.WindowsClient.exe")
+ or RemoteIP in (SprayerIPs)
+| extend Signal = iff(RemoteIP in (SprayerIPs), "Contact with reported sprayer IP", "Contact with masterdarky.com relay");
+// 4) Files dropped by the chain
+let Files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where SHA256 == RogueClientSha256
+ or (FolderPath contains @"\AppData\Local\wclient_" and FileName =~ "WindowsUpdate.WindowsClient.exe")
+ or FileName matches regex @"(?i)^wupdate_[0-9a-f]{8}\.msi$"
+ or (FolderPath contains @"\Start Menu\Programs\Startup" and FileName =~ "Sync.bat")
+| extend Signal = "Campaign file artifact";
+union ScChild, Chain, Net, Files
+| project Timestamp, DeviceName, Signal, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine, RemoteIP, RemotePort, RemoteUrl, SHA256
+| order by Timestamp desc

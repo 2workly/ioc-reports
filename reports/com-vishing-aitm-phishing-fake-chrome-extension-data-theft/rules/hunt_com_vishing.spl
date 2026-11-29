@@ -1,0 +1,5 @@
+index=sysmon EventCode=22
+| regex QueryName="(add-mfa|login-options|apply-passkey|auth-sso|authenroll|configkeys|configurekey|editmysso|enableoskey|enrollmfa|enrollssopasskey|fastpasskeys|hostsso|installpasskey|installsso|itkeyenroll|itkeyportal|itkeyupdate|keyconfiguration|keyenrollos|keyosregister|mfa-options|mfa-passkey|mfa-registry|mfaoptions|mfapasskeysetup|mfaregister|mfasettings|my-passkey|my-passkeys|myaccountapps|myaccountoptions|myapps2fa|mypasskeyapp|myssoapps|myssoauth|myssosettings|new-passkey|nowsso|onboardpasskey|oskeysetup|oursso|passkey-mfa|passkeyconnect|register-mfa|register-passkeys|registermymfa|registersso|settingsportal|signinoptions|ssokeyportal|ssosettings|startmypasskey|configuresso|makepasskey)"
+| eval signal="DNS query matching Com-affiliated vishing lure infrastructure (Unit 42)"
+| stats count by QueryName, Computer, signal
+| sort -count

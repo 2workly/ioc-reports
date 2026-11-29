@@ -1,0 +1,29 @@
+type,value,description,tlp,source_url
+hash,6761aad48a3f987238994d92bca97e4b8550e0150607bd67b47b1b6366a371fc,"SHA-256 of ISOSimple.msi, malicious installer",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,91a22cf3154944897cbcaffc7d20d4596e972d280ee134197d41d8d8eefb0fe2,"SHA-256 of IconEdit2Turb.msi, malicious installer posing as Stardock Smart DeElevation Tool",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,9ac13a8ef7bab76c4d074385fd783e8c9542a8db7a166c3d3921a48add092455,"SHA-256 of FilesInspectorX.msi, malicious installer",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,917f2bc33faba15236be1bf6c5a121dbca3fdf38b56c03ad08e6c46b464509fe,"SHA-256 of ClipboardFusion.msi, malicious installer",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,f4d7c5321bb0d1bda439304a753bcf9b467b98ca53c7e9493b9c2c3451092e4a,"SHA-256 of AllMyBasic.msi, malicious installer",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,0457414c4504b70115798eee9c8384a8bf9e793461ffb2e0661a6dcc6ed4809f,"SHA-256 of DeElevator64.dll, modified sideloaded DLL",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,3cd1484cc5bf10e22d79784beba58a75d7b126c46efb5e1a85d6aab884447621,"SHA-256 of I++u.dll, malicious loader dependency",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,b59a21a8d4c0c11a9ecbbdbe2a2938499c99c5ebb210c9c6db9683c7ad19f4c4,"SHA-256 of senddmp.resources.dll, executable-memory helper",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,a27cafb84876a3374ef4aba1062345def6cd0b029eaf8e0dc44fa24fc943f3c6,"SHA-256 of res.dll, additional loader component",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+hash,d3fda1e6cf886fd530bf62e2d16c39ad23ed12a2c933fc211f1f4876ceaa033e,"SHA-256 of Build.dat, concealed shellcode carrier",CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+filepath,%LOCALAPPDATA%\Programs\Stardock Smart DeElevation Tool\,Malicious installation directory,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+argument,HKCU\Software\Microsoft\Windows\CurrentVersion\Run : Stardock DeElevation Tool,Registry Run persistence value,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+argument,Stardock DeElevation Tool,Scheduled task used for persistence,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+filepath,CNCMachineRMS\tasks,Family-specific task directory built by the RAT,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+filename,task_payload.bin,Task payload filename used by the RAT,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,167.76.44.160,ROMULUS C2 server; also served ClipboardFusion.msi,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,167.148.201.224,ROMULUS C2 server; also served ClipboardFusion.msi,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,93.152.213.151,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,96.62.224.81,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,151.240.151.223,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,86.107.124.7,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,86.109.75.7,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,23.94.252.153,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+ip,2.27.248.127,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+domain,cloubflare.top,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+domain,cloubflare.net,ROMULUS C2 server,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+url,http://167.76.44.160/app/5dbd80d34839/ClipboardFusion.msi,ClipboardFusion.msi delivery URL,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/
+url,http://167.148.201.224/app/5dbd80d34839/ClipboardFusion.msi,ClipboardFusion.msi delivery URL,CLEAR,https://blackpointcyber.com/blog/romulus-cncmachinerms/

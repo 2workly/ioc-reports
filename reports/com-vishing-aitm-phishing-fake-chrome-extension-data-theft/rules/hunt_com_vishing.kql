@@ -1,0 +1,18 @@
+// Hunt: Com-affiliated vishing/AiTM phishing and scripted M365 collection (Unit 42)
+let LureDomains = dynamic(["add-mfa.com", "login-options.com", "apply-passkey.com", "auth-sso.com", "authenroll.com", "configkeys.com", "configurekey.com", "editmysso.com", "enableoskey.com", "enrollmfa.com", "enrollmfamethods.com", "enrollssopasskey.com", "fastpasskeys.com", "hostsso.com", "installpasskey.com", "installsso.com", "itkeyenroll.com", "itkeyportal.com", "itkeyupdate.com", "keyconfiguration.com", "keyenrollos.com", "keyosregister.com", "mfa-options.com", "mfa-passkey.com", "mfa-registry.com", "mfaoptions.com", "mfapasskeysetup.com", "mfaregister.com", "mfasettings.com", "my-passkey.com", "my-passkeys.com", "myaccountapps.com", "myaccountoptions.com", "myapps2fa.com", "mypasskeyapp.com", "myssoapps.com", "myssoauth.com", "myssosettings.com", "new-passkey.com", "nowsso.com", "onboardpasskey.com", "oskeysetup.com", "oursso.com", "passkey-mfa.com", "passkeyconnect.com", "register-mfa.com", "register-passkeys.com", "registermymfa.com", "registersso.com", "settingsportal.com", "signinoptions.com", "ssokeyportal.com", "ssosettings.com", "startmypasskey.com", "configuresso.com", "makepasskey.com"]);
+let ScriptedUA = dynamic(["python-requests/2.34.2", "kiota-dotnet/1.17.1", "Microsoft.Graph.Client/6.2.0", "python-httpx"]);
+union
+ (DnsEvents
+ | where Name has_any (LureDomains)
+ | extend Signal = "DNS query to Com vishing lure domain"),
+ (SigninLogs
+ | where UserAgent has_any (ScriptedUA)
+ | extend Signal = "Scripted M365 sign-in user agent"),
+ (CloudAppEvents
+ | where UserAgent has_any (ScriptedUA)
+ | extend Signal = "Scripted cloud app activity user agent"),
+ (AuditLog
+ | where OperationName contains "Add registered device" or OperationName contains "strong authentication"
+ | extend Signal = "Possible unauthorized MFA device enrollment")
+| project TimeGenerated, Signal, Name, UserAgent, OperationName, IPAddress, UserPrincipalName
+| sort by TimeGenerated desc

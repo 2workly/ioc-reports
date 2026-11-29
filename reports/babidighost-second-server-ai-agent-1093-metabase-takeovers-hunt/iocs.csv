@@ -1,0 +1,67 @@
+type,value,description,tlp,source_url
+ip,110.42.146.198,"Operational agent host, a compromised third-party server",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,121.4.132.191,"Command host, Redis cron callback on port 9911, agent clone",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,121.4.151.2,Compromised database host used as a pivot,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.108.18,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.108.37,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.108.146,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.108.159,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.108.189,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.109.13,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.109.33,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.109.152,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.109.164,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.110.53,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.110.155,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.111.87,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.111.105,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.111.116,"Actor VPS fleet, SYSTEM beacon C2 on port 8443",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.111.163,"Actor VPS fleet, SOCKS egress on ports 1080 and 9099",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,45.92.111.202,Actor VPS fleet,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,51.83.77.108,"Beacon command hive, port 18146",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,173.212.212.139,Actor SSH node,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,31.70.118.121,Agent clone,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,178.94.198.42,"Residential proxy used for Swiss operations, port 44638",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,102.244.78.61,"Proxy, port 8085",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,176.124.206.150,"Proxy, port 8443",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,91.134.141.4,Proxy,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,51.194.78.118,Proxy,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,31.58.44.24,Proxy,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+ip,149.14.242.250,Proxy,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+domain,myminfin-spf-financesbe.xyz,MyMinfin phishing,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+domain,fldubai.com,Domain listed by SOCRadar,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+domain,healthaxis.dev,Domain listed by SOCRadar,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+domain,messaging.ng,Domain listed by SOCRadar,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+domain,cloud-waauienp.hosteur.net,Hostname listed by SOCRadar,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+domain,a.pinggy.io,"Tunneling service, port 443",CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+url,gofile.io/d/swAjpUcg,Exfiltration link,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+url,gofile.io/d/K3UdQAs5,Exfiltration link,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,bee1a859307a6028c0cc59d5fb9270c0fd07d594006a424edfebb1865b1bf3d2,tftpg (Go) (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,6e123e7f3202a8c1e9b1f94d8941580a25135382b99e8d3e34fb858bba311348,busybox (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,9318ee068ddfff41a97cde2fe67892277ab368cb918ae89acf38e5f6dce788ed,efs_wire (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,97bb3b02d23a5980fc9c15a1a270e692da1923f103f920d5b16d4931d5ab55e7,cloudflared (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,d458f41242afd4b9f9cf720a7da9f09fccf22755313017a70c0fc3794efd6398,gateway.py (withdrawal-hijack proxy) (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,82b7fe311d6f756229a9ae47efd7764e84c99180114a52f86bdd7bd181c8b8d8,exploit_plex.py (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,5a77966fb5b8fee43ff0565f847b0f21e01303aa1bc3bc0fc052faf05881a6de,harvest.py (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,9e8ab3bd468803fe32e3ed1be9c184b30fa6fe0ff84e56aa6dc4130510797098,wallethunt.sh (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,5dc17385e274af58fb6703ef1036a942f3be85a8a10bc98cec5b22a9a637fe71,gsx_d9e342.php (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,dd5663bbe6a7cd75a98e2fe26289024356247edcf5070d12f9502d93a1ccd922,Sync.apk (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,18e9d4c8cd4004fc55cc097eadb5bb0e880dcc118b14a9f6d8bcbda3f4862e26,t15.bin (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,1fb07477ad2c08107467baa95d48a0827bcc507d18343ca210ade1971f98570f,recon.bat (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+sha256,0bf47dccc6d25aa310cbcfc5433eae960f6adfbcacaa825b16ab564cf04fa07a,inventaire_d.bat (SHA-256),CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filepath,/usr/local/lib/hermes-agent-0214,Hermes Agent install path,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filepath,/opt/hermes-venv,Agent virtual environment,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filepath,/root/.hermes,Agent home directory,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filepath,/opt/ghostmesh,Actor tooling path,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filepath,/etc/ghost_keys,Actor key store,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filepath,/usr/local/bin/ramguard.sh,Actor script,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filename,ghostscan-tg.service,Actor systemd service,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filename,gsx_d9e342.php,Web shell,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filename,beacon.php,Web shell name,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+filename,cmd.php,Web shell name,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+argument,POST /api/session/reset_password (400) then GET /api/user/current (200),Metabase request pattern from the same source,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+argument,*@bhsp-ops.local,Metabase backdoor admin email pattern,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+argument,*@admin.local,Metabase backdoor admin email pattern,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+argument,@babidighost (8333070479),Actor primary Telegram account,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+argument,@Medhikada (7331444579),Actor secondary Telegram account,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/
+argument,ghost-rce,SSH key comment,CLEAR,https://socradar.io/blog/babidighost-metabase-takeovers/

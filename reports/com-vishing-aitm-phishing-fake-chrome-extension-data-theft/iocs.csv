@@ -1,0 +1,63 @@
+type,value,description,tlp,source_url
+hash,930898e8b65e9cf4e2595ac4092042a707cca8922751e723ad8b86260655154a,"folderextension.crx - fake 'Google Chrome' extension, manifest v1.6.111 (SHA-256)",CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+hash,ea8d30c42e758559e78bd1fe97f8849011beb7f24c7f092a066a5a62fa7fbe6f,folderextension.zip - fake 'Google Chrome' extension package (SHA-256),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+url,https://oskeysetup.com/files/folderextension.crx,Download URL hosting the fake 'Google Chrome' extension (folderextension.crx),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+url,https://oskeysetup.com/files/folderextension.zip,Download URL hosting the fake 'Google Chrome' extension package (folderextension.zip),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+ip,31.42.184.213,"Hosted oskeysetup.com, the extension distribution server",CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+ip,193.149.176.62,Used to access compromised accounts,CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,add-mfa.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,login-options.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,apply-passkey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,auth-sso.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,authenroll.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,configkeys.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,configurekey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,editmysso.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,enableoskey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,enrollmfa.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,enrollmfamethods.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,enrollssopasskey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,fastpasskeys.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,hostsso.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,installpasskey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,installsso.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,itkeyenroll.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,itkeyportal.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,itkeyupdate.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,keyconfiguration.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,keyenrollos.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,keyosregister.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,mfa-options.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,mfa-passkey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,mfa-registry.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,mfaoptions.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,mfapasskeysetup.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,mfaregister.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,mfasettings.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,my-passkey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,my-passkeys.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,myaccountapps.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,myaccountoptions.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,myapps2fa.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,mypasskeyapp.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,myssoapps.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,myssoauth.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,myssosettings.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,new-passkey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,nowsso.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,onboardpasskey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,oskeysetup.com,Distribution server for the fake 'Google Chrome' extension; also an apex lure domain,CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,oursso.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,passkey-mfa.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,passkeyconnect.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,register-mfa.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,register-passkeys.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,registermymfa.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,registersso.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,settingsportal.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,signinoptions.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,ssokeyportal.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,ssosettings.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,startmypasskey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,configuresso.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/
+domain,makepasskey.com,Com-affiliated vishing/AiTM phishing infrastructure (apex lure domain),CLEAR,https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/

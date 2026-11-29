@@ -1,0 +1,27 @@
+title: AuditTeam AV/EDR Killer - Jiangmin kvcore.sys Driver Load
+id: 6eb56bf3-aa92-4278-9143-72294c914305
+status: experimental
+description: |
+ Detects loading of kvcore.sys, the validly signed Beijing Jiangmin Antivirus (KV series)
+ driver that AuditTeam's AV/EDR killer abuses to terminate about 220 security, monitoring
+ and backup processes before running its cryptor (Kaspersky GReAT).
+references:
+ - https://2workly.com/iocs/auditteam-opsagent-ransomware-disguised-as-security-audit
+ - https://securelist.com/auditteam-opsagent-forced-audit/122031/
+author: 2Workly CTI
+date: 2026-11-18
+tags:
+ - attack.defense-evasion
+ - attack.t1562.001
+logsource:
+ category: driver_load
+ product: windows
+detection:
+ selection_name:
+ ImageLoaded|endswith: '\kvcore.sys'
+ selection_hash:
+ Hashes|contains: 'MD5=109CDC24CCD4872A3E4BF6F2D4F3C3D4'
+ condition: 1 of selection_*
+falsepositives:
+ - Hosts that legitimately run Jiangmin KV antivirus (verify the product is deployed and approved)
+level: high

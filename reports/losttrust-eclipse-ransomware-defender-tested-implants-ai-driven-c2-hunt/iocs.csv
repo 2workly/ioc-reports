@@ -1,0 +1,37 @@
+type,value,description,tlp,source_url
+ip,146.70.101.162,"C2, build and storage server",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,151.236.22.111,Operations host,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,104.238.140.55,Staging server,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,149.28.253.84,C2 callback (clubown.com),CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,151.236.19.63,C2 callback (sunnygardendz.com),CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,95.179.140.183,"Suspected C2 front end, seen only in the lab firewall allow-list",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,23.106.39.48,"Operator test host, source of test implants",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+ip,185.42.61.67,External address of implants registered from the operators' test lab,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,clubown.com,"C2 callback, registered May 30, 2026",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,sunnygardendz.com,"C2 callback, registered March 2021",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,mimarjewellery.com,C2 callback embedded in Streamer builds,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,bssrzwkhugoi.net,C2 callback embedded in a Streamer build,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,lojo2.com,HTSOCKS C2 from the decrypted configuration,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,www.customerlop.top,"Linux agent C2, port 443",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,rasedy.com,"ScreenConnect relay, port 8041, registered May 2, 2026",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,020db89d41e277f9e3825d71fe61dda6473d62eca1bc8b019c2cfe5c49412fc3,Streamer implant (SHA-256),CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,8d7613ff3552619aa18e0e6ab5d35cbc12abb425b24e1f4a18d0bbc606e0c845,Streamer test build posing as a security product component (SHA-256),CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,2b3cd56181e1e6b6b2f11155bb9d28d988171137ee61d94910316119ba8f3291,"Side-loading library, Defender naming (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,982cc14b38f939e40cf4968965803a269a7e9fa82d9a7d4d7fc001cbda3c6faf,"Side-loading library, second build, Defender naming (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,ab9c907819a629a8506c87beaf99c88a4cca2dd74f031e12f274f4a1f2bf44b9,Side-loading library test build (SHA-256),CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,422893c72755d769b499f4e677221cfbe4209edc8768526a6bba8c118c0151f8,HTSOCKS tunneling library (SHA-256),CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,f2d86abbb8f49cf19be5d910e87bfce5e1f62525a46a2da833e7daf04809a13b,"msedge.dll, side-loaded library posing as Microsoft Edge (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,a04a732678f95f80a6361ef95312b995b0336898cb66d9ffce63b9ed7803d096,"agent.bin, Linux C2 agent (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,3fb0fa16dbacde33402242cb71d2eed04550eec14f7a6670ec92785f05612d96,"conhost.exe, staging binary posing as Console Host (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,0e0929abab8ef578fcf4a3972e3561799a7c96b506e72888159c29e75e35b032,"MifithteDispatcher.exe, staging binary (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,4e8764755acc376b948b8b0bc3311d87ad8062877c361286584f0ece713358d8,"RenoTool.exe, staging binary (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,0e18fe7e2584eb2dbb592e308519aeb5b8b4d403c2f3dfe2b1e214ef108cefcd,"FDTELib1.exe, staging loader (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+sha256,c3a11abfc4986b904ad3d835f26099b1596cfd43654522301a47f0f582573204,"FDTELib1.dll, staging loader library (SHA-256)",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+filename,MpClient.dll,Malicious library side-loaded by the signed Defender command-line tool,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+filename,TmAsEngine.exe,Streamer build named like a security product component,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+filename,FDTELib1.exe,Staging loader,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+filename,FDTELib1.dll,Staging loader library,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,metacrptmytukkj7ajwjovdpjqzd7esg5v3sg344uzhigagpezcqlpyd.onion,MetaEncryptor/LostTrust leak-site onion service,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+domain,metacrpttdfpbm4qoxzcrqqgr6e6zafpazgxm72knmujw2mwvi34rwad.onion,MetaEncryptor/LostTrust leak-site onion service,CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+argument,serial 1dfdb8c353d0dba64f5f837cb7ebb868,"Code-signing certificate CN=HTSOCKS Build Signing, signs the HTSOCKS library",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
+argument,SHA256:MwicNxZp8tYhrsB4bX+aIuHVOEacXQ6EHgqAk32c5QU,"SSH public-key fingerprint (comment tunnel3-node), check authorized_keys on Linux hosts",CLEAR,https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/

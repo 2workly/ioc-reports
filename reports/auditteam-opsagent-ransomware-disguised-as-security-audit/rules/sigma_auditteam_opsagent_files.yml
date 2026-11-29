@@ -1,0 +1,34 @@
+title: AuditTeam OpsAgent and AV/EDR Killer File Artifacts
+id: 6b1ee5ff-b8cd-461a-9faa-068fab3115ff
+status: experimental
+description: |
+ Detects files written to the paths Kaspersky lists for AuditTeam's OpsAgent framework
+ (syscache.dat in ProgramData / LocalAppData cache folders and CLR_v4.0), the
+ C:\Users\Public\kv_dbg.log file and the kvcore.sys AV/EDR killer driver.
+references:
+ - https://2workly.com/iocs/auditteam-opsagent-ransomware-disguised-as-security-audit
+ - https://securelist.com/auditteam-opsagent-forced-audit/122031/
+author: 2Workly CTI
+date: 2026-11-18
+tags:
+ - attack.defense-evasion
+ - attack.t1562.001
+logsource:
+ category: file_event
+ product: windows
+detection:
+ selection_syscache:
+ TargetFilename|endswith:
+ - '\ProgramData\Microsoft\Windows\Caches\syscache.dat'
+ - '\AppData\Local\Microsoft\Windows\Caches\syscache.dat'
+ - '\AppData\Local\Microsoft\CLR_v4.0\syscache.dat'
+ selection_kvlog:
+ TargetFilename|endswith: '\Users\Public\kv_dbg.log'
+ selection_driver:
+ TargetFilename|endswith:
+ - '\System32\drivers\kvcore.sys'
+ - '\Sysnative\drivers\kvcore.sys'
+ condition: 1 of selection_*
+falsepositives:
+ - Jiangmin KV antivirus installations (kvcore.sys only)
+level: high

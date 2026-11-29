@@ -1,0 +1,8 @@
+index=* sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" (EventCode=22 OR EventCode=3 OR EventCode=7) earliest=-30d
+| eval signal=case(
+ EventCode=22 AND match(QueryName,"(clubown|sunnygardendz|mimarjewellery|lojo2|rasedy)[.]com$|bssrzwkhugoi[.]net$|customerlop[.]top$"), "DNS query to LostTrust or Eclipse callback domain",
+ EventCode=3 AND match(DestinationIp,"^(146[.]70[.]101[.]162|151[.]236[.]22[.]111|104[.]238[.]140[.]55|149[.]28[.]253[.]84|151[.]236[.]19[.]63|95[.]179[.]140[.]183|23[.]106[.]39[.]48|185[.]42[.]61[.]67)$"), "Connection to LostTrust or Eclipse infrastructure",
+ EventCode=7 AND like(Image,"%MpCmdRun.exe") AND like(ImageLoaded,"%MpClient.dll") AND NOT like(ImageLoaded,"%Windows Defender%"), "Defender tool side-loading MpClient.dll from outside its folder",
+ true(), null())
+| where isnotnull(signal)
+| table _time host Image QueryName DestinationIp ImageLoaded signal

@@ -1,0 +1,128 @@
+[
+  {
+    "type": "hash",
+    "value": "d3e49dceb89a25f5da4ff0c42e996857",
+    "description": "OpsAgent stager (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "hash",
+    "value": "bd4c327ad208cb722ad25e43ea3f35fc",
+    "description": "OpsAgent stager (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "hash",
+    "value": "5d1425ab3dad1d2de053f69529d227e1",
+    "description": "OpsAgent stager (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "hash",
+    "value": "f0d5752054f6b7af1325ea340c4326d0",
+    "description": "OpsAgent stager (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "hash",
+    "value": "83768e994c6bb72d0b430b98a71ec8d6",
+    "description": "OpsAgent stager (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "hash",
+    "value": "109cdc24ccd4872a3e4bf6f2d4f3c3d4",
+    "description": "Driver of a legitimate antivirus product abused by the AV/EDR killer module (MD5)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\ProgramData\\Microsoft\\Windows\\Caches\\syscache.dat",
+    "description": "OpsAgent-related file path",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Users\\{username}\\AppData\\Local\\Microsoft\\Windows\\Caches\\syscache.dat",
+    "description": "OpsAgent-related file path",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Users\\{username}\\AppData\\Local\\Microsoft\\CLR_v4.0\\syscache.dat",
+    "description": "OpsAgent-related file path",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "filepath",
+    "value": "{modulepath}\\syscache.dat",
+    "description": "OpsAgent-related file path (next to the module)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "filepath",
+    "value": "{TempPath}\\syscache.dat",
+    "description": "OpsAgent-related file path (temp folder)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Users\\Public\\kv_dbg.log",
+    "description": "File path listed in the source IOCs (kv_ naming matches the KV driver)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Sysnative\\drivers\\kvcore.sys",
+    "description": "AV/EDR killer driver path",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\System32\\drivers\\kvcore.sys",
+    "description": "AV/EDR killer driver path",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "domain",
+    "value": "d19v1tntmz2i98.cloudfront.net",
+    "description": "OpsAgent C2 (CloudFront subdomain); added to GitHub Jan 29, 2026, first seen Feb 21, 2026",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "domain",
+    "value": "d35htktbyt7nxc.cloudfront.net",
+    "description": "OpsAgent C2 (CloudFront subdomain); added to GitHub Aug 20, 2026, first seen Sep 6, 2026",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "ip",
+    "value": "157.20.104.111",
+    "description": "OpsAgent C2 (AS 136557); added to GitHub Aug 19, 2026, first seen Aug 24, 2026",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  },
+  {
+    "type": "url",
+    "value": "https://github.com/RonaldCMalcolm1983/staticPage",
+    "description": "Public GitHub repository used as a dead drop for encrypted C2 addresses (removed November 2026)",
+    "tlp": "CLEAR",
+    "source_url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+  }
+]
