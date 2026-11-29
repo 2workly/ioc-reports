@@ -2,34 +2,34 @@ title: BabidiGhost Agent Host Paths and Web Shell Names
 id: 497dcbd3-132a-4c0a-b71a-a13b3711d61f
 status: experimental
 description: |
- Detects files and paths that SOCRadar documented on the BabidiGhost operational host,
- including the Hermes Agent install, actor tooling directories and web shell names.
+  Detects files and paths that SOCRadar documented on the BabidiGhost operational host,
+  including the Hermes Agent install, actor tooling directories and web shell names.
 references:
- - https://2workly.com/iocs/babidighost-second-server-ai-agent-1093-metabase-takeovers-hunt
- - https://socradar.io/blog/babidighost-metabase-takeovers/
+  - https://2workly.com/iocs/babidighost-second-server-ai-agent-1093-metabase-takeovers-hunt
+  - https://socradar.io/blog/babidighost-metabase-takeovers/
 author: 2Workly CTI
 date: 2026-11-28
 tags:
- - attack.persistence
- - attack.t1505.003
- - attack.command-and-control
- - attack.t1090.003
+  - attack.persistence
+  - attack.t1505.003
+  - attack.command-and-control
+  - attack.t1090.003
 logsource:
- category: file_event
- product: linux
+  category: file_event
+  product: linux
 detection:
- selection_path:
- TargetFilename|contains:
- - '/usr/local/lib/hermes-agent-0214'
- - '/opt/hermes-venv'
- - '/opt/ghostmesh'
- - '/etc/ghost_keys'
- - '/usr/local/bin/ramguard.sh'
- selection_shell:
- TargetFilename|endswith:
- - '/gsx_d9e342.php'
- - '/ghostscan-tg.service'
- condition: selection_path or selection_shell
+  selection_path:
+    TargetFilename|contains:
+      - '/usr/local/lib/hermes-agent-0214'
+      - '/opt/hermes-venv'
+      - '/opt/ghostmesh'
+      - '/etc/ghost_keys'
+      - '/usr/local/bin/ramguard.sh'
+  selection_shell:
+    TargetFilename|endswith:
+      - '/gsx_d9e342.php'
+      - '/ghostscan-tg.service'
+  condition: selection_path or selection_shell
 falsepositives:
- - Legitimate installs of the Hermes Agent under the same paths
+  - Legitimate installs of the Hermes Agent under the same paths
 level: high
