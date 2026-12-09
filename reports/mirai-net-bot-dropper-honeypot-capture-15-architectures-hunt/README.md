@@ -17,7 +17,7 @@
 
 - The hit: One source address, 160.119.66.206, opened 15 Telnet connections in five seconds, logged in with factory router credentials, fingerprinted the device with /bin/busybox BOTNET and dropped the script.
 
-- The loader: It pulls a net.<architecture> binary over plain HTTP from /bins/ on the same server, covering 15 CPU architectures, from x86_64 to MIPS, ARM, PowerPC and SPARC. Routers, cameras and embedded Linux are the targets.
+- The loader: It pulls a `net.<architecture>` binary over plain HTTP from /bins/ on the same server, covering 15 CPU architectures, from x86_64 to MIPS, ARM, PowerPC and SPARC. Routers, cameras and embedded Linux are the targets.
 
 - Not new, still alive: The same loader and server appear in public honeypot write-ups from September and October 2026. Our capture is independent, first-party confirmation that the operation is still running today.
 
