@@ -1,0 +1,20 @@
+// 2Workly CTI | Mirai-variant net_bot loader (honeypot capture 2026-11-29) | Microsoft Defender XDR / Sentinel (Advanced Hunting)
+// Report: https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+let lookback = 30d;
+// 1) Any contact with the distribution server
+let Net = DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where RemoteIP == "160.119.66.206"
+| project Timestamp, DeviceName, Signal = "Connection to net_bot distribution server", Detail = strcat(RemoteIP, ":", RemotePort), Proc = InitiatingProcessFileName;
+// 2) Loader behavior: fingerprint command, downloads, artifact names
+let Proc = DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where ProcessCommandLine has_any ("busybox BOTNET", "/bins/net.", "net_bot", "net_http.sh")
+| project Timestamp, DeviceName, Signal = "net_bot loader or fingerprint command", Detail = ProcessCommandLine, Proc = FileName;
+// 3) Artifacts on disk
+let Files = DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where FileName has_any ("net_bot", "net_http.sh") or SHA256 == "39be6853a8204ce6455a373a6ffb4cb4672d4a62d90be69f7d6eeb66cda10b96"
+| project Timestamp, DeviceName, Signal = "net_bot artifact or the captured loader itself", Detail = FolderPath, Proc = InitiatingProcessFileName;
+union Net, Proc, Files
+| order by Timestamp desc

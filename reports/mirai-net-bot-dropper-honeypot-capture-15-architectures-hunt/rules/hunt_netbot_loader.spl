@@ -1,0 +1,10 @@
+index=* earliest=-30d ("busybox BOTNET" OR "/bins/net." OR "net_bot" OR "net_http.sh" OR "160.119.66.206")
+| eval signal=case(
+    like(_raw, "%busybox BOTNET%"), "Mirai device fingerprint command",
+    like(_raw, "%/bins/net.%"), "Bot binary download from distribution server",
+    like(_raw, "%160.119.66.206%"), "Traffic to net_bot distribution server",
+    like(_raw, "%net_http.sh%"), "Earlier-stage loader artifact on host",
+    like(_raw, "%net_bot%"), "net_bot artifact on host",
+    true(), null())
+| where isnotnull(signal)
+| table _time host source sourcetype signal _raw

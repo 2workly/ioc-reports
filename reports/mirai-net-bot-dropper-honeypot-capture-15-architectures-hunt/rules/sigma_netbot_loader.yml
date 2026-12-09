@@ -1,0 +1,29 @@
+title: Mirai-Variant net_bot Loader Execution or Device Fingerprint
+id: 71fdf805-1a9f-4356-9ea5-20cb7fb95f6f
+status: experimental
+description: |
+  Detects execution traces of the net_bot loader captured by 2Workly honeypots on
+  2026-11-29: the busybox BOTNET fingerprint command, the net_bot and net_http.sh
+  artifact names, and downloads of /bins/net.* binaries.
+references:
+  - https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+author: 2Workly CTI
+date: 2026-11-30
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_fingerprint:
+    CommandLine|contains: 'busybox BOTNET'
+  selection_artifacts:
+    CommandLine|contains:
+      - 'net_bot'
+      - 'net_http.sh'
+      - '/bins/net.'
+  condition: 1 of selection_*
+falsepositives:
+  - Security research and honeypot operators working with this campaign
+level: high

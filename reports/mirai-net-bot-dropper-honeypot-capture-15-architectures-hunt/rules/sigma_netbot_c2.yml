@@ -1,0 +1,22 @@
+title: Connection to net_bot Mirai Distribution Server
+id: 84902d18-9c43-4553-a80e-4a665b4bf9d8
+status: experimental
+description: |
+  Detects any network connection to 160.119.66.206, the single address that scanned
+  2Workly sensors and serves the net.<architecture> bot binaries under /bins/.
+references:
+  - https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+author: 2Workly CTI
+date: 2026-11-30
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: network_connection
+detection:
+  selection_c2:
+    DestinationIp: '160.119.66.206'
+  condition: selection_c2
+falsepositives:
+  - Threat-intelligence lookups by security staff
+level: high

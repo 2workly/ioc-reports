@@ -1,0 +1,9 @@
+type,value,description,tlp,source_url
+sha256,39be6853a8204ce6455a373a6ffb4cb4672d4a62d90be69f7d6eeb66cda10b96,"Shell-script loader captured in our honeypot 2026-11-29 09:59:48 UTC, 3,241 bytes; quarantined, never executed. Public reports name it kla.sh",CLEAR,https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+ip,160.119.66.206,Scanner and distribution server in one: source of the Telnet logins and host of /bins/net.* over HTTP; flagged by 41 intelligence sources,CLEAR,https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+url,http://160.119.66.206/bins/net.x86_64,x86-64 bot binary; the pattern net.<architecture> repeats for all 15 architectures,CLEAR,https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+url,http://160.119.66.206/bins/net.arm7,"ARMv7 bot binary, confirmed on the server in public URL records since November 9, 2026",CLEAR,https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+filename,net_bot,Name the loader saves and runs every downloaded binary as,CLEAR,https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+filename,net_http.sh,Earlier-stage artifact deleted by the loader before each new drop,CLEAR,https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+filename,kla.sh,Name used for a nearly identical script (different hash) in public honeypot write-ups,CLEAR,https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt
+argument,/bin/busybox BOTNET,Mirai-family device fingerprint command run in every attack session,CLEAR,https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt

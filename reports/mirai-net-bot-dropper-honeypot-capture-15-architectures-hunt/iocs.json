@@ -1,0 +1,58 @@
+[
+  {
+    "type": "sha256",
+    "value": "39be6853a8204ce6455a373a6ffb4cb4672d4a62d90be69f7d6eeb66cda10b96",
+    "description": "Shell-script loader captured in our honeypot 2026-11-29 09:59:48 UTC, 3,241 bytes; quarantined, never executed. Public reports name it kla.sh",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt"
+  },
+  {
+    "type": "ip",
+    "value": "160.119.66.206",
+    "description": "Scanner and distribution server in one: source of the Telnet logins and host of /bins/net.* over HTTP; flagged by 41 intelligence sources",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt"
+  },
+  {
+    "type": "url",
+    "value": "http://160.119.66.206/bins/net.x86_64",
+    "description": "x86-64 bot binary; the pattern net.<architecture> repeats for all 15 architectures",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt"
+  },
+  {
+    "type": "url",
+    "value": "http://160.119.66.206/bins/net.arm7",
+    "description": "ARMv7 bot binary, confirmed on the server in public URL records since November 9, 2026",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "net_bot",
+    "description": "Name the loader saves and runs every downloaded binary as",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "net_http.sh",
+    "description": "Earlier-stage artifact deleted by the loader before each new drop",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt"
+  },
+  {
+    "type": "filename",
+    "value": "kla.sh",
+    "description": "Name used for a nearly identical script (different hash) in public honeypot write-ups",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt"
+  },
+  {
+    "type": "argument",
+    "value": "/bin/busybox BOTNET",
+    "description": "Mirai-family device fingerprint command run in every attack session",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/mirai-net-bot-dropper-honeypot-capture-15-architectures-hunt"
+  }
+]
