@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | [NemesIIS: one HTTP request to code execution on unpatched IIS](reports/nemesiis-cve-2026-142748-iis-aspnet-rce-hunt/) | [Searchlight Cyber](https://www.slcyber.io/research/nemesiis) | 14 | 4 |
 | 2026-11-29 | [Q-Dir and DesktopOK trojanized: official downloads plant a Python RAT](reports/q-dir-desktopok-trojanized-softwareok-installers-updates-python-rat-hunt/) | [AhnLab ASEC](https://asec.ahnlab.com/en/96827/) | 26 | 5 |
 | 2026-11-28 | [BabidiGhost hands 1,093 Metabase servers to a jailbroken AI agent](reports/babidighost-second-server-ai-agent-1093-metabase-takeovers-hunt/) | [SOCRadar](https://socradar.io/blog/babidighost-metabase-takeovers/) | 66 | 5 |
 | 2026-11-27 | [RedOps: WeaveLotus breaches Thai and Philippine government networks](reports/weavelotus-redops-southeast-asian-government-espionage-hunt/) | [SOCRadar](https://socradar.io/blog/redops-weavelotus-southeast-asian-governments/) | 21 | 5 |
