@@ -1,0 +1,128 @@
+[
+  {
+    "type": "sha256",
+    "value": "2146a9c89601763189a3369e23ed9df93d0e7de9d57d68cd2aa53c8566297356",
+    "description": "bendi.py, 40KB build",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "sha256",
+    "value": "f04343dea19a7571b3a7bb3e523b9d32d8e50d58201e60e7770e4a72648fbe64",
+    "description": "install.sh (December packaging)",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "sha256",
+    "value": "f62f2aa67f92c530178b0e39b16596fc9810aeda7ccee093d8433e15c7f3abce",
+    "description": "install_tm.sh (December packaging)",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "sha256",
+    "value": "806c1a4193780bbdfdc3db8606747edf12cdc16e8b38e318ed86928c5ce95457",
+    "description": "Earlier public build (Hennigar)",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "sha256",
+    "value": "00b374d5249b32ab298f86c2137962e6bf1f71e03c4db8e3ae169b601480d730",
+    "description": "Earlier public build (networkshard v3 / Pillai)",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "sha256",
+    "value": "c3c7e0c540aa0bfdea56f7607dd263bcddd742ce3065f001b45be880b563414b",
+    "description": "Earlier installer packaging (Hennigar)",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "sha256",
+    "value": "1680dbf5ef7013539ef5c43fc987b5fdacdbd9784789328ca3cda82f76bf693c",
+    "description": "Earlier installer packaging (Hennigar)",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "domain",
+    "value": "del.sou.pp.ua",
+    "description": "Staging host; seen serving April, May and December 2026, down at Pillai's September check",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "domain",
+    "value": "sou.pp.ua",
+    "description": "Earlier dedupe API",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "domain",
+    "value": "sexy.pp.ua",
+    "description": "Komari panel",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "ip",
+    "value": "144.22.238.238",
+    "description": "Upload source, OCI sa-saopaulo-1, probably a victim",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "ip",
+    "value": "193.123.242.254",
+    "description": "networkshard v2/v3 source",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "ip",
+    "value": "165.1.75.106",
+    "description": "networkshard v2/v3 source",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "filepath",
+    "value": "/usr/lib/.sys-net/dbus-helper",
+    "description": "Komari agent binary (service systemd-network-component, formerly dbus-network-component)",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "filepath",
+    "value": "/usr/lib/systemd/.systemd-journald",
+    "description": "Traffmonetizer install (fake service systemd-journald)",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "filepath",
+    "value": "/usr/lib/.sysd-scan/",
+    "description": "Scanner directory",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "filepath",
+    "value": "/usr/lib/.sysd-monitor",
+    "description": "Monitor path",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  },
+  {
+    "type": "filepath",
+    "value": "/var/lib/.sysd-data/",
+    "description": "Data directory",
+    "tlp": "CLEAR",
+    "source_url": "https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture"
+  }
+]
