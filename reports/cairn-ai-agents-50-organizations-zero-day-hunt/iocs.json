@@ -1,0 +1,65 @@
+[
+  {
+    "type": "sha256",
+    "value": "5cbd8c7c0e461950b4c5570f190abb92b957ed57b88a6ac7bbf2a2280f5b1a87",
+    "description": "SNOWLIGHT dropper pulled by the Cairn agent on compromised Linux hosts",
+    "tlp": "CLEAR",
+    "source_url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack"
+  },
+  {
+    "type": "sha256",
+    "value": "8d7ac70542daeb27de4dd74ab606ccae3365fe619fbec42924f6d7ba44f50363",
+    "description": "VSHELL payload deployed after SNOWLIGHT",
+    "tlp": "CLEAR",
+    "source_url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack"
+  },
+  {
+    "type": "ip",
+    "value": "170.205.30.211",
+    "description": "Cairn server used by the Zscaler-reported operator",
+    "tlp": "CLEAR",
+    "source_url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack"
+  },
+  {
+    "type": "domain",
+    "value": "asdqwe.faoiai68.xyz",
+    "description": "SNOWLIGHT and VSHELL staging and C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack"
+  },
+  {
+    "type": "ip",
+    "value": "170.205.31.53",
+    "description": "SNOWLIGHT and VSHELL staging and C2 server",
+    "tlp": "CLEAR",
+    "source_url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack"
+  },
+  {
+    "type": "ip",
+    "value": "154.44.31.4",
+    "description": "Cairn controller for the CL-STA-1238 campaign Unit 42 reported (Hong Kong, AS979)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/"
+  },
+  {
+    "type": "ip",
+    "value": "82.29.129.54",
+    "description": "Staging server and attack egress for the CL-STA-1238 campaign (US, AS142036)",
+    "tlp": "CLEAR",
+    "source_url": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/"
+  },
+  {
+    "type": "ip",
+    "value": "142.4.98.145",
+    "description": "Address in the AWS-reported September 2026 Cairn campaign records",
+    "tlp": "CLEAR",
+    "source_url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/"
+  },
+  {
+    "type": "ip",
+    "value": "142.4.107.34",
+    "description": "Address in the AWS-reported September 2026 Cairn campaign records",
+    "tlp": "CLEAR",
+    "source_url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/"
+  }
+]

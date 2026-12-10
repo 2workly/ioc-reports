@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [Cairn: AI agents breached 50+ organizations and found a zero-day](reports/cairn-ai-agents-50-organizations-zero-day-hunt/) | [Zscaler ThreatLabz](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | 9 | 5 |
 | 2026-12-09 | [NemesIIS: one HTTP request to code execution on unpatched IIS](reports/nemesiis-cve-2026-142748-iis-aspnet-rce-hunt/) | [Searchlight Cyber](https://www.slcyber.io/research/nemesiis) | 14 | 4 |
 | 2026-12-06 | [The BEEWAVE1 stager: a telnet-delivered Monero miner stager with a C2 keepalive, rewritten between sessions](reports/beewave1-stager-telnet-monero-miner-c2-keepalive-honeypot-capture/) | [2Workly research](https://2workly.com/iocs/beewave1-stager-telnet-monero-miner-c2-keepalive-honeypot-capture) | 14 | 0 |
 | 2026-12-03 | [The bendi.py Worm Locks Its Own Keys: New Internals from a 2Workly Honeypot Capture](reports/bendi-py-worm-locks-its-own-keys-honeypot-capture/) | [2Workly research](https://2workly.com/iocs/bendi-py-worm-locks-its-own-keys-honeypot-capture) | 18 | 0 |

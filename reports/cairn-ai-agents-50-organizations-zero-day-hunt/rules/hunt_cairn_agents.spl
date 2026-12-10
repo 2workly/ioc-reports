@@ -1,0 +1,5 @@
+index=sysmon EventCode=1
+| where ParentImage LIKE "%php-fpm%" OR ParentImage LIKE "%apache2%" OR ParentImage LIKE "%httpd%" OR ParentImage LIKE "%nginx%"
+| where Image LIKE "%/sh" OR Image LIKE "%/bash" OR Image LIKE "%/curl" OR Image LIKE "%/wget"
+| eval signal="web_server_shell_spawn"
+| table _time host ParentImage Image CommandLine User signal

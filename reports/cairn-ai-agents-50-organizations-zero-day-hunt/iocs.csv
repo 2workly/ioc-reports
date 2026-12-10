@@ -1,0 +1,10 @@
+type,value,description,tlp,source_url
+sha256,5cbd8c7c0e461950b4c5570f190abb92b957ed57b88a6ac7bbf2a2280f5b1a87,SNOWLIGHT dropper pulled by the Cairn agent on compromised Linux hosts,CLEAR,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+sha256,8d7ac70542daeb27de4dd74ab606ccae3365fe619fbec42924f6d7ba44f50363,VSHELL payload deployed after SNOWLIGHT,CLEAR,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+ip,170.205.30.211,Cairn server used by the Zscaler-reported operator,CLEAR,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+domain,asdqwe.faoiai68.xyz,SNOWLIGHT and VSHELL staging and C2 server,CLEAR,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+ip,170.205.31.53,SNOWLIGHT and VSHELL staging and C2 server,CLEAR,https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+ip,154.44.31.4,"Cairn controller for the CL-STA-1238 campaign Unit 42 reported (Hong Kong, AS979)",CLEAR,https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/
+ip,82.29.129.54,"Staging server and attack egress for the CL-STA-1238 campaign (US, AS142036)",CLEAR,https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/
+ip,142.4.98.145,Address in the AWS-reported September 2026 Cairn campaign records,CLEAR,https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+ip,142.4.107.34,Address in the AWS-reported September 2026 Cairn campaign records,CLEAR,https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/

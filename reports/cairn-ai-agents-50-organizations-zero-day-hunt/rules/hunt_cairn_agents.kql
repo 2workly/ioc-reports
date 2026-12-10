@@ -1,0 +1,23 @@
+// Cairn agent playbook: admin route enumeration plus web server shell spawns
+let Lookback = 7d;
+let WebHits = CommonSecurityLog
+| where TimeGenerated > ago(Lookback)
+| where RequestURL contains "/admin"
+    or RequestURL contains "/api/admin"
+    or RequestURL contains "verify-otp"
+    or RequestURL contains "/.env"
+    or RequestURL contains "/.git"
+    or RequestURL contains "docker"
+    or RequestURL contains "backup"
+| summarize RouteProbes = count(), DistinctRoutes = dcount(RequestURL), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by SourceIP, DestinationIP
+| where DistinctRoutes >= 10;
+let ShellSpawn = DeviceProcessEvents
+| where TimeGenerated > ago(Lookback)
+| where InitiatingProcessFileName in~ ("php-fpm", "apache2", "httpd", "nginx", "w3wp.exe")
+| where FileName in~ ("sh", "bash", "dash", "curl", "wget", "powershell.exe")
+| project TimeGenerated, SourceIP = "", DestinationIP = "", AccountName, FileName, ProcessCommandLine;
+WebHits
+| extend Signal = "route_enumeration"
+| union (ShellSpawn | extend Signal = "web_shell_spawn")
+| project Signal, TimeGenerated, SourceIP, DestinationIP, AccountName, FileName, ProcessCommandLine, RouteProbes, DistinctRoutes
+| order by TimeGenerated desc

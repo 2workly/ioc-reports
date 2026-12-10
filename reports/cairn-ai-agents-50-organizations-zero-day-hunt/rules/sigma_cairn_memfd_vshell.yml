@@ -1,0 +1,30 @@
+title: SNOWLIGHT fallback - payload executed from memfd with kworker masquerade
+id: 2132186d-7e16-43bc-b4fe-73ba68b53f7e
+status: experimental
+description: |
+  Detects execution of an in-memory payload from memfd, the technique VShell uses
+  after the SNOWLIGHT dropper stages it, including the [kworker/0:2] process name
+  masquerade documented by Sysdig for UNC5174 tooling reused in the Cairn campaign.
+references:
+  - https://2workly.com/iocs/cairn-ai-agents-50-organizations-zero-day-hunt
+  - https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+  - https://www.sysdig.com/blog/unc5174-chinese-threat-actor-vshell
+author: 2Workly CTI
+date: 2026/12/10
+tags:
+  - attack.defense_evasion
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_memfd:
+    Image|contains: 'memfd:'
+  selection_masquerade:
+    Image|contains: 'kworker'
+  condition: selection_memfd or selection_masquerade
+falsepositives:
+  - Legitimate software that loads payloads through memfd_create on modern kernels
+  - Kernel threads are not user processes; verify the parent and the file descriptor path
+level: medium
