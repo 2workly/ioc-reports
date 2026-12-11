@@ -1,0 +1,33 @@
+title: PLUME CASTLE - Web or WinRM worker opens SMB, WinRM or RPC to an internal host
+id: 9c1d7e42-3b18-4a77-8c05-2f6b9d0e71ab
+status: experimental
+description: |
+  COLDSTART runs inside w3wp.exe and wsmprovhost.exe and moves laterally over WinRM and
+  SMB from those processes instead of spawning a shell. Web workers have no business
+  opening 445, 5985, 5986 or 135 to internal infrastructure.
+references:
+  - https://2workly.com/iocs/plume-castle-netscaler-bootkit-flashhill-coldstart-hunt
+  - https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+author: 2Workly CTI
+date: 2026/12/11
+tags:
+  - attack.lateral_movement
+  - attack.t1021.006
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\w3wp.exe'
+      - '\wsmprovhost.exe'
+  selection_port:
+    DestinationPort:
+      - 445
+      - 5985
+      - 5986
+      - 135
+  condition: selection_image and selection_port
+falsepositives:
+  - SharePoint and SCCM farms that legitimately call WinRM or SMB from web workers; baseline before enabling alerts
+level: high

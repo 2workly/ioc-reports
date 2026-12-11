@@ -1,0 +1,29 @@
+title: PLUME CASTLE - IIS worker writes a compiled assembly into Temporary ASP.NET Files
+id: 4f0b2c61-7a53-4c8e-9f21-6d3ab8c15e04
+status: experimental
+description: |
+  Detects the staging pattern PLUME CASTLE uses to plant PEATWIRE and PHASEWIRE on
+  SharePoint and StoreFront servers: a compiled assembly appearing under Temporary
+  ASP.NET Files while the worker process is handling requests. Legitimate compilation
+  happens at deployment, so compare against maintenance windows.
+references:
+  - https://2workly.com/iocs/plume-castle-netscaler-bootkit-flashhill-coldstart-hunt
+  - https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework
+author: 2Workly CTI
+date: 2026/12/11
+tags:
+  - attack.persistence
+  - attack.t1505.003
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\w3wp.exe'
+  selection_path:
+    TargetFilename|contains: '\Temporary ASP.NET Files\'
+    TargetFilename|endswith: '.dll'
+  condition: selection_image and selection_path
+falsepositives:
+  - Application deployments, app pool recycles after a bin change, and first requests after a patch install
+level: high

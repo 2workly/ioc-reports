@@ -1,0 +1,12 @@
+`comment("PLUME CASTLE / COLDSTART: fileless framework and WinRM lateral movement from web workers")`
+index=sysmon (EventCode=11 OR EventCode=3 OR EventCode=7)
+| eval proc=lower(coalesce(Image, InitiatingProcessImage))
+| where proc LIKE "%\\w3wp.exe" OR proc LIKE "%\\wsmprovhost.exe"
+| eval hit=case(
+    EventCode=11 AND like(TargetFilename, "%Temporary ASP.NET Files%") AND like(TargetFilename, "%.dll"), "assembly_staged",
+    EventCode=7 AND (like(ImageLoaded, "%System.Xml.Xsl.CompiledQuery%") OR like(ImageLoaded, "%EntityFrameworkDynamicProxies%")), "framework_loaded",
+    EventCode=3 AND dest_port IN (445, 5985, 5986, 135), "worker_lateral",
+    true(), null())
+| where isnotnull(hit)
+| stats count min(_time) as first_seen max(_time) as last_seen values(dest) as destinations values(TargetFilename) as files by host, proc, hit
+| sort - last_seen

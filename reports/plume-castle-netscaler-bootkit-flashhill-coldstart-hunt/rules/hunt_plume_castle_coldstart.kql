@@ -1,0 +1,20 @@
+// PLUME CASTLE / COLDSTART hunt for Microsoft Defender XDR and Sentinel
+// 1) fileless framework loaded inside the IIS and WinRM workers
+let web_workers = dynamic(["w3wp.exe", "wsmprovhost.exe"]);
+let staging_loads = DeviceImageLoadEvents
+    | where InitiatingProcessFileName in~ (web_workers)
+    | where FileName in~ ("System.Xml.Xsl.CompiledQuery.dll", "EntityFrameworkDynamicProxies.dll")
+        or FolderPath has @"\Temporary ASP.NET Files\"
+    | project Timestamp, DeviceName, Source = "image_load", InitiatingProcessFileName, FileName, FolderPath, SHA256;
+// 2) workers opening SMB, WinRM or RPC to internal hosts
+let worker_lateral = DeviceNetworkEvents
+    | where InitiatingProcessFileName in~ (web_workers)
+    | where RemotePort in (445, 5985, 5986, 135)
+    | where RemoteIPType == "Private"
+    | project Timestamp, DeviceName, Source = "network", InitiatingProcessFileName, FileName = RemoteIP, FolderPath = "", SHA256 = "";
+// 3) key stealer responses leaving the farm
+let key_leak = DeviceNetworkEvents
+    | where RemoteUrl has_any ("/_layouts/15/SignOut.aspx", "/_layouts/15/AddGallery.aspx")
+    | project Timestamp, DeviceName, Source = "http", InitiatingProcessFileName, FileName = RemoteUrl, FolderPath = "", SHA256 = "";
+union staging_loads, worker_lateral, key_leak
+| order by Timestamp desc

@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | [PLUME CASTLE: a NetScaler bootkit that outlives the firmware](reports/plume-castle-netscaler-bootkit-flashhill-coldstart-hunt/) | [Google Threat Intelligence Group (GTIG) and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework) | 13 | 5 |
 | 2026-12-10 | [Cairn: AI agents breached 50+ organizations and found a zero-day](reports/cairn-ai-agents-50-organizations-zero-day-hunt/) | [Zscaler ThreatLabz](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | 9 | 5 |
 | 2026-12-09 | [NemesIIS: one HTTP request to code execution on unpatched IIS](reports/nemesiis-cve-2026-142748-iis-aspnet-rce-hunt/) | [Searchlight Cyber](https://www.slcyber.io/research/nemesiis) | 14 | 4 |
 | 2026-12-06 | [The BEEWAVE1 stager: a telnet-delivered Monero miner stager with a C2 keepalive, rewritten between sessions](reports/beewave1-stager-telnet-monero-miner-c2-keepalive-honeypot-capture/) | [2Workly research](https://2workly.com/iocs/beewave1-stager-telnet-monero-miner-c2-keepalive-honeypot-capture) | 14 | 0 |

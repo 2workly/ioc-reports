@@ -1,0 +1,93 @@
+[
+  {
+    "type": "filepath",
+    "value": "/flash/boot/loader",
+    "description": "Replaced by the FLASHHILL bootkit; original file is the FreeBSD bootstrap loader",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filepath",
+    "value": "/flash/nsconfig/.sigchk.disabled",
+    "description": "Marker file left on compromised NetScaler appliances",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filepath",
+    "value": "/var/python/bin/sh",
+    "description": "SUID root shell dropped by the bootkit (v1.1)",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filepath",
+    "value": "/var/python/bin/pyrs",
+    "description": "Root shell variant dropped by the bootkit (NS1.2)",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filepath",
+    "value": "/var/netscaler/logon/LogonPoint/Logon.htm",
+    "description": "Portal page modified by the bootkit (v1.1)",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filepath",
+    "value": "/var/netscaler/gui/vpn/mtmedia.html",
+    "description": "Portal media page modified by the bootkit (NS1.2)",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filename",
+    "value": "mod_auth_main.so",
+    "description": "WINDHILL Apache module on NetScaler; unexpected modules should be treated as implants",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filename",
+    "value": "authnx_module",
+    "description": "Apache module structure exported by WINDHILL",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "argument",
+    "value": "Sec-Fetch-VpnAuth",
+    "description": "Header matched by the hidden content-switching policy that bypasses the login check",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "argument",
+    "value": "Sec-Fetch-Vpnmfa",
+    "description": "Header matched by the hidden authentication policy that bypasses MFA",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "argument",
+    "value": "Sec-Ch-Ua-Mobile",
+    "description": "Header carrying the hardcoded token that triggers FLOATWIRE on Logout.aspx requests",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filepath",
+    "value": "Temporary ASP.NET Files\\App_Web_signout.aspx.*.dll",
+    "description": "PEATWIRE staged as a compiled SignOut.aspx assembly on SharePoint servers",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  {
+    "type": "filepath",
+    "value": "Temporary ASP.NET Files\\App_global.asax.*.dll",
+    "description": "PHASEWIRE compiled from a malicious global.asax",
+    "tlp": "CLEAR",
+    "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  }
+]
