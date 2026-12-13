@@ -1,0 +1,11 @@
+// NemesIIS second operator - loader delivery in IIS access logs
+// Run against W3CIISLog in Microsoft Sentinel / Log Analytics.
+let lookback = 14d;
+W3CIISLog
+| where TimeGenerated > ago(lookback)
+| extend Path = tostring(csUriStem), Method = tostring(csMethod), Status = tostring(scStatus)
+| where (Method =~ "POST" and Path endswith ".aspx")
+     or Path has_any ("/a.aspx", "/cache_y3rso1.aspx", "/ui/resources/vcshell.jsp")
+| summarize Attempts = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by cIP, sSiteName, Path, Method, Status
+| order by Attempts desc

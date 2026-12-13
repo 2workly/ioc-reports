@@ -1,0 +1,6 @@
+index=wineventlog source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=11
+| eval f=lower(TargetFilename)
+| where like(f,"c:\\windows\\temp\\cs_sync.exe") OR like(f,"c:\\windows\\temp\\zcs.exe") OR like(f,"c:\\windows\\temp\\cs26.exe") OR like(f,"c:\\windows\\temp\\srv.bin") OR like(f,"%\\zcj_sam.hiv") OR like(f,"%\\zcj_sys.hiv")
+| eval signal="NemesIIS loader staging file"
+| table _time host User Image TargetFilename signal
+| sort - _time

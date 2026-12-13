@@ -1,0 +1,27 @@
+type,value,description,tlp,source_url
+sha256,f55da5a1644f748d0fe6b7ee101a81df3f6c061a6e45d887a31f0a33b3b2cb79,sync_status.exe: In-memory route loader used in the 10 December mass run,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,0b197845e99680fea65f703410a63b44dfee66341ca3ee240127f6d6ce27c2dc,s5b.dll: Loader with built-in TCP relay,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,768c0cdbdeb30c0a261eabee8286fc673a6852d18ac920bc77b0eba2c54e5075,s.dll: Loader variant,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,9bbe13477917de0d3dcc1df205f8b0e02dc718c352535782ab0eff4e4cad5364,nso_s2.dll: Loader variant,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,9448ecdf33ee8eec45a7f9b77419d33fc26bede73a0e91202767f4968584e6dd,nso_s4.dll: Data-export loader variant,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,8f5017d7ef7275b104eb17feb92a83b93ca3fb2288541e4489fa8e03211c12e7,nso_s5.dll: Data-export loader variant,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,bc732ce1f66a627dc1f8c65e31e5bb032986694938a312171de3a1594af3246c,cs26.exe: .NET staging binary,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,e6c868b117119c29beb7d369093f8ee9690efacba12a8f666cdc139ca757ef9c,x.bin: .NET payload under the gh/ directory,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,9e684735a1345c850383abfafd7856d76ae00b0cc115b54e0e6a712a39bc41ab,vcshell.jsp: vCenter command shell dropped through a separate flaw,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+sha256,08647765735ed01360a42d314b5e322ce38be7ae93f3c6031d26349f1f764856,gost: Linux tunnelling tool found on the operator server,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+argument,X-Marker: zn[a-z0-9]{8} | zc[a-z0-9]{8},Response header set by the injected code when it runs,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+argument,"X-K, X-Op, X-Exe, X-Args, X-Cmd, X-Sid, X-Dst",Loader headers: key and the operation the loader should run,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+argument,/a.aspx,"Default hidden loader route, answers only with the X-K header",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+argument,/cache_y3rso1.aspx,Second loader route observed,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+argument,/ui/resources/vcshell.jsp,vCenter JSP shell path,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+argument,Scheduled task SysSh2,Persistence used for SYSTEM execution,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+argument,SQL Agent job hwmjob,SQL Server job used for SYSTEM execution,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+argument,Service name zc followed by 14 or more digits,Service created by the loader and by Impacket service execution,CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+filepath,C:\Windows\Temp\cs_sync.exe,"Staging, tunnelling or reconnaissance file left by the loader",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+filepath,C:\Windows\Temp\cs.out,"Staging, tunnelling or reconnaissance file left by the loader",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+filepath,C:\Windows\Temp\cs.err,"Staging, tunnelling or reconnaissance file left by the loader",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+filepath,C:\Windows\Temp\deliver.out,"Staging, tunnelling or reconnaissance file left by the loader",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+filepath,C:\Windows\Temp\srv.bin,"Staging, tunnelling or reconnaissance file left by the loader",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+filepath,C:\Windows\Temp\px.txt,"Staging, tunnelling or reconnaissance file left by the loader",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+filepath,C:\Windows\Temp\zcs.exe,"Staging, tunnelling or reconnaissance file left by the loader",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/
+filepath,C:\Windows\Temp\recon2.bat,"Staging, tunnelling or reconnaissance file left by the loader",CLEAR,https://socradar.io/blog/global-nemesiis-pandemic/

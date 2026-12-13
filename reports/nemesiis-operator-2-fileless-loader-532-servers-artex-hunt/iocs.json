@@ -1,0 +1,184 @@
+[
+  {
+    "type": "sha256",
+    "value": "f55da5a1644f748d0fe6b7ee101a81df3f6c061a6e45d887a31f0a33b3b2cb79",
+    "description": "sync_status.exe: In-memory route loader used in the 10 December mass run",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "0b197845e99680fea65f703410a63b44dfee66341ca3ee240127f6d6ce27c2dc",
+    "description": "s5b.dll: Loader with built-in TCP relay",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "768c0cdbdeb30c0a261eabee8286fc673a6852d18ac920bc77b0eba2c54e5075",
+    "description": "s.dll: Loader variant",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "9bbe13477917de0d3dcc1df205f8b0e02dc718c352535782ab0eff4e4cad5364",
+    "description": "nso_s2.dll: Loader variant",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "9448ecdf33ee8eec45a7f9b77419d33fc26bede73a0e91202767f4968584e6dd",
+    "description": "nso_s4.dll: Data-export loader variant",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "8f5017d7ef7275b104eb17feb92a83b93ca3fb2288541e4489fa8e03211c12e7",
+    "description": "nso_s5.dll: Data-export loader variant",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "bc732ce1f66a627dc1f8c65e31e5bb032986694938a312171de3a1594af3246c",
+    "description": "cs26.exe: .NET staging binary",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "e6c868b117119c29beb7d369093f8ee9690efacba12a8f666cdc139ca757ef9c",
+    "description": "x.bin: .NET payload under the gh/ directory",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "9e684735a1345c850383abfafd7856d76ae00b0cc115b54e0e6a712a39bc41ab",
+    "description": "vcshell.jsp: vCenter command shell dropped through a separate flaw",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "sha256",
+    "value": "08647765735ed01360a42d314b5e322ce38be7ae93f3c6031d26349f1f764856",
+    "description": "gost: Linux tunnelling tool found on the operator server",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "argument",
+    "value": "X-Marker: zn[a-z0-9]{8} | zc[a-z0-9]{8}",
+    "description": "Response header set by the injected code when it runs",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "argument",
+    "value": "X-K, X-Op, X-Exe, X-Args, X-Cmd, X-Sid, X-Dst",
+    "description": "Loader headers: key and the operation the loader should run",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "argument",
+    "value": "/a.aspx",
+    "description": "Default hidden loader route, answers only with the X-K header",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "argument",
+    "value": "/cache_y3rso1.aspx",
+    "description": "Second loader route observed",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "argument",
+    "value": "/ui/resources/vcshell.jsp",
+    "description": "vCenter JSP shell path",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "argument",
+    "value": "Scheduled task SysSh2",
+    "description": "Persistence used for SYSTEM execution",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "argument",
+    "value": "SQL Agent job hwmjob",
+    "description": "SQL Server job used for SYSTEM execution",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "argument",
+    "value": "Service name zc followed by 14 or more digits",
+    "description": "Service created by the loader and by Impacket service execution",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\cs_sync.exe",
+    "description": "Staging, tunnelling or reconnaissance file left by the loader",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\cs.out",
+    "description": "Staging, tunnelling or reconnaissance file left by the loader",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\cs.err",
+    "description": "Staging, tunnelling or reconnaissance file left by the loader",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\deliver.out",
+    "description": "Staging, tunnelling or reconnaissance file left by the loader",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\srv.bin",
+    "description": "Staging, tunnelling or reconnaissance file left by the loader",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\px.txt",
+    "description": "Staging, tunnelling or reconnaissance file left by the loader",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\zcs.exe",
+    "description": "Staging, tunnelling or reconnaissance file left by the loader",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\recon2.bat",
+    "description": "Staging, tunnelling or reconnaissance file left by the loader",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/global-nemesiis-pandemic/"
+  }
+]

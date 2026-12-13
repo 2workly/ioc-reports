@@ -1,0 +1,31 @@
+title: NemesIIS second operator - Service or scheduled task from Windows\Temp
+id: ea18f45a-9dd9-4373-b4fe-e7d3bc39dc4a
+status: experimental
+description: |
+  Detects the persistence recorded in the December 2026 NemesIIS campaign:
+  services named zc followed by 14 or more digits, the scheduled task SysSh2,
+  and the SQL Agent job hwmjob used for SYSTEM execution.
+references:
+  - https://2workly.com/iocs/nemesiis-operator-2-fileless-loader-532-servers-artex-hunt
+  - https://socradar.io/blog/global-nemesiis-pandemic/
+author: 2Workly CTI
+date: 2026/12/13
+tags:
+  - attack.persistence
+  - attack.t1543.003
+  - attack.t1053.005
+  - attack.privilege_escalation
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_service:
+    EventID: 7045
+    ServiceName|re: '^zc[0-9](14,)$'
+  selection_task:
+    EventID: 4698
+    TaskName|contains: 'SysSh2'
+  condition: selection_service or selection_task
+falsepositives:
+  - Unlikely with a zc plus 14-digit service name; review any task named SysSh2
+level: high
