@@ -1,0 +1,5 @@
+index=sysmon (EventCode=11 OR EventCode=13)
+| where (EventCode=11 AND (TargetFilename="*\Users\Public\solidity\*" OR TargetFilename="*\.solidity\*" OR TargetFilename="*MSI_121350.png"))
+     OR (EventCode=13 AND TargetObject="*\CurrentVersion\Run*" AND (Details="*solidity*" OR Details="*cscript*"))
+| stats count min(_time) as first_seen max(_time) as last_seen values(TargetFilename) as files values(Details) as run_values by ComputerName, Image
+| convert ctime(first_seen) ctime(last_seen)

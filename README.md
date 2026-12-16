@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-16 | [16 fake Solidity extensions took their C2 from an Ethereum contract](reports/16-open-vsx-solidity-extensions-ethereum-contract-c2-hunt/) | [Unit 42 (Palo Alto Networks)](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) | 37 | 4 |
 | 2026-12-13 | [NemesIIS operator #2: a fileless loader on 532 IIS servers and AI-assisted intrusion](reports/nemesiis-operator-2-fileless-loader-532-servers-artex-hunt/) | [SOCRadar](https://socradar.io/blog/global-nemesiis-pandemic/) | 26 | 4 |
 | 2026-12-11 | [PLUME CASTLE: a NetScaler bootkit that outlives the firmware](reports/plume-castle-netscaler-bootkit-flashhill-coldstart-hunt/) | [Google Threat Intelligence Group (GTIG) and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework) | 13 | 5 |
 | 2026-12-10 | [Cairn: AI agents breached 50+ organizations and found a zero-day](reports/cairn-ai-agents-50-organizations-zero-day-hunt/) | [Zscaler ThreatLabz](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | 9 | 5 |

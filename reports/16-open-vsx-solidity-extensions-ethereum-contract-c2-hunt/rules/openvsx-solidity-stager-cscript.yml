@@ -1,0 +1,33 @@
+title: Solidity extension stager runs from C:\Users\Public via cscript
+id: 6b1c4d2e-8f27-4a90-b3d5-1e7c9a4f2b61
+status: experimental
+description: |
+  Detects the Windows stager used by the 2026 Open VSX Solidity typosquats, where
+  an editor process drops solidity-compiler.js under C:\Users\Public\solidity
+  and starts it through cscript.exe from an HKCU Run key.
+references:
+  - https://2workly.com/iocs/16-open-vsx-solidity-extensions-ethereum-contract-c2-hunt
+  - https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+author: 2Workly CTI
+date: 2026/12/16
+tags:
+  - attack.execution
+  - attack.t1059.007
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+      - '\cscript.exe'
+      - '\wscript.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - '\Users\Public\solidity\'
+      - 'solidity-compiler.js'
+  condition: selection_img and selection_cmd
+falsepositives:
+  - Solidity build tooling that deliberately uses Windows Script Host from a public directory
+level: high

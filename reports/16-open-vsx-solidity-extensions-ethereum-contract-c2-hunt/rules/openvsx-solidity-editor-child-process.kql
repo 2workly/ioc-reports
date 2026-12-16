@@ -1,0 +1,8 @@
+// Solidity extension stager: editor process spawns a script host or curl with -k
+DeviceProcessEvents
+| where TimeGenerated > ago(30d)
+| where InitiatingProcessFileName in~ ("Code.exe","Code - Insiders.exe","Cursor.exe","VSCodium.exe","Trae.exe","theia.exe")
+| where (ProcessFileName in~ ("cscript.exe","wscript.exe") and ProcessCommandLine has_any ("solidity","Users\\Public\\solidity"))
+     or (ProcessFileName =~ "curl.exe" and ProcessCommandLine has "-k" and ProcessCommandLine has_any ("app.js",":3000"))
+| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, ProcessFileName, ProcessCommandLine
+| order by TimeGenerated desc

@@ -1,0 +1,38 @@
+type,value,description,tlp,source_url
+argument,blanco.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,crypto.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,ethers.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,hard-hat.hardhat-solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,hardhat.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,jaunblanco.solidity-vscode-ext,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,juan-.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,juanbanco-.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,juanblancows.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,juanblanco--.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,juanblanoc.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,juunfranbIanco.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,juannegro.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,sepolia.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,sol.solidity-vscode-ext,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,web3.solidity,Open VSX extension ID impersonating a Solidity linter,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,91.108.240.156,C2 IP recorded in the smart contract read during the investigation,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,107.189.27.46,C2 IP; set as param1 on 3 May 2026 and param2 on 16 May 2026 (SlowMist),CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,107.189.16.215,C2 IP,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,107.189.27.233,C2 IP,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,178.16.54.222,C2 IP,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,193.57.9.17,C2 IP,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,193.57.9.155,C2 IP,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,216.126.231.122,C2 IP,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+ip,158.173.51.187,C2 IP,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+domain,vault88x.secure-efficient2.su,"Serves MSI_121350.png, the JPEG carrying the .NET payload",CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,0xf8a900Db50b3331be6B768bA460BB59f3E40C344,"Ethereum mainnet contract holding the C2 configuration (param1 remote shell, param2 Windows payload URL)",CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+argument,0xFd3fc58bcbd8ccc77b6000201438eDfc636E7cA7,Wallet with owner rights on the contract; set every parameter change,CLEAR,https://slowmist.medium.com/threat-intelligence-on-chain-backdoor-in-a-malicious-trae-extension-0d913cbf1f56
+sha256,c14a969fb2a07d76a88c8a258a989928680c7fed85472726137d9f00fe7a9c5e,"Fiber.Program.dll, the 11.8 MB .NET payload extracted from MSI_121350.png",CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,60d54e63622e49921750f1720ed2e1ab52fe12e37412b5a4bf8e7d85defdef11,"MSI_121350.png, valid JPEG with the payload appended at offset 1,390,750",CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f,darwin_amd64 Go implant,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358,darwin_arm64 Go implant,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565,linux_arm64 Go implant,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+sha256,9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696,linux_amd64 Go implant,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+filepath,~/.solidity/,Directory the macOS and Linux implants and stagers are written to,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+filepath,C:\Users\Public\solidity\solidity-compiler.js,Windows JScript stager started from the HKCU Run key,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/
+filename,MSI_121350.png,JPEG with the appended .NET payload,CLEAR,https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/

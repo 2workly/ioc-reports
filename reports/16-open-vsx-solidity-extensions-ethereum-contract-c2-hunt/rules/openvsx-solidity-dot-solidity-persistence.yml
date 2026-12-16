@@ -1,0 +1,30 @@
+title: Go implant persistence in .solidity referenced by LaunchAgent or systemd unit
+id: 2f8a71bd-0c3e-4b6a-9d51-7c4e18b0a2d9
+status: experimental
+description: |
+  Detects the macOS and Linux persistence of the Solidity extension campaign: a
+  LaunchAgent property list or a systemd user unit that points at a binary under
+  the user's .solidity directory.
+references:
+  - https://2workly.com/iocs/16-open-vsx-solidity-extensions-ethereum-contract-c2-hunt
+  - https://slowmist.medium.com/threat-intelligence-on-chain-backdoor-in-a-malicious-trae-extension-0d913cbf1f56
+author: 2Workly CTI
+date: 2026/12/16
+tags:
+  - attack.persistence
+  - attack.t1543.001
+  - attack.t1543.002
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection_path:
+    TargetFilename|contains:
+      - '/.config/systemd/user/'
+      - '/Library/LaunchAgents/'
+  selection_content:
+    Contents|contains: '.solidity/'
+  condition: selection_path and selection_content
+falsepositives:
+  - Developer tooling that installs its own user service from a hidden home directory
+level: medium
