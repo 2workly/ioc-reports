@@ -1,0 +1,17 @@
+// Oktos delivery: IIS worker spawning a shell, and new .aspx droppers in a web root
+let shells = dynamic(["cmd.exe","powershell.exe","pwsh.exe","curl.exe","certutil.exe","bitsadmin.exe"]);
+let webspawn =
+  DeviceProcessEvents
+  | where TimeGenerated > ago(30d)
+  | where InitiatingProcessFileName in~ ("w3wp.exe","httpd.exe","nginx.exe")
+  | where ProcessFileName in~ (shells)
+  | project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, ProcessFileName, ProcessCommandLine, FolderPath;
+let droppers =
+  DeviceFileEvents
+  | where TimeGenerated > ago(30d)
+  | where ActionType in ("FileCreated","FileRenamed")
+  | where FolderPath has_any ("\inetpub\wwwroot","\wwwroot","\htdocs")
+  | where FileName has_any (".aspx",".ashx",".asmx",".asp")
+  | project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FolderPath, FileName;
+union webspawn, droppers
+| order by TimeGenerated desc

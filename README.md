@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | [Oktos: an AI-written C2 framework is now running real intrusions](reports/oktos-agentic-c2-ai-written-framework-real-intrusions-hunt/) | [SOCRadar Threat Research Unit (STRU)](https://socradar.io/blog/oktos-agentic-c2-framework/) | 12 | 4 |
 | 2026-12-16 | [16 fake Solidity extensions took their C2 from an Ethereum contract](reports/16-open-vsx-solidity-extensions-ethereum-contract-c2-hunt/) | [Unit 42 (Palo Alto Networks)](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) | 37 | 4 |
 | 2026-12-13 | [NemesIIS operator #2: a fileless loader on 532 IIS servers and AI-assisted intrusion](reports/nemesiis-operator-2-fileless-loader-532-servers-artex-hunt/) | [SOCRadar](https://socradar.io/blog/global-nemesiis-pandemic/) | 26 | 4 |
 | 2026-12-11 | [PLUME CASTLE: a NetScaler bootkit that outlives the firmware](reports/plume-castle-netscaler-bootkit-flashhill-coldstart-hunt/) | [Google Threat Intelligence Group (GTIG) and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework) | 13 | 5 |

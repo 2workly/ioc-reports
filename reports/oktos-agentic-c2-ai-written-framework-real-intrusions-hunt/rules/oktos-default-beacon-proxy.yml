@@ -1,0 +1,45 @@
+title: Oktos default C2 beacon profile in proxy logs
+id: 3d9a6c41-7b58-4f2e-9a10-5c6e8b2f4d17
+status: experimental
+description: |
+  Detects the default HTTP profile of the Oktos agent: registration POSTs to
+  /v1/init, /auth or /login, then beacon GETs to a small fixed URI pool with a
+  google.com referrer and a SESSID cookie carrying the hostname, and output
+  POSTs to /upload, /submit.php or /v1/data.
+references:
+  - https://2workly.com/iocs/oktos-agentic-c2-ai-written-framework-real-intrusions-hunt
+  - https://socradar.io/blog/oktos-agentic-c2-framework/
+author: 2Workly CTI
+date: 2026/12/17
+tags:
+  - attack.command_and_control
+  - attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection_beacon_uri:
+    c-uri|endswith:
+      - '/v1/status'
+      - '/favicon.ico'
+      - '/static/logo.png'
+      - '/jquery-3.3.1.min.js'
+  selection_beacon_referer:
+    cs-referer|contains: 'google.com'
+  selection_exfil_uri:
+    c-uri|endswith:
+      - '/upload'
+      - '/submit.php'
+      - '/v1/data'
+  selection_register_uri:
+    c-uri|endswith:
+      - '/v1/init'
+      - '/auth'
+      - '/login'
+  filter_browser:
+    cs-user-agent|contains:
+      - 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/'
+      - 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/'
+  condition: (selection_beacon_uri and selection_beacon_referer) or (selection_register_uri and selection_exfil_uri) or (selection_exfil_uri and selection_beacon_referer)
+falsepositives:
+  - Web applications that legitimately poll /favicon.ico or /jquery-3.3.1.min.js with a cache-busting parameter; check the referer and the SESSID cookie before escalating
+level: medium

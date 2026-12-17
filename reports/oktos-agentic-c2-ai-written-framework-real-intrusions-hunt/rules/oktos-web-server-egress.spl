@@ -1,0 +1,7 @@
+index=sysmon (EventCode=3 OR EventCode=22)
+| eval proc=coalesce(Image, ProcessId)
+| where (EventCode=3 AND match(lower(Image), "(w3wp|httpd|nginx)\.exe$") AND NOT cidrmatch("10.0.0.0/8", DestinationIp) AND NOT cidrmatch("172.16.0.0/12", DestinationIp) AND NOT cidrmatch("192.168.0.0/16", DestinationIp))
+     OR (EventCode=22 AND match(lower(Image), "(w3wp|httpd|nginx)\.exe$") AND QueryName IN ("www.google.com"))
+| stats count min(_time) as first_seen max(_time) as last_seen values(DestinationIp) as dest_ip values(DestinationPort) as dest_port values(QueryName) as dns by ComputerName, Image
+| where count > 3
+| convert ctime(first_seen) ctime(last_seen)

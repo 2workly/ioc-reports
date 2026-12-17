@@ -1,0 +1,86 @@
+[
+  {
+    "type": "sha256",
+    "value": "cd568d8bca4a2535654489e9ba91c333e27e508d3350beb3a65620437a553ff8",
+    "description": "go.aspx downloader that fetched and ran Oktos and VShell agents on compromised web servers",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "sha256",
+    "value": "380f2e28d1c49e514bdf201deeedd4818fe0167c364ea7b83ea974101c057f1a",
+    "description": "go3.aspx downloader from the same campaign",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "sha256",
+    "value": "e49125d3c15c76b94ce0131181c74a48d87da4efeb1e885eaf20921cdaca872d",
+    "description": "Linux Oktos agent",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "sha256",
+    "value": "d60a4e782e18b88dfcd0857eca63a569d60e331fcf7e3e9b06f8d69aad37e8cd",
+    "description": "Windows Oktos agent",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "sha256",
+    "value": "843cba3dcb029a5093902595b189817c8687369f33df705dc0ca13ba6e5356e4",
+    "description": "VShell agent delivered alongside Oktos",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "sha256",
+    "value": "19931731ea35d1d1b5724e26062aa67ad4ee59ac4242e14c1e7315e70a92ed08",
+    "description": "Favicon SHA-256 of the Oktos web console, for Censys and URLScan lookups",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "argument",
+    "value": "128846438",
+    "description": "Favicon MurmurHash3 of the Oktos web console, for Shodan and FOFA lookups",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "argument",
+    "value": "Oktos · Adaptive Offensive Intelligence.",
+    "description": "HTTP page title of the Oktos console",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "argument",
+    "value": "/v1/init, /auth, /login",
+    "description": "Default URIs the agent uses to register with the teamserver",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "argument",
+    "value": "/v1/status, /favicon.ico, /static/logo.png, /jquery-3.3.1.min.js",
+    "description": "Default beacon URIs, called with a timestamp and a cb parameter and a google.com referrer",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "argument",
+    "value": "/upload, /submit.php, /v1/data",
+    "description": "Default URIs the agent posts task output to",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  },
+  {
+    "type": "argument",
+    "value": "SESSID",
+    "description": "Cookie header key that carries the victim hostname in the default profile",
+    "tlp": "CLEAR",
+    "source_url": "https://socradar.io/blog/oktos-agentic-c2-framework/"
+  }
+]
