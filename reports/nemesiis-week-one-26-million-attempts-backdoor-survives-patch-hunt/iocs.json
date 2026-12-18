@@ -1,0 +1,163 @@
+[
+  {
+    "type": "ip",
+    "value": "179.43.175.22",
+    "description": "Download and command and control host for the defense impairment archive and the FleetAgent implant",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "domain",
+    "value": "179.43.175.22.nip.io",
+    "description": "nip.io hostname encoding the same address, used in the loader's download URLs",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "url",
+    "value": "https://179.43.175.22.nip.io/dl/avkiller_2d.zip",
+    "description": "Archive containing the signed Zoom binary and the planted WINMM.dll",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "url",
+    "value": "https://179.43.175.22.nip.io/dl/v8agent.exe",
+    "description": "FleetAgent V8 download, saved as C:\\ProgramData\\winsvc.exe",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "url",
+    "value": "https://179.43.175.22.nip.io/dl/credscan6.ps1",
+    "description": "Credential harvesting script run from the attacker's server with TLS checks disabled",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "sha256",
+    "value": "958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e",
+    "description": "winsvc.exe, the FleetAgent V8 remote access implant",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\ProgramData\\winsvc.exe",
+    "description": "Implant path used by the FleetAgent chain",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Windows\\Temp\\W<digits>\\zoom.exe",
+    "description": "Defense impairment tool run from a random temp folder, with WINMM.dll beside it for sideloading",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "argument",
+    "value": "WinComponent, WinUpdate, WinWatchdog",
+    "description": "Persistence names used for Run keys, the Startup shortcut and scheduled tasks",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "argument",
+    "value": "ARTEX-P5-",
+    "description": "Loader status output that names the ARTEX AI attack framework",
+    "tlp": "CLEAR",
+    "source_url": "https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools"
+  },
+  {
+    "type": "ip",
+    "value": "45.86.68.64",
+    "description": "EtherSnake delivery server, serving 1.ps1 to exploited IIS servers",
+    "tlp": "CLEAR",
+    "source_url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"
+  },
+  {
+    "type": "url",
+    "value": "http://45.86.68.64/1.ps1",
+    "description": "PowerShell loader that stages Python and starts the EtherSnake implant",
+    "tlp": "CLEAR",
+    "source_url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"
+  },
+  {
+    "type": "domain",
+    "value": "proxy2.plexmex1bcd.tech",
+    "description": "EtherSnake C2 address set in the contract on 11 December",
+    "tlp": "CLEAR",
+    "source_url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"
+  },
+  {
+    "type": "argument",
+    "value": "0xe2204a0869ace9db931fb79730ae9fa867a67de8",
+    "description": "Ethereum contract the December EtherSnake implant reads its C2 address from",
+    "tlp": "CLEAR",
+    "source_url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"
+  },
+  {
+    "type": "argument",
+    "value": "0x9273d0f83E040300d0AF2CCd6e36d80626ee844e",
+    "description": "Wallet that created the contract on 9 December and has written its C2 value since",
+    "tlp": "CLEAR",
+    "source_url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"
+  },
+  {
+    "type": "filepath",
+    "value": "%TEMP%\\EdgeComponentStaging",
+    "description": "Staging folder for the bundled Python runtime and the implant script",
+    "tlp": "CLEAR",
+    "source_url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"
+  },
+  {
+    "type": "argument",
+    "value": "MicrosoftEdgeUpdateTask<4 hex>, MicrosoftEdgeUpdate.cmd",
+    "description": "Edge themed persistence names for the scheduled task and the Startup launcher",
+    "tlp": "CLEAR",
+    "source_url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"
+  },
+  {
+    "type": "ip",
+    "value": "130.12.182.25",
+    "description": "Source of whoami, ipconfig /all and WinHost folder reconnaissance in the AhnLab intrusion",
+    "tlp": "CLEAR",
+    "source_url": "https://www.ahnlab.com/en/contents/content-center/36451"
+  },
+  {
+    "type": "ip",
+    "value": "85.155.14.97",
+    "description": "Source of the MachineKey and cloud and AI key collection stage",
+    "tlp": "CLEAR",
+    "source_url": "https://www.ahnlab.com/en/contents/content-center/36451"
+  },
+  {
+    "type": "ip",
+    "value": "160.30.50.119",
+    "description": "Host serving run.ps1 in the AhnLab intrusion",
+    "tlp": "CLEAR",
+    "source_url": "https://www.ahnlab.com/en/contents/content-center/36451"
+  },
+  {
+    "type": "ip",
+    "value": "91.92.47.16",
+    "description": "Host serving win.exe, which replaced malware already on the server",
+    "tlp": "CLEAR",
+    "source_url": "https://www.ahnlab.com/en/contents/content-center/36451"
+  },
+  {
+    "type": "url",
+    "value": "http://77.239.124.139:6488/v1/bootstrap",
+    "description": "C2 bootstrap for the in-memory remote control agent",
+    "tlp": "CLEAR",
+    "source_url": "https://www.ahnlab.com/en/contents/content-center/36451"
+  },
+  {
+    "type": "argument",
+    "value": "Win64/Agent.MCC, Win64/TrojanDownloader.Agent.DRN",
+    "description": "ESET detection names for the NemesIIS Autohunt worm",
+    "tlp": "CLEAR",
+    "source_url": "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/"
+  }
+]

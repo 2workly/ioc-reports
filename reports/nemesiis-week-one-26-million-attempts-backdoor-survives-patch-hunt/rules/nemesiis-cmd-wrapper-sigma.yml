@@ -1,0 +1,39 @@
+title: IIS worker process spawns a shell with the NEMESIIS-END marker
+id: 4f1b2c7a-91d3-4a6e-8b57-0c2d5e9a71b3
+status: experimental
+description: |
+  Detects the post-exploitation wrapper seen after NemesIIS (CVE-2026-142748)
+  exploitation: w3wp.exe starting cmd.exe or PowerShell that redirects output to
+  %TEMP%\o and %TEMP%\e and appends the NEMESIIS-END marker.
+references:
+  - https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools
+  - https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/
+author: 2Workly CTI
+date: 2026/12/18
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1190
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith: '\w3wp.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_marker:
+    CommandLine|contains:
+      - 'NEMESIIS-END'
+      - '%TEMP%\o'
+  selection_encoded:
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-NoP -W Hidden'
+  condition: selection_parent and selection_child and (selection_marker or selection_encoded)
+falsepositives:
+  - IIS application pools that legitimately shell out during deployments; baseline the pool identity and the exact command line before tuning out
+level: high

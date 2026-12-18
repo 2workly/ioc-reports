@@ -1,0 +1,8 @@
+index=sysmon (EventCode=1 OR EventCode=3 OR EventCode=22)
+| eval img=lower(coalesce(Image,ProcessPath))
+| where (EventCode=1 AND match(lower(ParentImage),"w3wp\.exe$") AND match(img,"(cmd|powershell|pwsh)\.exe$"))
+     OR (EventCode=3 AND match(img,"(pythonw|python|winsvc|zoom)\.exe$") AND (DestinationIp="179.43.175.22" OR DestinationIp="45.86.68.64" OR DestinationIp="77.239.124.139"))
+     OR (EventCode=22 AND match(img,"pythonw\.exe$") AND QueryName IN ("cloudflare-eth.com","rpc.ankr.com","eth.llamarpc.com","ethereum.publicnode.com","rpc.flashbots.net","mainnet.infura.io","1rpc.io"))
+| stats count values(DestinationIp) as dest_ip values(QueryName) as dns values(CommandLine) as cmdline by ComputerName, Image, EventCode
+| where count > 0
+| sort - count

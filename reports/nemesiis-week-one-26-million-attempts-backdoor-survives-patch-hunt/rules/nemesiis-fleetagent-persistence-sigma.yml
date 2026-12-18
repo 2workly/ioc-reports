@@ -1,0 +1,36 @@
+title: FleetAgent implant in ProgramData with Windows component persistence names
+id: 7b3e5d92-2c48-4f16-9d0a-6e1f83c4a5d7
+status: experimental
+description: |
+  Detects the implant stage of the NemesIIS defense impairment chain: winsvc.exe
+  written to C:\ProgramData, Run keys, Startup shortcut and scheduled tasks named
+  WinComponent, WinUpdate and WinWatchdog, and zoom.exe running from a random
+  W<digits> folder under the Windows temp directory.
+references:
+  - https://www.n-able.com/blog/a-nemesiis-attack-chain-that-removes-security-tools
+author: 2Workly CTI
+date: 2026/12/18
+tags:
+  - attack.persistence
+  - attack.defense_evasion
+  - attack.t1547.001
+  - attack.t1574.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_implant:
+    Image|endswith: '\winsvc.exe'
+    Image|startswith: 'C:\ProgramData\'
+  selection_impairment:
+    Image|endswith: '\zoom.exe'
+    Image|contains: '\Windows\Temp\W'
+  selection_persistence:
+    CommandLine|contains:
+      - 'WinComponent'
+      - 'WinUpdate'
+      - 'WinWatchdog'
+  condition: selection_implant or selection_impairment or selection_persistence
+falsepositives:
+  - Zoom installed to a non standard path; the Windows temp path and the sibling WINMM.dll are the discriminating part
+level: high

@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | [NemesIIS week one: 26 million attempts and a backdoor that survives the patch](reports/nemesiis-week-one-26-million-attempts-backdoor-survives-patch-hunt/) | [ESET Research, ANY.RUN and N-able](https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/) | 23 | 5 |
 | 2026-12-17 | [Oktos: an AI-written C2 framework is now running real intrusions](reports/oktos-agentic-c2-ai-written-framework-real-intrusions-hunt/) | [SOCRadar Threat Research Unit (STRU)](https://socradar.io/blog/oktos-agentic-c2-framework/) | 12 | 4 |
 | 2026-12-16 | [16 fake Solidity extensions took their C2 from an Ethereum contract](reports/16-open-vsx-solidity-extensions-ethereum-contract-c2-hunt/) | [Unit 42 (Palo Alto Networks)](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) | 37 | 4 |
 | 2026-12-13 | [NemesIIS operator #2: a fileless loader on 532 IIS servers and AI-assisted intrusion](reports/nemesiis-operator-2-fileless-loader-532-servers-artex-hunt/) | [SOCRadar](https://socradar.io/blog/global-nemesiis-pandemic/) | 26 | 4 |
