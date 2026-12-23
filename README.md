@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-23 | [Storm-3429 walked into Microsoft 365 through Ivanti integrations](reports/storm-3429-ivanti-itsm-integrations-microsoft-365-graph-mailbox-hunt/) | [Microsoft Security Research and Ivanti](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) | 26 | 5 |
 | 2026-12-18 | [NemesIIS week one: 26 million attempts and a backdoor that survives the patch](reports/nemesiis-week-one-26-million-attempts-backdoor-survives-patch-hunt/) | [ESET Research, ANY.RUN and N-able](https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/) | 23 | 5 |
 | 2026-12-17 | [Oktos: an AI-written C2 framework is now running real intrusions](reports/oktos-agentic-c2-ai-written-framework-real-intrusions-hunt/) | [SOCRadar Threat Research Unit (STRU)](https://socradar.io/blog/oktos-agentic-c2-framework/) | 12 | 4 |
 | 2026-12-16 | [16 fake Solidity extensions took their C2 from an Ethereum contract](reports/16-open-vsx-solidity-extensions-ethereum-contract-c2-hunt/) | [Unit 42 (Palo Alto Networks)](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) | 37 | 4 |

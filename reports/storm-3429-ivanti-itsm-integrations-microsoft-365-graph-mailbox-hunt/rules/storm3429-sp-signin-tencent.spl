@@ -1,0 +1,11 @@
+| tstats summariesonly=true count min(_time) as firstTime max(_time) as lastTime
+    from datamodel=Authentication.Authentication
+    where Authentication.signin_type=servicePrincipal
+    by Authentication.user, Authentication.src, Authentication.app, Authentication.user_agent
+| rename Authentication.user as service_principal, Authentication.src as src,
+    Authentication.app as app, Authentication.user_agent as user_agent
+| where match(user_agent, "(?i)(python-requests|python-urllib|curl/)")
+| lookup tencent_cloud_ranges src OUTPUT cidr
+| where isnotnull(cidr)
+| eval risk="service principal sign-in from Tencent Cloud with scripted client"
+| table firstTime lastTime service_principal app src user_agent risk

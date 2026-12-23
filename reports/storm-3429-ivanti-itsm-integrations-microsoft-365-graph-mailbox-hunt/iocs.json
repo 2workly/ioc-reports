@@ -1,0 +1,184 @@
+[
+  {
+    "type": "ip",
+    "value": "43.162.217.241",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.162.133.89",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "119.28.10.96",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "101.32.76.2",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.132.115.221",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.132.131.52",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.162.132.81",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "101.32.72.225",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.132.193.105",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.154.207.124",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "129.226.120.225",
+    "description": "Service principal sign-ins and Microsoft Graph activity observed by Microsoft",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.135.41.35",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.135.19.148",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.129.162.44",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.135.87.132",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.135.15.21",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.132.198.185",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.132.192.10",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "101.32.202.214",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "124.156.107.54",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "43.159.193.195",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "150.109.104.46",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "101.32.207.229",
+    "description": "Service principal sign-ins and Graph activity observed by Microsoft; also in Ivanti's advisory",
+    "tlp": "CLEAR",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "type": "ip",
+    "value": "129.226.67.248",
+    "description": "Listed in Ivanti's advisory as a suspected malicious address",
+    "tlp": "CLEAR",
+    "source_url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US"
+  },
+  {
+    "type": "ip",
+    "value": "43.135.107.74",
+    "description": "Added to Ivanti's suspected malicious address list on 22 December",
+    "tlp": "CLEAR",
+    "source_url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US"
+  },
+  {
+    "type": "ip",
+    "value": "43.135.107.146",
+    "description": "Added to Ivanti's suspected malicious address list on 22 December",
+    "tlp": "CLEAR",
+    "source_url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US"
+  }
+]

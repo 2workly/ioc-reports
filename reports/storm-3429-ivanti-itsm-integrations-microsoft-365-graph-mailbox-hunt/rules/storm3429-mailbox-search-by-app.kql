@@ -1,0 +1,11 @@
+// Mailbox-wide search performed by an application rather than a user
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(14d)
+| where RequestUri has '/messages' and RequestUri has '$search'
+| extend SearchTerm = extract(@'\$search=([^&]+)', 1, RequestUri)
+| extend Mailbox = extract(@'/users/([^/]+)/', 1, RequestUri)
+| summarize Searches = count(), Terms = make_set(SearchTerm, 20),
+            Mailboxes = dcount(Mailbox), FirstSeen = min(TimeGenerated)
+    by AppId = tostring(ServicePrincipalId), IPAddress, UserAgent, bin(TimeGenerated, 1h)
+| where Searches >= 3
+| order by FirstSeen desc

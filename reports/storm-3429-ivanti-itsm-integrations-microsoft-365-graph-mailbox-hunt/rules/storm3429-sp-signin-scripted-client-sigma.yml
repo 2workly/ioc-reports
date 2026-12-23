@@ -1,0 +1,38 @@
+title: Service principal sign-in from cloud hosting with a scripted HTTP client
+id: 8c2f4a91-6d7e-4b03-9a15-2e7c0d4b8f61
+status: experimental
+description: Detects an application-only sign-in to Entra ID from a hosting provider address with a scripted client user agent, the pattern seen when stolen integration secrets are replayed against Microsoft 365.
+references:
+  - https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+author: 2Workly Threat Intelligence
+date: 2026/12/23
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection_app:
+    AuthenticationRequirement: singleFactor
+    ServicePrincipalName|exists: true
+  selection_ua:
+    UserAgent|contains:
+      - 'python-requests'
+      - 'Python-urllib'
+      - 'curl/'
+  filter_internal:
+    IPAddress|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+  condition: selection_app and selection_ua and not filter_internal
+fields:
+  - ServicePrincipalName
+  - AppDisplayName
+  - IPAddress
+  - UserAgent
+  - ResultType
+falsepositives:
+  - Automation runbooks and monitoring scripts that sign in with a client secret
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1078.004

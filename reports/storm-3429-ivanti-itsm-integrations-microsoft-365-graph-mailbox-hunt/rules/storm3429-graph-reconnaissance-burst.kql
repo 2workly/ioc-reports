@@ -1,0 +1,22 @@
+// Graph reconnaissance burst by a single service principal
+// Pair this with a service principal sign-in from a hosting address in the same window.
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(14d)
+| where isnotempty(ServicePrincipalId)
+| extend Category = case(
+    RequestUri has '/organization', 'Tenant',
+    RequestUri has '/users', 'Users',
+    RequestUri has '/groups', 'Groups',
+    RequestUri has '/directoryRoles', 'DirectoryRoles',
+    RequestUri has '/applications', 'Applications',
+    RequestUri has '/servicePrincipals', 'ServicePrincipals',
+    RequestUri has '/deviceManagement', 'Intune',
+    'Other')
+| where Category != 'Other'
+| summarize Requests = count(), Categories = dcount(Category),
+            FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+            IPs = make_set(IPAddress, 10), Agents = make_set(UserAgent, 5)
+    by ServicePrincipalId, AppId = tostring(ServicePrincipalId), bin(TimeGenerated, 10m)
+| where Categories >= 4 and Requests >= 50
+| project TimeGenerated, ServicePrincipalId, Categories, Requests, IPs, Agents
+| order by TimeGenerated desc
