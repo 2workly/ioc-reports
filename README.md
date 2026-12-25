@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-25 | [Adoptium's leaked signing key re-signed a Temurin download link](reports/adoptium-temurin-signing-key-leak-marketplace-listing-hunt/) | [SafeDep, StepSecurity and Eclipse Adoptium](https://safedep.io/blog/adoptium-ci-secrets) | 23 | 4 |
 | 2026-12-23 | [Storm-3429 walked into Microsoft 365 through Ivanti integrations](reports/storm-3429-ivanti-itsm-integrations-microsoft-365-graph-mailbox-hunt/) | [Microsoft Security Research and Ivanti](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) | 26 | 5 |
 | 2026-12-18 | [NemesIIS week one: 26 million attempts and a backdoor that survives the patch](reports/nemesiis-week-one-26-million-attempts-backdoor-survives-patch-hunt/) | [ESET Research, ANY.RUN and N-able](https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/) | 23 | 5 |
 | 2026-12-17 | [Oktos: an AI-written C2 framework is now running real intrusions](reports/oktos-agentic-c2-ai-written-framework-real-intrusions-hunt/) | [SOCRadar Threat Research Unit (STRU)](https://socradar.io/blog/oktos-agentic-c2-framework/) | 12 | 4 |

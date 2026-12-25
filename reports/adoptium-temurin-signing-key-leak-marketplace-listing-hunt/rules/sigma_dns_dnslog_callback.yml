@@ -1,0 +1,30 @@
+title: DNS query to a dnslog.cn subdomain from a build or developer host
+id: 4b7d1c2e-9a13-4f5c-8d21-6e0f3a7b2c94
+status: experimental
+description: |
+  Detects lookups of dnslog.cn, the callback domain used in the re-signed Temurin 17
+  marketplace listing on 24 December 2026. Any lookup from a CI runner, build agent or
+  developer machine is worth review; the domain records its own subdomain lookups.
+references:
+  - https://2workly.com/iocs/adoptium-temurin-signing-key-leak-marketplace-listing-hunt
+  - https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+author: 2Workly CTI
+date: 2026/12/25
+tags:
+  - attack.command_and_control
+  - attack.t1071.001
+logsource:
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith:
+      - '.dnslog.cn'
+      - 'dnslog.cn'
+  condition: selection
+fields:
+  - Image
+  - QueryName
+  - User
+falsepositives:
+  - Authorised penetration tests and threat-intel research that use dnslog.cn as a canary
+level: high

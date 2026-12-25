@@ -1,0 +1,27 @@
+// 2Workly CTI | Adoptium-style CI-to-cloud abuse | Microsoft Sentinel / Defender XDR (Advanced Hunting)
+// Report: https://2workly.com/iocs/adoptium-temurin-signing-key-leak-marketplace-listing-hunt
+// Hunt A: one identity enumerating many Azure resource types in a short window, the shape
+// seen when a workflow pushed to a deploy branch takes the OIDC identity and looks around.
+let lookback = 30d;
+let enumerate_ops = dynamic([
+  "MICROSOFT.RESOURCES/SUBSCRIPTIONS/RESOURCES/READ",
+  "MICROSOFT.COMPUTE/VIRTUALMACHINES/READ",
+  "MICROSOFT.CONTAINERSERVICE/MANAGEDCLUSTERS/READ",
+  "MICROSOFT.CONTAINERREGISTRY/REGISTRIES/READ",
+  "MICROSOFT.KEYVAULT/VAULTS/READ",
+  "MICROSOFT.STORAGE/STORAGEACCOUNTS/READ",
+  "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION"
+]);
+AzureActivity
+| where TimeGenerated > ago(lookback)
+| extend Op = toupper(tostring(OperationNameValue))
+| where Op in (enumerate_ops)
+| summarize ops = make_set(Op, 20), calls = count(),
+            failures = countif(tostring(ActivityStatusValue) =~ "Failure")
+        by Caller, CallerIpAddress, bin(TimeGenerated, 15m)
+| where array_length(ops) >= 4
+| project Window = TimeGenerated, Caller, CallerIpAddress, DistinctOps = array_length(ops), calls, failures
+| order by DistinctOps desc, calls desc
+// Hunt B: Key Vault secret reads denied for a non-human caller, then a deploy-branch workflow push.
+// Join with AADServicePrincipalSignInLogs on ServicePrincipalId and with your GitHub audit log
+// export on actor, limited to pushes to default and deploy branches.

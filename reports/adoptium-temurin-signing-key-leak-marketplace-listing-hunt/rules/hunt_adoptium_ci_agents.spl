@@ -1,0 +1,14 @@
+` 2Workly CTI | Adoptium Temurin CI compromise | Sysmon on build agents (Splunk Add-on for Sysmon) `
+` Report: https://2workly.com/iocs/adoptium-temurin-signing-key-leak-marketplace-listing-hunt `
+index=* (sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" OR source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" OR sourcetype="sysmon:linux")
+(EventID=1 OR EventID=22)
+| eval proc=coalesce(Image,ProcessPath), cmd=coalesce(CommandLine,ProcessArgs), q=coalesce(QueryName,Image)
+| eval hit=case(
+    EventID=22 AND (match(q,"(?i)\.?dnslog\.cn$")), "dnslog_callback",
+    EventID=1 AND match(cmd,"(?i)base64\s+-d") AND match(cmd,"/tmp/") AND match(coalesce(ParentImage,ParentProcessPath),"(?i)/java$"), "groovy_tmp_script",
+    EventID=1 AND match(cmd,"(?i)curl") AND match(cmd,"(?i)Host:\s*ci\."), "jenkins_host_override",
+    EventID=1 AND match(cmd,"(?i)probe[0-9]{3}|_ORDS=|ATOKEN_OD=|HEXCRED"), "probe_marker",
+    true(), null())
+| where isnotnull(hit)
+| stats count values(cmd) as commands values(q) as queries by host, user, hit, _time
+| sort - _time

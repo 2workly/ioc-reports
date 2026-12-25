@@ -1,0 +1,24 @@
+type,value,description,tlp,source_url
+domain,93ymtz.dnslog.cn,Callback host in the re-signed Temurin 17 listing; a dnslog.cn subdomain used to record lookups,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+url,http://93ymtz.dnslog.cn/probe957-cc47de5a0092/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz,"Full altered download link, live in marketplace-data from 15:26:50 to 15:31:00 UTC on 24 December",CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,probe957-cc47de5a0092,Marker in the altered listing path and in the marketplace data marker field,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,probe_957_marker,Data marker key added with the altered listing,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,eclipse-temurin-bot,"Adoptium bot account (GitHub id 81643974) misused for the probes; search, do not block",CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,adoptium-bot,"Second Adoptium bot account (GitHub id 81295168), active 14:36 to 15:43 UTC",CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,adoptopenjdkuser,Docker Hub account that pushed the probe654-test tag to adoptopenjdk/centos7_build_image,CLEAR,https://safedep.io/blog/adoptium-ci-secrets
+argument,probe654-test,Tag added to adoptopenjdk/centos7_build_image at 15:08 UTC; same digest as latest,CLEAR,https://safedep.io/blog/adoptium-ci-secrets
+argument,_ORDS=,"Variable suffix used when printing secrets as decimal byte lists, the form that bypassed log masking",CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,ATOKEN_OD=,Log marker for decimal-encoded Azure access tokens,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,TOKOD[,Log marker around decimal-encoded tokens,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,HEXCRED,Log marker in the hex-encoded credential exfiltration commit,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,PROBE682_START,Log marker in the Jenkins Groovy probe pushed to ci-jenkins-pipelines master,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+argument,authorized pentest 862,Commit message used when pushing the Azure OIDC probe to the production branch,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+filename,oidc-az-probe.yml,Workflow pushed to the production branch of api.adoptium.net; signed in to Azure as the deploy identity,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+filename,probe776.yml,"Secret-printing workflow pushed to adoptium, aqa-tests and api.adoptium.net",CLEAR,https://safedep.io/blog/adoptium-ci-secrets
+filename,azure-oidc-net-probe.yml,Azure OIDC probe workflow in adoptium.net,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+filename,probe881m.yml,"Azure resource-listing workflow added to api.adoptium.net, later removed",CLEAR,https://safedep.io/blog/adoptium-ci-secrets
+filename,la-probe-993.yml,Temporary workflow pushed to api.adoptium.net main and changed five times,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+filepath,deb/_probe_625.deb,Probe file uploaded to the deb repository behind packages.adoptium.net,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+filepath,deb/pool/main/a/adoptium-probe-test/,Probe path created in the deb pool with the Artifactory upload login,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+filepath,rpm/~../trav9.txt,Traversal-style probe file in the rpm repository,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin
+filepath,apk/_probe_531.txt,Probe file in the apk repository,CLEAR,https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin

@@ -1,0 +1,43 @@
+title: Groovy build job decodes a base64 script to /tmp and runs it, or curls Jenkins with a Host override
+id: 8e2c5f41-3b6d-47a8-9c10-2d5e7f9a4b63
+status: experimental
+description: |
+  Detects the Jenkins probe pattern pushed to ci-jenkins-pipelines on 24 December 2026:
+  a script delivered as base64 inside Groovy, decoded into /tmp and run with bash by the
+  Java process, and curl calls that set a Host header for ci.adoptium.net while addressing
+  a different IP. Legitimate Jenkins jobs rarely write to /tmp through base64 or override
+  Host on API calls.
+references:
+  - https://2workly.com/iocs/adoptium-temurin-signing-key-leak-marketplace-listing-hunt
+  - https://safedep.io/blog/adoptium-ci-secrets
+author: 2Workly CTI
+date: 2026/12/25
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.credential_access
+  - attack.t1552.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  parent:
+    ParentImage|endswith:
+      - '/java'
+  decode_to_tmp:
+    CommandLine|contains|all:
+      - 'base64 -d'
+      - '/tmp/'
+  host_override:
+    CommandLine|contains|all:
+      - 'curl'
+      - 'Host: ci.'
+  condition: parent and (decode_to_tmp or host_override)
+fields:
+  - ParentImage
+  - Image
+  - CommandLine
+  - User
+falsepositives:
+  - Packaging and release jobs that legitimately stage scripts in /tmp
+level: high
