@@ -1,0 +1,107 @@
+[
+  {
+    "type": "filepath",
+    "value": "/api/Tickets",
+    "description": "Anonymous POST entry point; the request carries the Slack-import flags below",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
+    "type": "argument",
+    "value": "_isimport=true with _importtype=slack",
+    "description": "Request flags that mark an anonymous ticket as a trusted Slack import",
+    "tlp": "CLEAR",
+    "source_url": "https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell"
+  },
+  {
+    "type": "argument",
+    "value": "sqllookup",
+    "description": "Ticket field parameter that carries attacker-controlled SQL",
+    "tlp": "CLEAR",
+    "source_url": "https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell"
+  },
+  {
+    "type": "argument",
+    "value": "_donotvalidate",
+    "description": "Nested asset field flag used to reach the SQL lookup",
+    "tlp": "CLEAR",
+    "source_url": "https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell"
+  },
+  {
+    "type": "filepath",
+    "value": "/api/kbarticle/vote",
+    "description": "Second entry point covered by Halo's WAF rules, with extra_actions or sqllookup in the body",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
+    "type": "filepath",
+    "value": "/api/EmailTemplate/preview",
+    "description": "Request that triggers code execution through the HTML-to-image renderer",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
+    "type": "filename",
+    "value": "wkhtmltoimage.exe",
+    "description": "Bundled renderer, 0.12.5 on WebKit 534.34, used to launch cmd.exe and PowerShell",
+    "tlp": "CLEAR",
+    "source_url": "https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell"
+  },
+  {
+    "type": "argument",
+    "value": "HALOPSA-OP-*",
+    "description": "Administrator API application the exploit creates, described as HALOPSA operator temporary API key",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
+    "type": "argument",
+    "value": "Halo2Shell/1.0",
+    "description": "Default user agent of the public exploit, recorded in IIS logs",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
+    "type": "filepath",
+    "value": "\\Attachments\\SentItems\\",
+    "description": "Email storage used to stage the PowerShell runner and helper; r-*.ps1 and h-*.exe live here",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
+    "type": "filename",
+    "value": "r-*.ps1",
+    "description": "Staged PowerShell runner started by the renderer",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  {
+    "type": "filename",
+    "value": "h-*.exe",
+    "description": "Reverse shell helper started with --reverse <host> <port>",
+    "tlp": "CLEAR",
+    "source_url": "https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell"
+  },
+  {
+    "type": "argument",
+    "value": "CONTROL2.rallowpasswordoverride=1",
+    "description": "Flag required to reset the linked administrator password through POST /api/Agent",
+    "tlp": "CLEAR",
+    "source_url": "https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell"
+  },
+  {
+    "type": "filepath",
+    "value": "C:\\Halo\\WebApp\\api",
+    "description": "Default web root the public exploit writes into",
+    "tlp": "CLEAR",
+    "source_url": "https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell"
+  },
+  {
+    "type": "argument",
+    "value": "4444",
+    "description": "Default callback port for the reverse shell",
+    "tlp": "CLEAR",
+    "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  }
+]

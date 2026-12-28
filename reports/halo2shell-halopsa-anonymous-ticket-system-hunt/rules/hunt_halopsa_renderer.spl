@@ -1,0 +1,6 @@
+index=sysmon (EventCode=1 Image="*\\wkhtmltoimage.exe")
+  OR (EventCode=1 Image="*\\powershell.exe" CommandLine="*Attachments\\SentItems*" CommandLine="*-File*")
+  OR (EventCode=3 Image="*\\powershell.exe" DestinationPort=4444)
+| eval stage=case(EventCode=3,"reverse_shell",match(CommandLine,"SentItems"),"staged_script",true(),"renderer")
+| table _time host stage User Image ParentImage CommandLine DestinationIp DestinationPort
+| sort -_time

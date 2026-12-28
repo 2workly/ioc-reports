@@ -1,0 +1,33 @@
+title: PowerShell script run from HaloPSA email attachment storage
+id: 3b7d90c2-5e14-4a83-b0f6-1c9d2a8e64f0
+status: experimental
+description: |
+  Detects the Halo2Shell PowerShell runner staged under Attachments\SentItems and
+  launched with -File from the HaloPSA server.
+references:
+  - https://2workly.com/iocs/halo2shell-halopsa-anonymous-ticket-system-hunt
+  - https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+author: 2Workly CTI
+date: 2026/12/28
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\powershell.exe'
+  selection_path:
+    CommandLine|contains: 'Attachments\SentItems'
+  selection_file:
+    CommandLine|contains: '-File'
+  condition: all of selection_*
+fields:
+  - Image
+  - CommandLine
+  - ParentImage
+  - User
+falsepositives:
+  - Administrative scripts that keep automation files in the HaloPSA attachment tree.
+level: high

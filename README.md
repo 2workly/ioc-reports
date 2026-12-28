@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-28 | [Halo2Shell: an anonymous ticket request that ends in SYSTEM](reports/halo2shell-halopsa-anonymous-ticket-system-hunt/) | [Huntress, Field Effect and Halo Service Solutions](https://www.huntress.com/blog/halo2shell-halopsa) | 15 | 4 |
 | 2026-12-25 | [Adoptium's leaked signing key re-signed a Temurin download link](reports/adoptium-temurin-signing-key-leak-marketplace-listing-hunt/) | [SafeDep, StepSecurity and Eclipse Adoptium](https://safedep.io/blog/adoptium-ci-secrets) | 23 | 4 |
 | 2026-12-23 | [Storm-3429 walked into Microsoft 365 through Ivanti integrations](reports/storm-3429-ivanti-itsm-integrations-microsoft-365-graph-mailbox-hunt/) | [Microsoft Security Research and Ivanti](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) | 26 | 5 |
 | 2026-12-18 | [NemesIIS week one: 26 million attempts and a backdoor that survives the patch](reports/nemesiis-week-one-26-million-attempts-backdoor-survives-patch-hunt/) | [ESET Research, ANY.RUN and N-able](https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/) | 23 | 5 |

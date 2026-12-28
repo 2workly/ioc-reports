@@ -1,0 +1,11 @@
+// Halo2Shell: renderer children and staged scripts on HaloPSA servers (Defender XDR)
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where (InitiatingProcessFileName =~ "wkhtmltoimage.exe"
+         and FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe"))
+     or (FileName =~ "powershell.exe"
+         and ProcessCommandLine contains @"\Attachments\SentItems\"
+         and ProcessCommandLine contains "-File")
+| project Timestamp, DeviceName, AccountName, FileName,
+          ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

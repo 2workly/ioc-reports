@@ -1,0 +1,38 @@
+title: HaloPSA HTML-to-image renderer spawning a command interpreter
+id: 8f2c1a64-3d7e-4b95-9c18-5a6e2d4f7b31
+status: experimental
+description: |
+  Detects the Halo2Shell code-execution stage: wkhtmltoimage.exe started by the
+  HaloPSA IIS worker process, or wkhtmltoimage.exe spawning a command interpreter.
+references:
+  - https://2workly.com/iocs/halo2shell-halopsa-anonymous-ticket-system-hunt
+  - https://www.huntress.com/blog/halo2shell-halopsa
+author: 2Workly CTI
+date: 2026/12/28
+tags:
+  - attack.execution
+  - attack.t1059.003
+  - attack.t1190
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_renderer:
+    ParentImage|endswith: '\w3wp.exe'
+    Image|endswith: '\wkhtmltoimage.exe'
+  selection_child:
+    ParentImage|endswith: '\wkhtmltoimage.exe'
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  condition: selection_renderer or selection_child
+fields:
+  - Image
+  - ParentImage
+  - CommandLine
+  - User
+falsepositives:
+  - HaloPSA renders legitimate templates and reports to images; review the child
+    command line and any process started from attachment storage.
+level: high

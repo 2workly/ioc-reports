@@ -1,0 +1,16 @@
+type,value,description,tlp,source_url
+filepath,/api/Tickets,Anonymous POST entry point; the request carries the Slack-import flags below,CLEAR,https://www.huntress.com/blog/halo2shell-halopsa
+argument,_isimport=true with _importtype=slack,Request flags that mark an anonymous ticket as a trusted Slack import,CLEAR,https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+argument,sqllookup,Ticket field parameter that carries attacker-controlled SQL,CLEAR,https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+argument,_donotvalidate,Nested asset field flag used to reach the SQL lookup,CLEAR,https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+filepath,/api/kbarticle/vote,"Second entry point covered by Halo's WAF rules, with extra_actions or sqllookup in the body",CLEAR,https://www.huntress.com/blog/halo2shell-halopsa
+filepath,/api/EmailTemplate/preview,Request that triggers code execution through the HTML-to-image renderer,CLEAR,https://www.huntress.com/blog/halo2shell-halopsa
+filename,wkhtmltoimage.exe,"Bundled renderer, 0.12.5 on WebKit 534.34, used to launch cmd.exe and PowerShell",CLEAR,https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+argument,HALOPSA-OP-*,"Administrator API application the exploit creates, described as HALOPSA operator temporary API key",CLEAR,https://www.huntress.com/blog/halo2shell-halopsa
+argument,Halo2Shell/1.0,"Default user agent of the public exploit, recorded in IIS logs",CLEAR,https://www.huntress.com/blog/halo2shell-halopsa
+filepath,\Attachments\SentItems\,Email storage used to stage the PowerShell runner and helper; r-*.ps1 and h-*.exe live here,CLEAR,https://www.huntress.com/blog/halo2shell-halopsa
+filename,r-*.ps1,Staged PowerShell runner started by the renderer,CLEAR,https://www.huntress.com/blog/halo2shell-halopsa
+filename,h-*.exe,Reverse shell helper started with --reverse <host> <port>,CLEAR,https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+argument,CONTROL2.rallowpasswordoverride=1,Flag required to reset the linked administrator password through POST /api/Agent,CLEAR,https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+filepath,C:\Halo\WebApp\api,Default web root the public exploit writes into,CLEAR,https://github.com/MSPNightmare/CVEs/tree/HEAD/0-Days/Halo/Halo2Shell
+argument,4444,Default callback port for the reverse shell,CLEAR,https://www.huntress.com/blog/halo2shell-halopsa
