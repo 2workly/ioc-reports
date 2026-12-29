@@ -1,0 +1,163 @@
+[
+  {
+    "type": "sha256",
+    "value": "1b8b86bf4e53c3b1d1a9b904c3d6b6ef7b318d618984a47a420a26e735ff21bc",
+    "description": "SHA-256 of the exfilpoc 1.0.1 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "4be42d355faf44b0677a53a38423d7e5be706bd168a3b937232b31b4268ad089",
+    "description": "SHA-256 of the exfilpoc 1.0.3 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "60073b37caba938f446c86360e5508f7468398d176161d13bf9d0724b5b947d9",
+    "description": "SHA-256 of the exfilpoc 1.0.4 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "b9494b3aa1db0febfb7497cac9b8510b0e7a37ac38097f005844dfb22040b2d9",
+    "description": "SHA-256 of the exfilpoc 1.0.5 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "b26a9a52c397b8ab27f008b3cf392d5bf3515b91a09a3f30b4ce5dd18108bb08",
+    "description": "SHA-256 of the exfilpoc 1.0.6 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "a8ca8eaab567d385d2be33e32cf7c550746c781ab5418d3593f14db3722ebdec",
+    "description": "SHA-256 of the exfilpoc 1.0.7 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "db10ff9bd1461c69add7b1bfa7f16630b36dd91b7b79ce61d946cb009582fdd7",
+    "description": "SHA-256 of the exfilpoc 1.0.8 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "3dab1e1c08024a634568f49cccaa8d5ab9926fea65ea8d4f71b48ffd1bb18913",
+    "description": "SHA-256 of the exfilpoc 1.0.9 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "823640903810e9759a8ed13321673dc1e79e696b5727c46396d7576ecc1775a4",
+    "description": "SHA-256 of the exfilprobe 1.0.1 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "968d4a2a8fe1d97d58830554d55df6025d4900302d4aa528ecfad0cddaa69882",
+    "description": "SHA-256 of the exfilprobe2 1.0.1 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "3c746a9c64448658e0f733227eb5bce78c9df12fc5a042e8f30292898fccaf1b",
+    "description": "SHA-256 of the exfilprobe2 1.0.2 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "ea22f0d1d6ab804d7403dee715ad5ae9c268e52d08de3c3b8b1a802e6e5cd564",
+    "description": "SHA-256 of the exfilprobe3 1.0.1 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "83c0cbe0f563cebd90466b0c6c27baf1787453ff616a1ceb335cb6de0fa6035b",
+    "description": "SHA-256 of the exfilprobe4 1.0.1 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "sha256",
+    "value": "b26894bb9d67baee7a13b95b5f5b93085a7032fa8e0be57b4a37458556db2a41",
+    "description": "SHA-256 of the exfilprobe5 1.0.1 archive as recorded by the public Galaxy mirror",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "argument",
+    "value": "exfilpoc",
+    "description": "Galaxy collection name uploaded on 7 December 2026; should not exist in any environment",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "argument",
+    "value": "exfilprobe",
+    "description": "Galaxy collection name uploaded on 7 December 2026; should not exist in any environment",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "argument",
+    "value": "exfilprobe2",
+    "description": "Galaxy collection name uploaded on 7 December 2026; should not exist in any environment",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "argument",
+    "value": "exfilprobe3",
+    "description": "Galaxy collection name uploaded on 7 December 2026; should not exist in any environment",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "argument",
+    "value": "exfilprobe4",
+    "description": "Galaxy collection name uploaded on 7 December 2026; should not exist in any environment",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "argument",
+    "value": "exfilprobe5",
+    "description": "Galaxy collection name uploaded on 7 December 2026; should not exist in any environment",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "filename",
+    "value": "pwnfrag.py",
+    "description": "Doc-fragment file that carried the payload inside the uploaded collections",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "argument",
+    "value": "pwnfrag-db9-done",
+    "description": "String the payload left in Galaxy's import log after its database query",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  },
+  {
+    "type": "filepath",
+    "value": "/etc/galaxy-importer/galaxy-importer.cfg",
+    "description": "Importer configuration on self-hosted galaxy_ng and Automation Hub; set run_ansible_doc = False here",
+    "tlp": "CLEAR",
+    "source_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+  }
+]

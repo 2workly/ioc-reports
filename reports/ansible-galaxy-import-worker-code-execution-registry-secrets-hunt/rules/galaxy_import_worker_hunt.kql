@@ -1,0 +1,8 @@
+// Hunt: did an import worker on our own galaxy_ng or Automation Hub run collection code?
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessCommandLine has "ansible-doc"
+| where FolderPath has_any ("ansible_collections", "/tmp/", "/var/lib/galaxy")
+    or ProcessCommandLine has_any ("/etc/galaxy-importer", ".aws/credentials", "kubernetes.io/serviceaccount")
+| project Timestamp, DeviceName, AccountName, InitiatingProcessCommandLine, FolderPath, ProcessCommandLine
+| order by Timestamp desc

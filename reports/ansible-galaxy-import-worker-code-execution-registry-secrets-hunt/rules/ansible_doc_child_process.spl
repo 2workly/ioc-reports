@@ -1,0 +1,7 @@
+`sysmon` EventCode=1
+| eval parent=coalesce(ParentCommandLine, CommandLine)
+| where like(parent, "%ansible-doc%")
+| where like(Image, "%/sh") OR like(Image, "%/bash") OR like(Image, "%python%") OR like(Image, "%curl") OR like(Image, "%wget")
+    OR like(CommandLine, "%/etc/galaxy-importer%") OR like(CommandLine, "%pwnfrag%")
+| stats count min(_time) as first_seen max(_time) as last_seen values(CommandLine) as cmd by host, Image, ParentCommandLine
+| convert ctime(first_seen) ctime(last_seen)

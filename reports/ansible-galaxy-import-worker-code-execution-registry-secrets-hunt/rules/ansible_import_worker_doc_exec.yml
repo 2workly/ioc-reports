@@ -1,0 +1,44 @@
+title: Ansible import worker runs collection code through ansible-doc
+id: 3f1c9d42-7b6e-4a15-9c2d-8e5b0a71f4c3
+status: experimental
+description: |
+  Detects the execution path used against Ansible Galaxy on 7 December 2026: the
+  galaxy_ng or Automation Hub import worker runs ansible-doc on an uploaded
+  collection, and the collection's doc fragment starts a shell, an interpreter or a
+  network client, or reads the worker's own credential files.
+references:
+  - https://2workly.com/iocs/ansible-galaxy-import-worker-code-execution-registry-secrets-hunt
+  - https://lava.security/blog/ansible-galaxy-zero-day-breach
+author: 2Workly Threat Intelligence
+date: 2026/12/29
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  parent_doc:
+    ParentCommandLine|contains: 'ansible-doc'
+  child_process:
+    Image|endswith:
+      - '/sh'
+      - '/bash'
+      - '/python3'
+      - '/python'
+      - '/curl'
+      - '/wget'
+      - '/nc'
+      - '/ncat'
+  child_secret_access:
+    CommandLine|contains:
+      - '/etc/galaxy-importer'
+      - '.aws/credentials'
+      - '/var/run/secrets/kubernetes.io'
+  collection_path:
+    ParentCommandLine|contains: '/ansible_collections/'
+  condition: parent_doc and (child_process or child_secret_access) and collection_path
+falsepositives:
+  - Collection maintainers running ansible-doc by hand against their own checkout
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.006
+

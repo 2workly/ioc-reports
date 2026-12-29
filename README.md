@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | [One upload ran code on Ansible Galaxy and exposed its secrets](reports/ansible-galaxy-import-worker-code-execution-registry-secrets-hunt/) | [Lava Security, StepSecurity and the Ansible Community](https://lava.security/blog/ansible-galaxy-zero-day-breach) | 23 | 5 |
 | 2026-12-28 | [Halo2Shell: an anonymous ticket request that ends in SYSTEM](reports/halo2shell-halopsa-anonymous-ticket-system-hunt/) | [Huntress, Field Effect and Halo Service Solutions](https://www.huntress.com/blog/halo2shell-halopsa) | 15 | 4 |
 | 2026-12-25 | [Adoptium's leaked signing key re-signed a Temurin download link](reports/adoptium-temurin-signing-key-leak-marketplace-listing-hunt/) | [SafeDep, StepSecurity and Eclipse Adoptium](https://safedep.io/blog/adoptium-ci-secrets) | 23 | 4 |
 | 2026-12-23 | [Storm-3429 walked into Microsoft 365 through Ivanti integrations](reports/storm-3429-ivanti-itsm-integrations-microsoft-365-graph-mailbox-hunt/) | [Microsoft Security Research and Ivanti](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) | 26 | 5 |
