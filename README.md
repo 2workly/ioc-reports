@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2026-12-30 | [The iPhone stealer that reads its C2 servers from a logo's pixels](reports/p7-iphone-stealer-c2-servers-hidden-in-brand-logo-pixels-hunt/) | [iVerify Threat Intelligence, with Report URI](https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos) | 89 | 5 |
 | 2026-12-29 | [One upload ran code on Ansible Galaxy and exposed its secrets](reports/ansible-galaxy-import-worker-code-execution-registry-secrets-hunt/) | [Lava Security, StepSecurity and the Ansible Community](https://lava.security/blog/ansible-galaxy-zero-day-breach) | 23 | 5 |
 | 2026-12-28 | [Halo2Shell: an anonymous ticket request that ends in SYSTEM](reports/halo2shell-halopsa-anonymous-ticket-system-hunt/) | [Huntress, Field Effect and Halo Service Solutions](https://www.huntress.com/blog/halo2shell-halopsa) | 15 | 4 |
 | 2026-12-25 | [Adoptium's leaked signing key re-signed a Temurin download link](reports/adoptium-temurin-signing-key-leak-marketplace-listing-hunt/) | [SafeDep, StepSecurity and Eclipse Adoptium](https://safedep.io/blog/adoptium-ci-secrets) | 23 | 4 |

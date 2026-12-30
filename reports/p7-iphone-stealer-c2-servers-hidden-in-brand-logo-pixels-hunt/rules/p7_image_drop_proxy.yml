@@ -1,0 +1,34 @@
+title: iPhone fetching a PNG from cloud storage under a hex bucket path
+id: 3c1f7a20-8b6d-4e2c-9a51-6f0d2b7c8e14
+status: experimental
+description: |
+  Detects the P7 image drop in proxy or web-gateway logs: a GET for a PNG on an
+  Amazon, Alibaba or Tencent object-storage host where the object path is
+  16 hex characters, then /assets/, then 12 hex characters. The path shape is
+  what the stealer reads, so it survives a change of bucket or server.
+references:
+  - https://2workly.com/iocs/p7-iphone-stealer-c2-servers-hidden-in-brand-logo-pixels-hunt
+  - https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos
+author: 2Workly CTI
+date: 2026/12/30
+tags:
+  - attack.defense-evasion
+  - attack.t1027.003
+logsource:
+  category: proxy
+detection:
+  storage:
+    cs-host|endswith:
+      - '.amazonaws.com'
+      - '.aliyuncs.com'
+      - '.myqcloud.com'
+  path:
+    cs-uri-stem|re: '^/[0-9a-f]{16}/assets/[0-9a-f]{12}\.png$'
+  condition: storage and path
+fields:
+  - c-ip
+  - cs-host
+  - cs-uri-stem
+falsepositives:
+  - Applications that build an object path from a hex identifier
+level: medium

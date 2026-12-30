@@ -1,0 +1,17 @@
+// Upload servers answer on 20110, then 443, then 20120. The port pair is the
+// part of the infrastructure that a new image cannot change.
+let BucketHosts = dynamic(["myqcloud.com", "aliyuncs.com", "amazonaws.com"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemotePort in (20110, 20120)
+| where RemoteUrl has_any (BucketHosts)
+| summarize Uploads = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp)
+    by DeviceName, RemoteUrl, RemoteIP, RemotePort
+| order by FirstSeen desc
+// DNS side: bucket lookups from a phone that never opened the site
+DeviceEvents
+| where Timestamp > ago(30d)
+| where ActionType == "DnsQueryResponse"
+| where AdditionalFields has_any (BucketHosts)
+| project Timestamp, DeviceName, QueryName = tostring(parse_json(AdditionalFields).QueryName)
+| order by Timestamp desc

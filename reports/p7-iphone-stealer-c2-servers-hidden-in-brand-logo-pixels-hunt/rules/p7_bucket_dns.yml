@@ -1,0 +1,27 @@
+title: DNS lookup of a P7 storage bucket hostname
+id: 7b4d2e18-51a9-4f63-b0c7-2d8e9a4c6f31
+status: experimental
+description: |
+  Detects lookups of object-storage bucket hostnames in the shape P7 uses:
+  a bucket prefix in front of a Tencent COS, Alibaba OSS or Amazon S3 regional
+  endpoint. Replace the regex with the 25 exact hostnames from the IOC table
+  when the sensor can hold a list.
+references:
+  - https://2workly.com/iocs/p7-iphone-stealer-c2-servers-hidden-in-brand-logo-pixels-hunt
+author: 2Workly CTI
+date: 2026/12/30
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+logsource:
+  category: dns
+detection:
+  bucket:
+    query|re: '^[a-z0-9]{8,40}(-[0-9]{6,12})?\.(cos\.[a-z0-9-]+\.myqcloud\.com|oss-[a-z0-9-]+\.aliyuncs\.com|s3[.-][a-z0-9-]*\.?amazonaws\.com)$'
+  condition: bucket
+fields:
+  - src_ip
+  - query
+falsepositives:
+  - Legitimate mobile apps that read from their own object storage
+level: medium

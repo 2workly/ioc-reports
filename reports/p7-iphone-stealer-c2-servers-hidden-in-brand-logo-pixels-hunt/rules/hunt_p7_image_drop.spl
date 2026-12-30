@@ -1,0 +1,11 @@
+| The drop is a PNG under a hex path; Zeek http gives the URI, and the same
+| search covers proxy logs that keep the full URL. Sysmon never sees iOS
+| traffic, so this stays on network telemetry.
+index=zeek sourcetype=zeek_http
+    (host="*.amazonaws.com" OR host="*.aliyuncs.com" OR host="*.myqcloud.com")
+    uri="*/assets/*.png"
+| regex uri="^/[0-9a-f]{16}/assets/[0-9a-f]{12}\.png$"
+| stats count min(_time) as first_seen max(_time) as last_seen
+    by src ip host uri
+| convert ctime(first_seen) ctime(last_seen)
+| sort - first_seen
