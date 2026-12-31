@@ -1,0 +1,135 @@
+[
+ {
+  "type": "ip",
+  "value": "46.151.182.234",
+  "description": "Hyflock operator server; open directories on ports 8899 and 8777, first seen August 2026",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "url",
+  "value": "http://46.151.182.234:8899/",
+  "description": "Main CyberStrikeAI project folder, 2,973 entries including a.hta, a.msi, a2.msi and a.ps1",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "url",
+  "value": "http://46.151.182.234:8777/",
+  "description": "Second folder, run files of a later attack on a company firewall",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "ip",
+  "value": "217.8.202.136",
+  "description": "Hyflock panel host, blog page on port 9090",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "url",
+  "value": "http://217.8.202.136:9090/blog",
+  "description": "Operator panel blog page",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "ip",
+  "value": "135.136.74.165",
+  "description": "Panel login host on port 9090",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "url",
+  "value": "http://135.136.74.165:9090/login",
+  "description": "Operator panel login page",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "ip",
+  "value": "196.251.102.233",
+  "description": "Related infrastructure listed with the Hyflock cluster",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "domain",
+  "value": "s3.fi-hel-1.imprezahost.com",
+  "description": "Storage endpoint in the Hyflock cluster",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "filename",
+  "value": "mn.bin",
+  "description": "Hyflock encryptor; configuration follows the marker HYFLOCK_NIS_CFG, ransom note is How to Restore My Files.txt",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "filename",
+  "value": "K7RKScan.sys",
+  "description": "Vulnerable K7 driver loaded as a service; kill request is IOCTL 0x222018",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "filename",
+  "value": "SysUtil-K7.exe",
+  "description": "Rust Defender killer that loads the K7 driver",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "filename",
+  "value": "m2m2.exe",
+  "description": "K7 driver loader; enables SeLoadDriverPrivilege and calls NtLoadDriver",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "filename",
+  "value": "d3.sh",
+  "description": "Encryptor deployment script over WinRM and SMB, with the operator's iron rule in Chinese",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "filename",
+  "value": "del.ps1",
+  "description": "Storage-array deletion script calling SMcli.exe",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "filepath",
+  "value": "C:\\Users\\Public\\sy.bat",
+  "description": "Batch file launched as SYSTEM by the PrintFix installer",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "hash",
+  "value": "712722c2c8d1e4ea2cca5ad29d2a2cc326958155e9cf82ed9b9c0bd0bc8f6f05",
+  "description": "File recovered from the Hyflock operator folder, published by SOCRadar IOC Radar on 30 December 2026",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "hash",
+  "value": "3275d6fde226898a2a1185051cacc6472a9345b61192887e9f6c7a710a572ea9",
+  "description": "File recovered from the Hyflock operator folder, published by SOCRadar IOC Radar on 30 December 2026",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ },
+ {
+  "type": "hash",
+  "value": "cd05d80979894efe18aebadc06dbfab5a46d9083688f5d0f01d12560bba6a925",
+  "description": "File recovered from the Hyflock operator folder, published by SOCRadar IOC Radar on 30 December 2026",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://ransom-isac.org/blog/hyflock-behind-the-mask"
+ }
+]

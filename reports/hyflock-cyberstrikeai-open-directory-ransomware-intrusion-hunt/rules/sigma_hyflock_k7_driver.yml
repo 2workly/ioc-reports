@@ -1,0 +1,33 @@
+title: Vulnerable K7 driver registered as a service to stop Defender
+id: 8f1c2a44-6d0b-4f2e-9c31-2b7e5a90d114
+status: experimental
+description: Detects the Hyflock Defender-kill chain, which registers K7RKScan.sys as a
+  service and loads it with NtLoadDriver before sending IOCTL 0x222018 to security processes.
+references:
+  - https://ransom-isac.org/blog/hyflock-behind-the-mask
+author: 2Workly Threat Intelligence
+date: 2026/12/31
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_service:
+    EventID: 7045
+    ImagePath|endswith: '\K7RKScan.sys'
+  selection_driver:
+    EventID: 7045
+    ServiceType: 'kernel mode driver'
+    ImagePath|contains:
+      - 'K7RKScan'
+      - 'K7RKScnDrv'
+  filter_signed_k7:
+    Signature|startswith: 'K7 Computing'
+    ImagePath|startswith: 'C:\Program Files\K7'
+  condition: (selection_service or selection_driver) and not filter_signed_k7
+falsepositives:
+  - Legitimate K7 Computing antivirus installation
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1068
+  - attack.t1562.001

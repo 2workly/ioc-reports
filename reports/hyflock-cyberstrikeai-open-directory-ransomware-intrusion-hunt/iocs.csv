@@ -1,0 +1,20 @@
+type,value,description,tlp,source_url
+ip,46.151.182.234,"Hyflock operator server; open directories on ports 8899 and 8777, first seen August 2026",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+url,http://46.151.182.234:8899/,"Main CyberStrikeAI project folder, 2,973 entries including a.hta, a.msi, a2.msi and a.ps1",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+url,http://46.151.182.234:8777/,"Second folder, run files of a later attack on a company firewall",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+ip,217.8.202.136,"Hyflock panel host, blog page on port 9090",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+url,http://217.8.202.136:9090/blog,Operator panel blog page,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+ip,135.136.74.165,Panel login host on port 9090,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+url,http://135.136.74.165:9090/login,Operator panel login page,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+ip,196.251.102.233,Related infrastructure listed with the Hyflock cluster,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+domain,s3.fi-hel-1.imprezahost.com,Storage endpoint in the Hyflock cluster,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+filename,mn.bin,"Hyflock encryptor; configuration follows the marker HYFLOCK_NIS_CFG, ransom note is How to Restore My Files.txt",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+filename,K7RKScan.sys,Vulnerable K7 driver loaded as a service; kill request is IOCTL 0x222018,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+filename,SysUtil-K7.exe,Rust Defender killer that loads the K7 driver,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+filename,m2m2.exe,K7 driver loader; enables SeLoadDriverPrivilege and calls NtLoadDriver,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+filename,d3.sh,"Encryptor deployment script over WinRM and SMB, with the operator's iron rule in Chinese",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+filename,del.ps1,Storage-array deletion script calling SMcli.exe,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+filepath,C:\Users\Public\sy.bat,Batch file launched as SYSTEM by the PrintFix installer,CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+hash,712722c2c8d1e4ea2cca5ad29d2a2cc326958155e9cf82ed9b9c0bd0bc8f6f05,"File recovered from the Hyflock operator folder, published by SOCRadar IOC Radar on 30 December 2026",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+hash,3275d6fde226898a2a1185051cacc6472a9345b61192887e9f6c7a710a572ea9,"File recovered from the Hyflock operator folder, published by SOCRadar IOC Radar on 30 December 2026",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask
+hash,cd05d80979894efe18aebadc06dbfab5a46d9083688f5d0f01d12560bba6a925,"File recovered from the Hyflock operator folder, published by SOCRadar IOC Radar on 30 December 2026",CLEAR,https://ransom-isac.org/blog/hyflock-behind-the-mask

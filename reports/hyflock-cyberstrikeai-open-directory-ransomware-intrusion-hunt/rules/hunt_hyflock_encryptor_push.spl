@@ -1,0 +1,9 @@
+`sysmon` EventCode=11 OR EventCode=1
+| eval target=coalesce(TargetFilename, Image)
+| where match(target, "(?i)(mn\.bin|SysUtil-K7\.exe|m2m2\.exe|K7RKScan\.sys)$")
+   OR match(target, "(?i)\.locked(_[A-Za-z0-9]{12})?$")
+| stats count min(_time) as first_seen max(_time) as last_seen
+        values(target) as files values(Image) as processes
+        by ComputerName, User
+| where count > 0
+| convert ctime(first_seen) ctime(last_seen)

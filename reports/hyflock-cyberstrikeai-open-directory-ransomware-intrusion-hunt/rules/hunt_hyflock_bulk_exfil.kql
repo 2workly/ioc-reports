@@ -1,0 +1,11 @@
+// Hyflock stage: about 111,000 files (190 GB) pushed to operator storage with Rclone
+// before the encryptor ran. Look for rclone or a renamed copy in a server process tree,
+// then for the destination host in the same session.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("rclone.exe", "rclone", "rc.exe")
+    or ProcessCommandLine has_any ("rclone", "--transfers", "--checkers", "copy --progress")
+| extend Dest = extract(@"([a-z0-9\-]+\.[a-z0-9\.]+\.[a-z]{2,})[:/]", 1, ProcessCommandLine)
+| where isnotempty(Dest)
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, Dest, InitiatingProcessFileName
+| order by Timestamp desc

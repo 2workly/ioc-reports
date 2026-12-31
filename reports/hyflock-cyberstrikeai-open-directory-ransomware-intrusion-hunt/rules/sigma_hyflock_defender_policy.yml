@@ -1,0 +1,30 @@
+title: Defender policy keys disabled outside a management tool
+id: 3a7d51b0-9e64-4c8a-b1f7-5d2c8e0a6b93
+status: experimental
+description: The Hyflock encryptor writes Defender policy values that turn off real-time
+  protection before it starts. Legitimate changes come from Intune, GPO or the security console.
+references:
+  - https://ransom-isac.org/blog/hyflock-behind-the-mask
+author: 2Workly Threat Intelligence
+date: 2026/12/31
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains:
+      - '\SOFTWARE\Policies\Microsoft\Windows Defender\DisableAntiSpyware'
+      - '\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection\DisableRealtimeMonitoring'
+      - '\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection\DisableBehaviorMonitoring'
+    Details: 'DWORD (0x00000001)'
+  filter_mgmt:
+    Image|endswith:
+      - '\svchost.exe'
+      - '\msiexec.exe'
+  condition: selection and not filter_mgmt
+falsepositives:
+  - Deliberate disabling by an administrator outside a management tool
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
