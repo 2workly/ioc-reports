@@ -1,0 +1,35 @@
+title: Nuclei template tree gains a file under code/probes
+id: 4b1e8c73-2f0d-4a95-9a1c-6d3f0e2b7c41
+status: experimental
+description: |
+  Nuclei installs template updates by itself. The 1 January 2027 release shipped
+  seven code templates under code/probes/. A file appearing in that folder on a
+  host or runner that did not put it there is the first visible step, and it
+  happened before anyone ran a scan.
+references:
+  - https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+  - https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident
+author: 2Workly
+date: 2027/01/02
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|contains:
+      - '/code/probes/'
+      - '\\code\\probes\\'
+    TargetFilename|endswith: '.yaml'
+  filter_git:
+    Image|endswith: '/git'
+  condition: selection and not filter_git
+fields:
+  - TargetFilename
+  - Image
+  - User
+falsepositives:
+  - A template author testing code templates in their own tree
+level: high
+tags:
+  - attack.persistence
+  - attack.t1195.002

@@ -1,0 +1,10 @@
+index=sysmon (EventCode=11 OR EventCode=1 OR EventCode=22)
+| eval signal=case(
+    EventCode=11 AND (like(TargetFilename, "%code\\probes\\%.yaml") OR like(TargetFilename, "%code/probes/%.yaml")), "template_file",
+    EventCode=1 AND (like(Image, "%nuclei%")) AND like(CommandLine, "%-code%"), "nuclei_code_scan",
+    EventCode=22 AND (like(QueryName, "%.oast.pro") OR like(QueryName, "%interactsh%")), "callback")
+| where isnotnull(signal)
+| stats count min(_time) as first_seen max(_time) as last_seen values(Image) as image
+        values(CommandLine) as command values(TargetFilename) as target_file values(QueryName) as dns_query
+        by host signal
+| convert ctime(first_seen) ctime(last_seen)

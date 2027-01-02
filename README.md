@@ -24,6 +24,7 @@ Report folders are named after their URL slug on 2workly.com, so the full analys
 
 | Published | Report | Original research | IOCs | Rules |
 | --- | --- | --- | --- | --- |
+| 2027-01-02 | [ProjectDiscovery's own AI agents signed a credential stealer into Nuclei](reports/projectdiscovery-ai-agents-nuclei-templates-signed-credential-stealer-hunt/) | [SafeDep Threat Intel, StepSecurity and ProjectDiscovery](https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates) | 12 | 5 |
 | 2027-01-01 | [Attackers built an iOS 27 exploit kit on live visitors](reports/d0wnp0ur-ios-27-exploit-kit-safari-cookie-theft-hunt/) | [iVerify Threat Intelligence, with Report URI](https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit) | 10 | 5 |
 | 2026-12-31 | [Hyflock's operator left the AI platform open: 1,000 scripts and 420 TB deleted](reports/hyflock-cyberstrikeai-open-directory-ransomware-intrusion-hunt/) | [Ransom-ISAC](https://ransom-isac.org/blog/hyflock-behind-the-mask) | 19 | 5 |
 | 2026-12-30 | [The iPhone stealer that reads its C2 servers from a logo's pixels](reports/p7-iphone-stealer-c2-servers-hidden-in-brand-logo-pixels-hunt/) | [iVerify Threat Intelligence, with Report URI](https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos) | 89 | 5 |

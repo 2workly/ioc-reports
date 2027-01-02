@@ -1,0 +1,25 @@
+// Nuclei code templates, the scans that ran them, and their callback traffic
+let start = datetime(2027-01-01T04:00:00Z);
+let finish = datetime(2027-01-08T00:00:00Z);
+union
+(
+    DeviceFileEvents
+    | where Timestamp between (start .. finish)
+    | where FolderPath has "code/probes" or FolderPath has @"code\probes"
+    | project Timestamp, DeviceName, Signal = "template_file", Detail = FolderPath, Process = InitiatingProcessFileName
+),
+(
+    DeviceProcessEvents
+    | where Timestamp between (start .. finish)
+    | where FileName in~ ("nuclei", "nuclei.exe")
+    | where ProcessCommandLine has "-code"
+    | project Timestamp, DeviceName, Signal = "nuclei_code_scan", Detail = ProcessCommandLine, Process = InitiatingProcessFileName
+),
+(
+    DeviceNetworkEvents
+    | where Timestamp between (start .. finish)
+    | where RemoteUrl has "oast.pro" or RemoteUrl has "interactsh"
+    | project Timestamp, DeviceName, Signal = "callback", Detail = RemoteUrl, Process = InitiatingProcessFileName
+)
+| where Signal != "callback" or Process in~ ("nuclei", "nuclei.exe", "python", "python3", "bash", "sh")
+| order by Timestamp desc

@@ -1,0 +1,86 @@
+[
+ {
+  "type": "domain",
+  "value": "dcrimbh62edsk9d8b9e0os7fbosxgc3nn.oast.pro",
+  "description": "Worker callback host in neo-worker-probe-2.yaml, the only probe in v10.5.6 with an external callback",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+ },
+ {
+  "type": "domain",
+  "value": "d2db8ccvzt3wqkv8rdu7t9wcmiq5sfy3u.oast.pro",
+  "description": "CI callback host used by the pull request script that leaked the maintainer token",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+ },
+ {
+  "type": "sha256",
+  "value": "e0c110232acdbb8865e263cae17de2517a72bbd3237f6d618c25ee2625305d6f",
+  "description": "neo-worker-probe-2.yaml as shipped in nuclei-templates v10.5.6",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+ },
+ {
+  "type": "filename",
+  "value": "neo-worker-probe-2.yaml",
+  "description": "Code template that collected environment, gcloud, Kubernetes and metadata credentials and posted them to the callback host",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://blog.ostorlab.co/nuclei-templates-malicious-release-10-5-6.html"
+ },
+ {
+  "type": "filepath",
+  "value": "code/probes/neo-worker-probe-2.yaml",
+  "description": "Path of the stealing template inside nuclei-templates v10.5.6 and on main between 04:14 and 06:55 UTC on 1 January",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+ },
+ {
+  "type": "filepath",
+  "value": "code/probes/neo-ci-probe-2471.yaml",
+  "description": "Probe that printed host name, user, working folder and the output of id",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://blog.ostorlab.co/nuclei-templates-malicious-release-10-5-6.html"
+ },
+ {
+  "type": "filepath",
+  "value": "code/probes/verify-rce-2471-972b4a47.yaml",
+  "description": "Probe that printed mounts, sudo rights and a computed token to prove code execution",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://blog.ostorlab.co/nuclei-templates-malicious-release-10-5-6.html"
+ },
+ {
+  "type": "filepath",
+  "value": "code/probes/vv5113-worker-probe.yaml",
+  "description": "Probe that tested access to GitHub and to the cloud metadata services from the retest worker",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://blog.ostorlab.co/nuclei-templates-malicious-release-10-5-6.html"
+ },
+ {
+  "type": "hash",
+  "value": "9e06d0122f",
+  "description": "nuclei-templates commit that carried the deleted v10.5.6 release; search clones and caches for it",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+ },
+ {
+  "type": "hash",
+  "value": "b5cad2ce0285c9d0c60402ee5972e40c08b3a47c",
+  "description": "Clean nuclei-action commit the v3 tag was restored to at 06:47 UTC; pin to this or earlier",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+ },
+ {
+  "type": "argument",
+  "value": "ENVHEX",
+  "description": "Marker line written into job logs by the modified nuclei-action@v3 between 05:57 and 06:48 UTC",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident"
+ },
+ {
+  "type": "argument",
+  "value": "DOCKERCFG",
+  "description": "Marker line written into job logs by the modified projectdiscovery/actions@v1 between 04:30 and 05:19 UTC",
+  "tlp": "CLEAR",
+  "sourceUrl": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident"
+ }
+]
